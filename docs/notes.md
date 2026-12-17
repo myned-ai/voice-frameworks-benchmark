@@ -92,17 +92,20 @@ Each line is one way our setup, not the framework, moves a published number. The
 
 ### Feedback from LiveKit
 
-We asked for a review on the [LiveKit community forum](https://community.livekit.io/t/review-request-did-we-run-livekit-agents-fairly-in-our-cpu-only-framework-benchmark/2780) on 2026-12-17 and a LiveKit team member replied the same day. LiveKit has not reviewed or endorsed this benchmark; the reply points out where our setup differs from how LiveKit Agents runs in production.
+We asked for a review on the [LiveKit community forum](https://community.livekit.io/t/review-request-did-we-run-livekit-agents-fairly-in-our-cpu-only-framework-benchmark/2780) on 2026-12-17, and a LiveKit team member replied the same day. LiveKit has not reviewed or endorsed this benchmark; the reply points out where our setup differs from how LiveKit Agents runs in production.
+
+LiveKit ran here inside our WebSocket server, not its own worker. That applies to every LiveKit figure on these pages, including CPU, memory and time to ready, and not only to the simultaneous conversations.
 
 | Point raised | What we did |
 | --- | --- |
-| LiveKit's worker gives each session its own process. Many sessions in one process is our configuration, not LiveKit's. | The single-process rows are now labelled as our server's configuration, for LiveKit and Pipecat alike. The four-process rows were already there. |
-| Use LiveKit's turn detector model, or its default endpointing, and show it next to the matched setting. | The default-settings run already used it: `turn-detector-v1-mini`, running locally, with default endpointing delays and early start on. The results page now says so. |
-| Memory growth over an hour is conversation history kept until the session closes, not a leak. A per-call measurement reflects production. | Stated beside the one-hour figure. The questions test opens a new session per question: 198 MiB peak in the matched run, 522 MiB in the default run with the turn detector loaded. |
-| Show early generation, matched and default side by side. | Already shown: LiveKit has the lowest default reply time of the four (1.30 s), and with early start on it replied 41 ms sooner than Voice Pipes. |
-| Include adaptive interruption handling. | Not tested, and now listed with the reason: it runs on LiveKit's inference service, so it is outside a benchmark of local CPU inference. |
+| Custom audio input and output in place of a room is supported. | No change needed; this is how LiveKit ran here. |
+| LiveKit's worker gives each session its own process. Many sessions in one process is our configuration, not LiveKit's. | The single-process rows are labelled as our server's configuration, for LiveKit and Pipecat alike. The four-process rows were already there. One process per call was not tested. |
+| Use LiveKit's turn detector model with its endpointing delays, and show it next to the matched setting. | The default-settings run already used it: `turn-detector-v1-mini`, running locally, with default delays and early start on. The results page now says so. The matched test keeps a fixed rule so that all four frameworks end a turn the same way. |
+| Memory growth over an hour is conversation history kept until the session closes, not a leak. A per-call measurement reflects production. | Stated beside the one-hour figure. The questions test opens a new session per question: 198 MiB peak in the matched run, and 522 MiB in the default run with the turn detector loaded. |
+| Show early generation, matched and default side by side. | Already shown: LiveKit has the lowest default reply time of the four (1.30 s), and with early start on in the matched test it replied 41 ms sooner than Voice Pipes. |
+| Include adaptive interruption handling. | Not tested: it runs on LiveKit's inference service, so it is outside a benchmark of local CPU inference. |
 | The audio adapter gives three frameworks an extra hop. | Already reported separately: 1.5–1.9% CPU and about 60 MiB, left out of the framework figures, and a delay of −6 ms and +1 ms. |
-| Note the differences beside the numbers, and that the authors make one of the frameworks. | The disclosure opens the README and the results page. The labels above put the differences beside the numbers. |
+| Note the differences beside the numbers, and that the authors make one of the frameworks. | The disclosure opens the README and the results page, and the labels above put the differences beside the numbers. |
 
 ## Pipecat
 

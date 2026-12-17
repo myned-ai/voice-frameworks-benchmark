@@ -1,0 +1,66 @@
+# Concurrency override (docs/concurrency.md). Use on top of the main file:
+#   docker compose -f compose.yaml -f compose.concurrency.yaml ...
+# It changes only two things:
+#   1. stt, llm and tts become simulated providers (sim-providers/sim.py) behind the same protocols, ports and
+#      service names, so the frameworks and the speech-api adapter are configured exactly as in the main run.
+#      Their CPU limits stay at the real services' values (2/4/2), far above what the simulators use.
+#   2. FW_PROCESSES sets the number of server processes of Pipecat and LiveKit.
+# concurrency.py sets CONC_SESSIONS, which compose.yaml passes to Voice Pipes ([transport] max_sessions) and Hugging
+# Face (--num_pipelines); both are 1 in the main run. Pipecat and LiveKit have no session cap.
+# VAD, endpointing, adapters, prompts and the framework containers' 2-CPU limits are unchanged.
+
+x-sim: &sim
+  image: voice-framework-comparison/sim-providers:local
+  build: ./sim-providers
+  environment:
+    SIM_MANIFESTS: /fixtures/clips.aligned.json,/fixtures/warmups.aligned.json
+  volumes: !override
+    - type: bind
+      source: ./runs/human-questions
+      target: /fixtures
+      read_only: true
+      bind:
+        create_host_path: false
+
+services:
+  stt:
+    <<: *sim
+    command: ["stt"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import grpc; grpc.channel_ready_future(grpc.insecure_channel('localhost:50051')).result(timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 1m
+      start_interval: 500ms
+
+  llm:
+    <<: *sim
+    command: ["llm"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8080/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 1m
+      start_interval: 500ms
+
+  tts:
+    <<: *sim
+    command: ["tts"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8000/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 1m
+      start_interval: 500ms
+
+  # One server process by default, as in the main run; FW_PROCESSES gives each framework CPU its own process (FW_CPUS sets the CPUs).
+  pipecat:
+    environment:
+      WEB_CONCURRENCY: ${FW_PROCESSES:-1}
+
+  livekit:
+    environment:
+      WEB_CONCURRENCY: ${FW_PROCESSES:-1}

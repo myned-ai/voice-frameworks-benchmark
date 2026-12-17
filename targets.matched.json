@@ -1,0 +1,190 @@
+{
+  "llm_warmup_url": "http://127.0.0.1:8089/v1/chat/completions",
+  "shared_services": [
+    "stt",
+    "llm",
+    "tts"
+  ],
+  "targets": [
+    {
+      "id": "hf-s2s",
+      "name": "Hugging Face Speech-to-Speech",
+      "protocol": "hf-s2s",
+      "url": "ws://127.0.0.1:8765/v1/realtime",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "hf-s2s",
+        "service": "hf-s2s",
+        "adapters": [
+          "speech-api"
+        ]
+      }
+    },
+    {
+      "id": "pipecat",
+      "name": "Pipecat",
+      "protocol": "pcm-websocket",
+      "url": "ws://127.0.0.1:8810/ws",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "pipecat",
+        "service": "pipecat",
+        "adapters": [
+          "speech-api"
+        ]
+      }
+    },
+    {
+      "id": "livekit",
+      "name": "LiveKit Agents",
+      "protocol": "pcm-websocket",
+      "url": "ws://127.0.0.1:8820/ws",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "livekit",
+        "service": "livekit",
+        "adapters": [
+          "speech-api"
+        ]
+      }
+    },
+    {
+      "id": "livekit-early-start",
+      "name": "LiveKit Agents (early start, matched endpointing)",
+      "protocol": "pcm-websocket",
+      "url": "ws://127.0.0.1:8820/ws",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "livekit",
+        "service": "livekit",
+        "adapters": [
+          "speech-api"
+        ]
+      },
+      "excluded": "preemptive generation on with the matched endpointing, so not LiveKit's defaults (those are in targets.defaults.json); select it with --framework livekit-early-start",
+      "env": {
+        "LIVEKIT_PREEMPTIVE": "1"
+      }
+    },
+    {
+      "id": "livekit-timer",
+      "name": "LiveKit Agents (fixed 1,100 ms delay)",
+      "protocol": "pcm-websocket",
+      "url": "ws://127.0.0.1:8820/ws",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "livekit",
+        "service": "livekit",
+        "adapters": [
+          "speech-api"
+        ]
+      },
+      "excluded": "the first run's fixed endpointing delay, kept to compare it with the transcript rule; select it with --framework livekit-timer",
+      "env": {
+        "LIVEKIT_TURN": "timer"
+      }
+    },
+    {
+      "id": "livekit-500ms-interruption",
+      "name": "LiveKit Agents (500 ms interruption)",
+      "protocol": "pcm-websocket",
+      "url": "ws://127.0.0.1:8820/ws",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "livekit",
+        "service": "livekit",
+        "adapters": [
+          "speech-api"
+        ]
+      },
+      "excluded": "interrupts after LiveKit's default 500 ms of speech instead of 60 ms; only for the interruption and backchannel tests",
+      "env": {
+        "LIVEKIT_MIN_INTERRUPTION_MS": "500"
+      }
+    },
+    {
+      "id": "hf-s2s-reopen",
+      "name": "Hugging Face Speech-to-Speech (turn reopening on)",
+      "protocol": "hf-s2s",
+      "url": "ws://127.0.0.1:8765/v1/realtime",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "hf-s2s",
+        "service": "hf-s2s",
+        "adapters": [
+          "speech-api"
+        ]
+      },
+      "excluded": "the matched settings with HF's default unanswered_reopen_ms 7000; only for the follow-up questions, CommonEval and pauses runs",
+      "env": {
+        "HF_TURN_ARGS": "--thresh 0.5 --min_speech_ms 64 --min_speech_continuation_ms 0 --min_silence_ms 576 --no_smart_turn --speculative_reopen_ms 0 --unanswered_reopen_ms 7000"
+      }
+    },
+    {
+      "id": "hf-s2s-no-live",
+      "name": "Hugging Face Speech-to-Speech (live transcription off)",
+      "protocol": "hf-s2s",
+      "url": "ws://127.0.0.1:8765/v1/realtime",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "hf-s2s",
+        "service": "hf-s2s",
+        "adapters": [
+          "speech-api"
+        ]
+      },
+      "excluded": "transcribes only whole turns, no partial text; only for the tests with 32, 48 and 64 callers",
+      "env": {
+        "HF_EXTRA_ARGS": "--no_enable_live_transcription"
+      }
+    },
+    {
+      "id": "voice-pipes",
+      "name": "Voice Pipes (default interruption settings)",
+      "excluded": "Voice Pipes without during_processing, not the published configuration; select it with --framework voice-pipes",
+      "protocol": "voice-pipes",
+      "url": "ws://127.0.0.1:8800/ws",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "voice-pipes",
+        "service": "voice-pipes"
+      }
+    },
+    {
+      "id": "voice-pipes-smart-turn",
+      "name": "Voice Pipes + Smart Turn",
+      "ref": "myned-ai/voice-pipes, the same commit as voice-pipes-bargein",
+      "excluded": "not part of the published comparison; select it with --framework voice-pipes-smart-turn",
+      "protocol": "voice-pipes",
+      "url": "ws://127.0.0.1:8802/ws",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "voice-pipes-smart-turn",
+        "service": "voice-pipes-smart-turn"
+      }
+    },
+    {
+      "id": "voice-pipes-bargein",
+      "name": "Voice Pipes",
+      "ref": "myned-ai/voice-pipes, 0.5.0 + unreleased commits; the commit is VOICE_PIPES_REF of this service in compose.yaml",
+      "protocol": "voice-pipes",
+      "url": "ws://127.0.0.1:8803/ws",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "voice-pipes-bargein",
+        "service": "voice-pipes-bargein"
+      }
+    }
+  ]
+}

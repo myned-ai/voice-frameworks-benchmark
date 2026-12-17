@@ -1,0 +1,53 @@
+{
+  "recognition": {
+    "adapter": {
+      "n": 120,
+      "median_ms": 677.61,
+      "p10_ms": 484.066,
+      "p90_ms": 877.649,
+      "adapter_minus_this_ms": null
+    },
+    "direct unary": {
+      "n": 120,
+      "median_ms": 687.2465,
+      "p10_ms": 492.513,
+      "p90_ms": 878.937,
+      "adapter_minus_this_ms": {
+        "median": -5.9290000000000305,
+        "p10": -81.976,
+        "p90": 58.678999999999974
+      }
+    },
+    "direct streaming": {
+      "n": 120,
+      "median_ms": 688.2055,
+      "p10_ms": 496.245,
+      "p90_ms": 900.569,
+      "adapter_minus_this_ms": {
+        "median": -7.082499999999953,
+        "p10": -116.14800000000002,
+        "p90": 48.811000000000035
+      }
+    }
+  },
+  "synthesis": {
+    "adapter": {
+      "n": 24,
+      "median_ms": 139.627,
+      "p10_ms": 120.691,
+      "p90_ms": 148.885,
+      "adapter_minus_this_ms": null
+    },
+    "direct": {
+      "n": 24,
+      "median_ms": 137.618,
+      "p10_ms": 118.763,
+      "p90_ms": 155.496,
+      "adapter_minus_this_ms": {
+        "median": 1.411999999999992,
+        "p10": -16.145999999999987,
+        "p90": 16.989000000000004
+      }
+    }
+  }
+}

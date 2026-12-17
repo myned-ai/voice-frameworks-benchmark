@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="364" viewBox="0 0 640 364" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<rect width="640" height="364" rx="12" fill="#14213d"/>
+<text x="24" y="34" font-size="12" fill="#7fd8b5" font-weight="700" letter-spacing="1.5">THE SETUP</text>
+<text x="24" y="64" font-size="22" fill="#f5f1e8" font-weight="700">Same speech, same models, same machine</text>
+<rect x="24.5" y="137.5" width="120" height="72" rx="8" fill="none" stroke="#b3bcd1"/>
+<text x="38" y="163" font-size="14" fill="#f5f1e8" font-weight="700">Test client</text>
+<text x="38" y="183" font-size="12" fill="#b3bcd1" >Replays recorded</text>
+<text x="38" y="198" font-size="12" fill="#b3bcd1" >speech</text>
+<rect x="172.5" y="98.5" width="168" height="30" rx="8" fill="none" stroke="#b3bcd1"/>
+<text x="256.0" y="117.5" font-size="13.5" fill="#f5f1e8" font-weight="600" text-anchor="middle">HF Speech-to-Speech</text>
+<rect x="172.5" y="138.5" width="168" height="30" rx="8" fill="none" stroke="#b3bcd1"/>
+<text x="256.0" y="157.5" font-size="13.5" fill="#f5f1e8" font-weight="600" text-anchor="middle">LiveKit</text>
+<rect x="172.5" y="178.5" width="168" height="30" rx="8" fill="none" stroke="#b3bcd1"/>
+<text x="256.0" y="197.5" font-size="13.5" fill="#f5f1e8" font-weight="600" text-anchor="middle">Pipecat</text>
+<rect x="172.5" y="218.5" width="168" height="30" rx="8" fill="none" stroke="#b3bcd1"/>
+<text x="256.0" y="237.5" font-size="13.5" fill="#f5f1e8" font-weight="600" text-anchor="middle">Voice Pipes</text>
+<rect x="148" y="171.5" width="12" height="3" fill="#f5f1e8"/>
+<path d="M158 167 L168 173 L158 179 Z" fill="#f5f1e8"/>
+<rect x="368.5" y="98.5" width="84" height="110" rx="8" fill="none" stroke="#b3bcd1" stroke-dasharray="5 3"/>
+<text x="410.5" y="149" font-size="13" fill="#f5f1e8" font-weight="600" text-anchor="middle">Our audio</text>
+<text x="410.5" y="166" font-size="13" fill="#f5f1e8" font-weight="600" text-anchor="middle">adapter</text>
+<rect x="344" y="111.5" width="12" height="3" fill="#f5f1e8"/>
+<path d="M354 107 L364 113 L354 119 Z" fill="#f5f1e8"/>
+<rect x="344" y="151.5" width="12" height="3" fill="#f5f1e8"/>
+<path d="M354 147 L364 153 L354 159 Z" fill="#f5f1e8"/>
+<rect x="344" y="191.5" width="12" height="3" fill="#f5f1e8"/>
+<path d="M354 187 L364 193 L354 199 Z" fill="#f5f1e8"/>
+<rect x="456" y="151.5" width="12" height="3" fill="#f5f1e8"/>
+<path d="M466 147 L476 153 L466 159 Z" fill="#f5f1e8"/>
+<rect x="344" y="231.5" width="124" height="3" fill="#f5f1e8"/>
+<path d="M466 227 L476 233 L466 239 Z" fill="#f5f1e8"/>
+<rect x="480.5" y="98.5" width="135" height="150" rx="8" fill="#243152" stroke="#7fd8b5"/>
+<text x="494" y="124" font-size="14" fill="#f5f1e8" font-weight="700">Shared models</text>
+<text x="494" y="144" font-size="12" fill="#b3bcd1" >Parakeet</text>
+<text x="494" y="159" font-size="12" fill="#b3bcd1" >recognition</text>
+<text x="494" y="189" font-size="12" fill="#b3bcd1" >Qwen, llama.cpp</text>
+<text x="494" y="204" font-size="12" fill="#b3bcd1" >language model</text>
+<text x="494" y="234" font-size="12" fill="#b3bcd1" >Pocket TTS · voice</text>
+<text x="24" y="290" font-size="13" fill="#f5f1e8" font-weight="600">One Google Cloud c3-highcpu-176  ·  two CPU cores per framework  ·  no GPU</text>
+<rect x="24" y="313" width="3" height="38" fill="#7fd8b5"/>
+<text x="36" y="326" font-size="13" fill="#b3bcd1" >The adapter carries recognition and the voice for three frameworks; Voice Pipes</text>
+<text x="36" y="344" font-size="13" fill="#b3bcd1" >calls those two directly. All four call the language model directly.</text>
+</svg>

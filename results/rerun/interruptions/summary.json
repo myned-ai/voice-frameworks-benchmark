@@ -1,0 +1,936 @@
+{
+  "coverage_threshold": 0.7,
+  "frameworks": {
+    "Hugging Face Speech-to-Speech": {
+      "attempts": 30,
+      "outcomes": {
+        "ok": 30,
+        "fragment": 0,
+        "premature": 0,
+        "error": 0
+      },
+      "ok_ci95": [
+        0.8864829086095221,
+        1.0
+      ],
+      "premature_ci95": [
+        0.0,
+        0.113517091390478
+      ],
+      "several_commits": 0,
+      "early_commits": 1,
+      "harness_llm_warmups": {
+        "n": 60,
+        "p50": 47.47,
+        "mean": 52.48168333333333,
+        "stdev": 17.840243353105432,
+        "p95": null
+      },
+      "unique_ok_clips": 30,
+      "pre_boundary_pcm": 0,
+      "ok_within_2s": 16,
+      "errors": {},
+      "transcription": {
+        "annotated_turns": 30,
+        "whole_question_heard": 30,
+        "whole_question_rate": 1.0,
+        "word_edits": 53,
+        "reference_words": 677,
+        "word_error_rate": 0.07828655834564253
+      },
+      "metrics": {
+        "audible_ms": {
+          "n": 30,
+          "p50": 1955.2995,
+          "mean": 2021.2594666666666,
+          "stdev": 300.9598432807404,
+          "p95": null,
+          "mean_ci95": [
+            1915.6404,
+            2131.5494666666664
+          ]
+        },
+        "first_pcm_ms": {
+          "n": 30,
+          "p50": 1835.1509999999998,
+          "mean": 1839.2594666666666,
+          "stdev": 312.44392306567795,
+          "p95": null,
+          "mean_ci95": [
+            1730.1787666666667,
+            1951.5972666666667
+          ]
+        },
+        "quiet_start_ms": {
+          "n": 30,
+          "p50": 190.0,
+          "mean": 182.0,
+          "stdev": 72.32112296961523,
+          "p95": null,
+          "mean_ci95": [
+            157.33333333333334,
+            207.0
+          ]
+        },
+        "turn_end_ms": {
+          "n": 30,
+          "p50": 1698.0375,
+          "mean": 1690.4545333333333,
+          "stdev": 311.95784306302244,
+          "p95": null,
+          "mean_ci95": [
+            1581.5714333333335,
+            1802.9906333333333
+          ]
+        },
+        "vad_stop_ms": {
+          "n": 30,
+          "p50": 1697.979,
+          "mean": 1690.3319999999999,
+          "stdev": 311.9620988618263,
+          "p95": null,
+          "mean_ci95": [
+            1581.452,
+            1802.8704333333333
+          ]
+        },
+        "max_send_lag_ms": {
+          "n": 30,
+          "p50": 1.8900000000000001,
+          "mean": 2.038333333333333,
+          "stdev": 0.7625791234621033,
+          "p95": null,
+          "mean_ci95": [
+            1.793,
+            2.3342666666666667
+          ]
+        }
+      },
+      "barge_in": {
+        "attempted": 30,
+        "failures": 0,
+        "reply_already_finished": 0,
+        "skipped": 0,
+        "signal_ms": {
+          "n": 30,
+          "p50": 242.999,
+          "mean": 221.70773333333332,
+          "stdev": 114.1358456066289,
+          "p95": null
+        },
+        "audible_after_ms": {
+          "n": 30,
+          "p50": 530.0,
+          "mean": 504.0,
+          "stdev": 273.2637982760905,
+          "p95": null
+        },
+        "stopped_while_playing": 30,
+        "stopped_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "signals": {
+          "response.done:cancelled": 30
+        }
+      }
+    },
+    "Pipecat": {
+      "attempts": 30,
+      "outcomes": {
+        "ok": 30,
+        "fragment": 0,
+        "premature": 0,
+        "error": 0
+      },
+      "ok_ci95": [
+        0.8864829086095221,
+        1.0
+      ],
+      "premature_ci95": [
+        0.0,
+        0.113517091390478
+      ],
+      "several_commits": 0,
+      "early_commits": 4,
+      "harness_llm_warmups": {
+        "n": 60,
+        "p50": 61.093,
+        "mean": 66.18133333333334,
+        "stdev": 18.444736384502363,
+        "p95": null
+      },
+      "unique_ok_clips": 30,
+      "pre_boundary_pcm": 0,
+      "ok_within_2s": 17,
+      "errors": {},
+      "transcription": {
+        "annotated_turns": 30,
+        "whole_question_heard": 30,
+        "whole_question_rate": 1.0,
+        "word_edits": 64,
+        "reference_words": 677,
+        "word_error_rate": 0.09453471196454949
+      },
+      "metrics": {
+        "audible_ms": {
+          "n": 30,
+          "p50": 1947.1305000000002,
+          "mean": 1982.9923000000001,
+          "stdev": 258.68091724963745,
+          "p95": null,
+          "mean_ci95": [
+            1895.2911,
+            2073.2653333333333
+          ]
+        },
+        "first_pcm_ms": {
+          "n": 30,
+          "p50": 1751.4105,
+          "mean": 1801.6589666666666,
+          "stdev": 219.8195405790353,
+          "p95": null,
+          "mean_ci95": [
+            1727.9828333333332,
+            1881.4701333333333
+          ]
+        },
+        "quiet_start_ms": {
+          "n": 30,
+          "p50": 160.0,
+          "mean": 181.33333333333334,
+          "stdev": 92.42828844973343,
+          "p95": null,
+          "mean_ci95": [
+            148.66666666666666,
+            213.33333333333334
+          ]
+        },
+        "turn_end_ms": {
+          "n": 30,
+          "p50": 940.4915,
+          "mean": 978.6267,
+          "stdev": 145.82477176655883,
+          "p95": null,
+          "mean_ci95": [
+            929.7692666666667,
+            1030.2006
+          ]
+        },
+        "vad_stop_ms": {
+          "n": 30,
+          "p50": 601.0595000000001,
+          "mean": 586.9300666666667,
+          "stdev": 67.86652491315955,
+          "p95": null,
+          "mean_ci95": [
+            561.6955333333334,
+            609.4984666666667
+          ]
+        },
+        "max_send_lag_ms": {
+          "n": 30,
+          "p50": 1.7915,
+          "mean": 1.8165,
+          "stdev": 0.44244117084101975,
+          "p95": null,
+          "mean_ci95": [
+            1.6573333333333333,
+            1.9755
+          ]
+        }
+      },
+      "barge_in": {
+        "attempted": 30,
+        "failures": 0,
+        "reply_already_finished": 0,
+        "skipped": 0,
+        "signal_ms": {
+          "n": 30,
+          "p50": 243.5275,
+          "mean": 227.41646666666665,
+          "stdev": 103.49218926074377,
+          "p95": null
+        },
+        "audible_after_ms": {
+          "n": 30,
+          "p50": 200.0,
+          "mean": 199.0,
+          "stdev": 100.04654089386392,
+          "p95": null
+        },
+        "stopped_while_playing": 30,
+        "stopped_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "signals": {
+          "interrupted": 30
+        }
+      }
+    },
+    "LiveKit Agents": {
+      "attempts": 30,
+      "outcomes": {
+        "ok": 30,
+        "fragment": 0,
+        "premature": 0,
+        "error": 0
+      },
+      "ok_ci95": [
+        0.8864829086095221,
+        1.0
+      ],
+      "premature_ci95": [
+        0.0,
+        0.113517091390478
+      ],
+      "several_commits": 0,
+      "early_commits": 4,
+      "harness_llm_warmups": {
+        "n": 60,
+        "p50": 61.055499999999995,
+        "mean": 65.36433333333333,
+        "stdev": 16.845755299653952,
+        "p95": null
+      },
+      "unique_ok_clips": 30,
+      "pre_boundary_pcm": 0,
+      "ok_within_2s": 26,
+      "errors": {},
+      "transcription": {
+        "annotated_turns": 30,
+        "whole_question_heard": 30,
+        "whole_question_rate": 1.0,
+        "word_edits": 64,
+        "reference_words": 677,
+        "word_error_rate": 0.09453471196454949
+      },
+      "metrics": {
+        "audible_ms": {
+          "n": 30,
+          "p50": 1729.149,
+          "mean": 1725.9216333333331,
+          "stdev": 229.26754922661462,
+          "p95": null,
+          "mean_ci95": [
+            1647.6856333333335,
+            1807.2562666666668
+          ]
+        },
+        "first_pcm_ms": {
+          "n": 30,
+          "p50": 1532.5105,
+          "mean": 1555.5883,
+          "stdev": 203.22073645688647,
+          "p95": null,
+          "mean_ci95": [
+            1484.827,
+            1629.2043333333334
+          ]
+        },
+        "quiet_start_ms": {
+          "n": 30,
+          "p50": 150.0,
+          "mean": 170.33333333333334,
+          "stdev": 75.77113149357143,
+          "p95": null,
+          "mean_ci95": [
+            143.66666666666666,
+            196.33333333333334
+          ]
+        },
+        "turn_end_ms": {
+          "n": 30,
+          "p50": 939.274,
+          "mean": 926.7852,
+          "stdev": 121.02908651012723,
+          "p95": null,
+          "mean_ci95": [
+            883.2068666666668,
+            969.6695
+          ]
+        },
+        "vad_stop_ms": {
+          "n": 30,
+          "p50": 582.13,
+          "mean": 569.0594333333333,
+          "stdev": 71.67110737715595,
+          "p95": null,
+          "mean_ci95": [
+            539.7499666666666,
+            590.6120666666667
+          ]
+        },
+        "max_send_lag_ms": {
+          "n": 30,
+          "p50": 1.8145,
+          "mean": 1.9443,
+          "stdev": 0.6265515995483147,
+          "p95": null,
+          "mean_ci95": [
+            1.7463333333333333,
+            2.191533333333333
+          ]
+        }
+      },
+      "barge_in": {
+        "attempted": 30,
+        "failures": 0,
+        "reply_already_finished": 0,
+        "skipped": 0,
+        "signal_ms": {
+          "n": 30,
+          "p50": 281.63,
+          "mean": 255.34243333333333,
+          "stdev": 108.13955088224031,
+          "p95": null
+        },
+        "audible_after_ms": {
+          "n": 30,
+          "p50": 585.0,
+          "mean": 576.3333333333334,
+          "stdev": 250.7159862217135,
+          "p95": null
+        },
+        "stopped_while_playing": 30,
+        "stopped_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "signals": {
+          "interrupted": 30
+        }
+      }
+    },
+    "LiveKit Agents (500 ms interruption)": {
+      "attempts": 30,
+      "outcomes": {
+        "ok": 30,
+        "fragment": 0,
+        "premature": 0,
+        "error": 0
+      },
+      "ok_ci95": [
+        0.8864829086095221,
+        1.0
+      ],
+      "premature_ci95": [
+        0.0,
+        0.113517091390478
+      ],
+      "several_commits": 0,
+      "early_commits": 4,
+      "harness_llm_warmups": {
+        "n": 60,
+        "p50": 60.7795,
+        "mean": 66.29946666666666,
+        "stdev": 18.694445625269505,
+        "p95": null
+      },
+      "unique_ok_clips": 30,
+      "pre_boundary_pcm": 0,
+      "ok_within_2s": 27,
+      "errors": {},
+      "transcription": {
+        "annotated_turns": 30,
+        "whole_question_heard": 30,
+        "whole_question_rate": 1.0,
+        "word_edits": 64,
+        "reference_words": 677,
+        "word_error_rate": 0.09453471196454949
+      },
+      "metrics": {
+        "audible_ms": {
+          "n": 30,
+          "p50": 1779.683,
+          "mean": 1739.6510999999998,
+          "stdev": 240.54731382560436,
+          "p95": null,
+          "mean_ci95": [
+            1655.2684666666667,
+            1823.3179333333333
+          ]
+        },
+        "first_pcm_ms": {
+          "n": 30,
+          "p50": 1540.8205,
+          "mean": 1564.3177666666666,
+          "stdev": 207.52973481501863,
+          "p95": null,
+          "mean_ci95": [
+            1489.6090333333334,
+            1639.5651666666668
+          ]
+        },
+        "quiet_start_ms": {
+          "n": 30,
+          "p50": 155.0,
+          "mean": 175.33333333333334,
+          "stdev": 88.38525908197875,
+          "p95": null,
+          "mean_ci95": [
+            144.33333333333334,
+            206.33333333333334
+          ]
+        },
+        "turn_end_ms": {
+          "n": 30,
+          "p50": 937.5485,
+          "mean": 932.6769333333334,
+          "stdev": 124.79427741077778,
+          "p95": null,
+          "mean_ci95": [
+            888.2896666666667,
+            978.1388000000001
+          ]
+        },
+        "vad_stop_ms": {
+          "n": 30,
+          "p50": 582.4075,
+          "mean": 569.2432333333333,
+          "stdev": 71.43401410594609,
+          "p95": null,
+          "mean_ci95": [
+            540.1110666666667,
+            590.7160333333334
+          ]
+        },
+        "max_send_lag_ms": {
+          "n": 30,
+          "p50": 1.7345000000000002,
+          "mean": 1.8005666666666669,
+          "stdev": 0.5967298056235671,
+          "p95": null,
+          "mean_ci95": [
+            1.6269,
+            2.0356333333333336
+          ]
+        }
+      },
+      "barge_in": {
+        "attempted": 30,
+        "failures": 0,
+        "reply_already_finished": 0,
+        "skipped": 0,
+        "signal_ms": {
+          "n": 30,
+          "p50": 681.1804999999999,
+          "mean": 671.9015,
+          "stdev": 104.43251606222177,
+          "p95": null
+        },
+        "audible_after_ms": {
+          "n": 30,
+          "p50": 1040.0,
+          "mean": 1040.3333333333333,
+          "stdev": 277.4574628265762,
+          "p95": null
+        },
+        "stopped_while_playing": 30,
+        "stopped_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "signals": {
+          "interrupted": 30
+        }
+      }
+    },
+    "Voice Pipes": {
+      "attempts": 30,
+      "outcomes": {
+        "ok": 30,
+        "fragment": 0,
+        "premature": 0,
+        "error": 0
+      },
+      "ok_ci95": [
+        0.8864829086095221,
+        1.0
+      ],
+      "premature_ci95": [
+        0.0,
+        0.113517091390478
+      ],
+      "several_commits": 0,
+      "early_commits": 4,
+      "harness_llm_warmups": {
+        "n": 60,
+        "p50": 61.103,
+        "mean": 66.34098333333333,
+        "stdev": 23.371347430018506,
+        "p95": null
+      },
+      "unique_ok_clips": 30,
+      "pre_boundary_pcm": 0,
+      "ok_within_2s": 24,
+      "errors": {},
+      "transcription": {
+        "annotated_turns": 30,
+        "whole_question_heard": 30,
+        "whole_question_rate": 1.0,
+        "word_edits": 58,
+        "reference_words": 677,
+        "word_error_rate": 0.08567208271787297
+      },
+      "metrics": {
+        "audible_ms": {
+          "n": 30,
+          "p50": 1757.2195000000002,
+          "mean": 1727.6343333333332,
+          "stdev": 242.20629766056203,
+          "p95": null,
+          "mean_ci95": [
+            1641.7823333333333,
+            1812.0647333333334
+          ]
+        },
+        "first_pcm_ms": {
+          "n": 30,
+          "p50": 1521.9415,
+          "mean": 1543.9676666666667,
+          "stdev": 214.31082230599384,
+          "p95": null,
+          "mean_ci95": [
+            1469.7506,
+            1619.386
+          ]
+        },
+        "quiet_start_ms": {
+          "n": 30,
+          "p50": 170.0,
+          "mean": 183.66666666666666,
+          "stdev": 80.87808335894275,
+          "p95": null,
+          "mean_ci95": [
+            154.66666666666666,
+            211.0
+          ]
+        },
+        "turn_end_ms": {
+          "n": 30,
+          "p50": 884.8019999999999,
+          "mean": 882.2906,
+          "stdev": 156.86064893876238,
+          "p95": null,
+          "mean_ci95": [
+            825.0567666666667,
+            937.2955333333333
+          ]
+        },
+        "max_send_lag_ms": {
+          "n": 30,
+          "p50": 1.6515,
+          "mean": 1.6999,
+          "stdev": 0.6383354620173984,
+          "p95": null,
+          "mean_ci95": [
+            1.4877,
+            1.937
+          ]
+        }
+      },
+      "barge_in": {
+        "attempted": 30,
+        "failures": 0,
+        "reply_already_finished": 0,
+        "skipped": 0,
+        "signal_ms": {
+          "n": 30,
+          "p50": 250.40200000000002,
+          "mean": 235.1535,
+          "stdev": 106.02064990685736,
+          "p95": null
+        },
+        "audible_after_ms": {
+          "n": 30,
+          "p50": 330.0,
+          "mean": 319.6666666666667,
+          "stdev": 162.57588855740536,
+          "p95": null
+        },
+        "stopped_while_playing": 30,
+        "stopped_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "signals": {
+          "clear_audio:server_vad": 30
+        }
+      }
+    }
+  },
+  "paired_audible_ms": [
+    {
+      "a": "Hugging Face Speech-to-Speech",
+      "b": "Pipecat",
+      "clips": 30,
+      "median_diff": 62.104499999999916,
+      "mean_diff": 38.267166666666625,
+      "median_ci95": [
+        -103.1875,
+        145.45399999999995
+      ],
+      "mean_ci95": [
+        -49.68360000000007,
+        133.0226666666666
+      ]
+    },
+    {
+      "a": "Hugging Face Speech-to-Speech",
+      "b": "LiveKit Agents",
+      "clips": 30,
+      "median_diff": 297.49300000000005,
+      "mean_diff": 295.33783333333326,
+      "median_ci95": [
+        213.91099999999994,
+        358.99
+      ],
+      "mean_ci95": [
+        207.44173333333327,
+        383.1337
+      ]
+    },
+    {
+      "a": "Hugging Face Speech-to-Speech",
+      "b": "LiveKit Agents (500 ms interruption)",
+      "clips": 30,
+      "median_diff": 275.63350000000014,
+      "mean_diff": 281.60836666666665,
+      "median_ci95": [
+        128.89999999999998,
+        372.95050000000003
+      ],
+      "mean_ci95": [
+        188.20686666666668,
+        375.55946666666665
+      ]
+    },
+    {
+      "a": "Hugging Face Speech-to-Speech",
+      "b": "Voice Pipes",
+      "clips": 30,
+      "median_diff": 285.5205000000001,
+      "mean_diff": 293.6251333333333,
+      "median_ci95": [
+        174.7394999999999,
+        372.65599999999995
+      ],
+      "mean_ci95": [
+        200.27949999999998,
+        390.9968
+      ]
+    },
+    {
+      "a": "Pipecat",
+      "b": "LiveKit Agents",
+      "clips": 30,
+      "median_diff": 263.1880000000001,
+      "mean_diff": 257.0706666666667,
+      "median_ci95": [
+        173.6785000000001,
+        312.2165
+      ],
+      "mean_ci95": [
+        216.02333333333334,
+        300.4168
+      ]
+    },
+    {
+      "a": "Pipecat",
+      "b": "LiveKit Agents (500 ms interruption)",
+      "clips": 30,
+      "median_diff": 250.85350000000005,
+      "mean_diff": 243.34120000000004,
+      "median_ci95": [
+        186.23800000000006,
+        308.64750000000004
+      ],
+      "mean_ci95": [
+        180.6181333333334,
+        307.06370000000004
+      ]
+    },
+    {
+      "a": "Pipecat",
+      "b": "Voice Pipes",
+      "clips": 30,
+      "median_diff": 243.63100000000009,
+      "mean_diff": 255.35796666666667,
+      "median_ci95": [
+        172.64199999999983,
+        333.2035000000001
+      ],
+      "mean_ci95": [
+        197.72853333333336,
+        315.58070000000004
+      ]
+    },
+    {
+      "a": "LiveKit Agents",
+      "b": "LiveKit Agents (500 ms interruption)",
+      "clips": 30,
+      "median_diff": -14.962999999999965,
+      "mean_diff": -13.729466666666614,
+      "median_ci95": [
+        -66.64699999999993,
+        26.687000000000012
+      ],
+      "mean_ci95": [
+        -59.88589999999994,
+        30.473900000000057
+      ]
+    },
+    {
+      "a": "LiveKit Agents",
+      "b": "Voice Pipes",
+      "clips": 30,
+      "median_diff": 4.2485000000000355,
+      "mean_diff": -1.7126999999999877,
+      "median_ci95": [
+        -34.02149999999983,
+        36.191499999999905
+      ],
+      "mean_ci95": [
+        -55.68539999999999,
+        50.64266666666666
+      ]
+    },
+    {
+      "a": "LiveKit Agents (500 ms interruption)",
+      "b": "Voice Pipes",
+      "clips": 30,
+      "median_diff": 8.180999999999926,
+      "mean_diff": 12.016766666666626,
+      "median_ci95": [
+        -31.156000000000176,
+        61.778499999999894
+      ],
+      "mean_ci95": [
+        -34.83050000000002,
+        62.02789999999995
+      ]
+    }
+  ],
+  "footprint": {
+    "frameworks": {
+      "LiveKit Agents (500 ms interruption)": {
+        "cold_start_s": 3.8701589185002376,
+        "service": {
+          "service": "livekit",
+          "image_bytes": 296930200,
+          "idle_mem_bytes": 149684224.0,
+          "peak_mem_bytes": 176580198.4,
+          "turn_cpu_percent": 5.302494945054945,
+          "full_turn_cpu_percent": 5.574696300121828,
+          "samples": 355
+        },
+        "adapter": {
+          "service": "speech-api",
+          "image_bytes": 88503319,
+          "idle_mem_bytes": 52407828.480000004,
+          "peak_mem_bytes": 62589501.44,
+          "turn_cpu_percent": 1.406956855921856,
+          "full_turn_cpu_percent": 1.4884217366739059,
+          "samples": 355
+        }
+      },
+      "Pipecat": {
+        "cold_start_s": 3.3193099604986855,
+        "service": {
+          "service": "pipecat",
+          "image_bytes": 148063894,
+          "idle_mem_bytes": 100621352.96000001,
+          "peak_mem_bytes": 188848537.6,
+          "turn_cpu_percent": 5.77819779895073,
+          "full_turn_cpu_percent": 5.941799913631254,
+          "samples": 352
+        },
+        "adapter": {
+          "service": "speech-api",
+          "image_bytes": 88503319,
+          "idle_mem_bytes": 52323942.400000006,
+          "peak_mem_bytes": 63124275.2,
+          "turn_cpu_percent": 1.7452126476397165,
+          "full_turn_cpu_percent": 1.7241789601614965,
+          "samples": 352
+        }
+      },
+      "Hugging Face Speech-to-Speech": {
+        "cold_start_s": 17.84309400500024,
+        "service": {
+          "service": "hf-s2s",
+          "image_bytes": 812802292,
+          "idle_mem_bytes": 1626181992.448,
+          "peak_mem_bytes": 1704028274.688,
+          "turn_cpu_percent": 5.83712527374286,
+          "full_turn_cpu_percent": 5.994409342391017,
+          "samples": 357
+        },
+        "adapter": {
+          "service": "speech-api",
+          "image_bytes": 88503319,
+          "idle_mem_bytes": 53309603.84,
+          "peak_mem_bytes": 57671680.0,
+          "turn_cpu_percent": 1.8687869113581184,
+          "full_turn_cpu_percent": 1.89288453175486,
+          "samples": 357
+        }
+      },
+      "LiveKit Agents": {
+        "cold_start_s": 3.870489646500573,
+        "service": {
+          "service": "livekit",
+          "image_bytes": 296930200,
+          "idle_mem_bytes": 149736652.8,
+          "peak_mem_bytes": 178467635.2,
+          "turn_cpu_percent": 5.212079263272959,
+          "full_turn_cpu_percent": 5.541039537984366,
+          "samples": 344
+        },
+        "adapter": {
+          "service": "speech-api",
+          "image_bytes": 88503319,
+          "idle_mem_bytes": 52848230.4,
+          "peak_mem_bytes": 60869836.8,
+          "turn_cpu_percent": 1.5717956261130175,
+          "full_turn_cpu_percent": 1.6410205065049894,
+          "samples": 344
+        }
+      },
+      "Voice Pipes": {
+        "cold_start_s": 1.8430417930003387,
+        "service": {
+          "service": "voice-pipes-bargein",
+          "image_bytes": 63384484,
+          "idle_mem_bytes": 47657779.2,
+          "peak_mem_bytes": 73358376.96,
+          "turn_cpu_percent": 1.6038271910050284,
+          "full_turn_cpu_percent": 1.714713761007164,
+          "samples": 343
+        }
+      }
+    },
+    "shared": {
+      "stt": {
+        "image_bytes": 561533064,
+        "peak_mem_bytes": 1331439861.76,
+        "mean_cpu_percent": 19.16453808591518,
+        "samples": 1751
+      },
+      "llm": {
+        "image_bytes": 306680370,
+        "peak_mem_bytes": 1430224109.568,
+        "mean_cpu_percent": 30.22393722444995,
+        "samples": 1751
+      },
+      "tts": {
+        "image_bytes": 378558469,
+        "peak_mem_bytes": 868954931.2,
+        "mean_cpu_percent": 31.215719652883287,
+        "samples": 1751
+      }
+    }
+  }
+}

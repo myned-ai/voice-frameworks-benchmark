@@ -1,0 +1,113 @@
+{
+  "started_utc": "2026-12-16T12:56:41.983447+00:00",
+  "options": {
+    "config": "/home/user/bench/runs/rerun2/lanes/01-simulated/targets.matched.json",
+    "framework": "['hf-s2s']",
+    "manifest": "/home/user/bench/runs/rerun2/lanes/01-simulated/runs/human-questions/clips.aligned.json",
+    "warmup_manifest": "/home/user/bench/runs/rerun2/lanes/01-simulated/runs/human-questions/warmups.aligned.json",
+    "output": "/home/user/bench/runs/rerun2/concurrency-soak-hf-s2s",
+    "levels": "8",
+    "passes": "1",
+    "only_pass": "None",
+    "only_levels": "None",
+    "turns": "40",
+    "turns_per_caller": "265",
+    "seed": "42",
+    "stagger": "12.0",
+    "think_min": "0.3",
+    "think_max": "0.9",
+    "timeout": "15",
+    "idle_gap": "1.5",
+    "reply_audio_s": "2.4",
+    "session_settle": "1",
+    "threshold_dbfs": "-45",
+    "coverage_threshold": "0.7",
+    "stats_interval": "0.5",
+    "max_workers": "4",
+    "client_spawn_s": "4.0",
+    "build": "False",
+    "report_only": "None"
+  },
+  "targets": [
+    {
+      "id": "hf-s2s",
+      "name": "Hugging Face Speech-to-Speech",
+      "protocol": "hf-s2s",
+      "url": "ws://127.0.0.1:9765/v1/realtime",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "hf-s2s",
+        "service": "hf-s2s",
+        "adapters": [
+          "speech-api"
+        ]
+      }
+    },
+    {
+      "id": "pipecat",
+      "name": "Pipecat",
+      "protocol": "pcm-websocket",
+      "url": "ws://127.0.0.1:10810/ws",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "pipecat",
+        "service": "pipecat",
+        "adapters": [
+          "speech-api"
+        ]
+      }
+    },
+    {
+      "id": "livekit",
+      "name": "LiveKit Agents",
+      "protocol": "pcm-websocket",
+      "url": "ws://127.0.0.1:11820/ws",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "livekit",
+        "service": "livekit",
+        "adapters": [
+          "speech-api"
+        ]
+      }
+    },
+    {
+      "id": "voice-pipes-bargein",
+      "name": "Voice Pipes",
+      "ref": "myned-ai/voice-pipes, 0.5.0 + unreleased commits; the commit is set once, as VOICE_PIPES_REF of this service in compose.yaml",
+      "protocol": "voice-pipes",
+      "url": "ws://127.0.0.1:12803/ws",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "voice-pipes-bargein",
+        "service": "voice-pipes-bargein"
+      }
+    }
+  ],
+  "levels": [
+    8
+  ],
+  "compose_files": [
+    "compose.yaml",
+    "compose.concurrency.yaml"
+  ],
+  "argv": [
+    "concurrency.py",
+    "--framework",
+    "hf-s2s",
+    "--levels",
+    "8",
+    "--turns-per-caller",
+    "265",
+    "--passes",
+    "1",
+    "--output",
+    "/home/user/bench/runs/rerun2/concurrency-soak-hf-s2s"
+  ],
+  "shared_images": "[{\"ID\":\"sha256:0af9bb040fcfcf00d049d053701c822e45610502bb54750e7302fb7f027bd53f\",\"ContainerName\":\"vfb-conc-97091fac-stt-1\",\"Repository\":\"voice-framework-comparison/sim-providers\",\"Tag\":\"local\",\"Platform\":\"linux/amd64\",\"Size\":88509223,\"LastTagTime\":\"2026-12-16T12:55:23.590589664Z\"},{\"ID\":\"sha256:0af9bb040fcfcf00d049d053701c822e45610502bb54750e7302fb7f027bd53f\",\"ContainerName\":\"vfb-conc-97091fac-tts-1\",\"Repository\":\"voice-framework-comparison/sim-providers\",\"Tag\":\"local\",\"Platform\":\"linux/amd64\",\"Size\":88509223,\"LastTagTime\":\"2026-12-16T12:55:23.590589664Z\"},{\"ID\":\"sha256:0af9bb040fcfcf00d049d053701c822e45610502bb54750e7302fb7f027bd53f\",\"ContainerName\":\"vfb-conc-97091fac-llm-1\",\"Repository\":\"voice-framework-comparison/sim-providers\",\"Tag\":\"local\",\"Platform\":\"linux/amd64\",\"Size\":88509223,\"LastTagTime\":\"2026-12-16T12:55:23.590589664Z\"}]\n\n",
+  "finished_utc": "2026-12-16T13:58:14.510003+00:00"
+}

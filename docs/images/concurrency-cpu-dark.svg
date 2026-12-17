@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="446" viewBox="0 0 640 446" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<rect width="640" height="446" rx="12" fill="#14213d"/>
+<text x="24" y="34" font-size="12" fill="#7fd8b5" font-weight="700" letter-spacing="1.5">SIMULTANEOUS CONVERSATIONS · STAND-IN MODELS</text>
+<text x="24" y="64" font-size="22" fill="#f5f1e8" font-weight="700">Framework CPU as conversations are added</text>
+<line x1="64" y1="330.0" x2="436" y2="330.0" stroke="#2c3a5e"/>
+<text x="54" y="334.0" font-size="12" fill="#b3bcd1" text-anchor="end">0%</text>
+<line x1="64" y1="275.0" x2="436" y2="275.0" stroke="#2c3a5e"/>
+<text x="54" y="279.0" font-size="12" fill="#b3bcd1" text-anchor="end">50%</text>
+<line x1="64" y1="220.0" x2="436" y2="220.0" stroke="#2c3a5e"/>
+<text x="54" y="224.0" font-size="12" fill="#b3bcd1" text-anchor="end">100%</text>
+<line x1="64" y1="165.0" x2="436" y2="165.0" stroke="#2c3a5e"/>
+<text x="54" y="169.0" font-size="12" fill="#b3bcd1" text-anchor="end">150%</text>
+<line x1="64" y1="110.0" x2="436" y2="110.0" stroke="#b3bcd1" stroke-dasharray="4 3"/>
+<text x="54" y="114.0" font-size="12" fill="#b3bcd1" text-anchor="end">200%</text>
+<text x="70" y="103.0" font-size="12" fill="#b3bcd1" >Limit: 2 cores</text>
+<text x="64.0" y="350" font-size="12" fill="#b3bcd1" text-anchor="middle">1</text>
+<text x="148.0" y="350" font-size="12" fill="#b3bcd1" text-anchor="middle">8</text>
+<text x="244.0" y="350" font-size="12" fill="#b3bcd1" text-anchor="middle">16</text>
+<text x="436.0" y="350" font-size="12" fill="#b3bcd1" text-anchor="middle">32</text>
+<text x="250.0" y="370" font-size="12" fill="#b3bcd1" text-anchor="middle">Simultaneous conversations</text>
+<polyline points="64.0,323.9 148.0,283.6 244.0,229.7 436.0,111.3" fill="none" stroke="#b3bcd1" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="64.0" cy="323.9" r="3.5" fill="#b3bcd1" stroke="#14213d" stroke-width="1.5"/>
+<circle cx="148.0" cy="283.6" r="3.5" fill="#b3bcd1" stroke="#14213d" stroke-width="1.5"/>
+<circle cx="244.0" cy="229.7" r="3.5" fill="#b3bcd1" stroke="#14213d" stroke-width="1.5"/>
+<circle cx="436.0" cy="111.3" r="3.5" fill="#b3bcd1" stroke="#14213d" stroke-width="1.5"/>
+<polyline points="64.0,324.2 148.0,293.8 244.0,258.5 436.0,180.4" fill="none" stroke="#b3bcd1" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="64.0" cy="324.2" r="3.5" fill="#b3bcd1" stroke="#14213d" stroke-width="1.5"/>
+<circle cx="148.0" cy="293.8" r="3.5" fill="#b3bcd1" stroke="#14213d" stroke-width="1.5"/>
+<circle cx="244.0" cy="258.5" r="3.5" fill="#b3bcd1" stroke="#14213d" stroke-width="1.5"/>
+<circle cx="436.0" cy="180.4" r="3.5" fill="#b3bcd1" stroke="#14213d" stroke-width="1.5"/>
+<polyline points="64.0,323.5 148.0,287.5 244.0,243.8 436.0,175.2" fill="none" stroke="#b3bcd1" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="64.0" cy="323.5" r="3.5" fill="#b3bcd1" stroke="#14213d" stroke-width="1.5"/>
+<circle cx="148.0" cy="287.5" r="3.5" fill="#b3bcd1" stroke="#14213d" stroke-width="1.5"/>
+<circle cx="244.0" cy="243.8" r="3.5" fill="#b3bcd1" stroke="#14213d" stroke-width="1.5"/>
+<circle cx="436.0" cy="175.2" r="3.5" fill="#b3bcd1" stroke="#14213d" stroke-width="1.5"/>
+<polyline points="64.0,328.1 148.0,321.7 244.0,315.0 436.0,299.8" fill="none" stroke="#b3bcd1" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="64.0" cy="328.1" r="3.5" fill="#b3bcd1" stroke="#14213d" stroke-width="1.5"/>
+<circle cx="148.0" cy="321.7" r="3.5" fill="#b3bcd1" stroke="#14213d" stroke-width="1.5"/>
+<circle cx="244.0" cy="315.0" r="3.5" fill="#b3bcd1" stroke="#14213d" stroke-width="1.5"/>
+<circle cx="436.0" cy="299.8" r="3.5" fill="#b3bcd1" stroke="#14213d" stroke-width="1.5"/>
+<text x="448" y="303.8" font-size="13" fill="#f5f1e8" >Voice Pipes <tspan font-weight="700">27%</tspan></text>
+<text x="448" y="184.4" font-size="13" fill="#f5f1e8" >LiveKit <tspan font-weight="700">136%</tspan></text>
+<text x="448" y="167.4" font-size="13" fill="#f5f1e8" >Pipecat <tspan font-weight="700">141%</tspan></text>
+<text x="448" y="115.3" font-size="13" fill="#f5f1e8" >HF Speech-to-Speech <tspan font-weight="700">199%</tspan></text>
+<rect x="24" y="391" width="3" height="38" fill="#7fd8b5"/>
+<text x="36" y="404" font-size="13" fill="#b3bcd1" >Framework container only, one process on two cores; 100% is one core. Lower is</text>
+<text x="36" y="422" font-size="13" fill="#b3bcd1" >better. The models are fixed-delay stand-ins, so this is not a real deployment.</text>
+</svg>

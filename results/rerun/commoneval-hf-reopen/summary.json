@@ -1,0 +1,304 @@
+{
+  "coverage_threshold": 0.7,
+  "frameworks": {
+    "Hugging Face Speech-to-Speech": {
+      "attempts": 166,
+      "outcomes": {
+        "ok": 161,
+        "fragment": 3,
+        "premature": 0,
+        "error": 2
+      },
+      "ok_ci95": [
+        0.9314355831785572,
+        0.987067304217699
+      ],
+      "premature_ci95": [
+        0.0,
+        0.022618722386034986
+      ],
+      "several_commits": 6,
+      "early_commits": 6,
+      "harness_llm_warmups": {
+        "n": 190,
+        "p50": 42.385999999999996,
+        "mean": 45.64567368421053,
+        "stdev": 14.277578805932793,
+        "p95": 57.738
+      },
+      "unique_ok_clips": 161,
+      "pre_boundary_pcm": 0,
+      "ok_within_2s": 93,
+      "errors": {
+        "TimeoutError: No audible response by deadline": 2
+      },
+      "transcription": {
+        "annotated_turns": 166,
+        "whole_question_heard": 161,
+        "whole_question_rate": 0.9698795180722891,
+        "word_edits": 71,
+        "reference_words": 1383,
+        "word_error_rate": 0.05133767172812726
+      },
+      "metrics": {
+        "audible_ms": {
+          "n": 161,
+          "p50": 1942.609,
+          "mean": 1996.131950310559,
+          "stdev": 405.5207858006603,
+          "p95": 2589.999,
+          "mean_ci95": [
+            1936.8702298136648,
+            2057.8799192546585
+          ]
+        },
+        "first_pcm_ms": {
+          "n": 161,
+          "p50": 1785.639,
+          "mean": 1860.5418881987578,
+          "stdev": 399.16454790975604,
+          "p95": 2519.234,
+          "mean_ci95": [
+            1801.9945217391305,
+            1922.3301801242235
+          ]
+        },
+        "quiet_start_ms": {
+          "n": 161,
+          "p50": 130.0,
+          "mean": 135.59006211180125,
+          "stdev": 119.29398937340103,
+          "p95": 330.0,
+          "mean_ci95": [
+            117.26708074534162,
+            152.98136645962734
+          ]
+        },
+        "turn_end_ms": {
+          "n": 161,
+          "p50": 1628.409,
+          "mean": 1693.2725838509316,
+          "stdev": 388.3242564972854,
+          "p95": 2313.654,
+          "mean_ci95": [
+            1635.6437391304348,
+            1753.755298136646
+          ]
+        },
+        "vad_stop_ms": {
+          "n": 161,
+          "p50": 1628.294,
+          "mean": 1693.143403726708,
+          "stdev": 388.3251230562217,
+          "p95": 2313.592,
+          "mean_ci95": [
+            1635.521291925466,
+            1753.6383540372672
+          ]
+        },
+        "max_send_lag_ms": {
+          "n": 161,
+          "p50": 2.075,
+          "mean": 2.123708074534161,
+          "stdev": 0.21144628868082413,
+          "p95": 2.358,
+          "mean_ci95": [
+            2.0944223602484473,
+            2.15755900621118
+          ]
+        }
+      }
+    },
+    "Hugging Face Speech-to-Speech (turn reopening on)": {
+      "attempts": 166,
+      "outcomes": {
+        "ok": 161,
+        "fragment": 3,
+        "premature": 0,
+        "error": 2
+      },
+      "ok_ci95": [
+        0.9314355831785572,
+        0.987067304217699
+      ],
+      "premature_ci95": [
+        0.0,
+        0.022618722386034986
+      ],
+      "several_commits": 6,
+      "early_commits": 6,
+      "harness_llm_warmups": {
+        "n": 190,
+        "p50": 42.3505,
+        "mean": 45.99347894736842,
+        "stdev": 16.310998716160885,
+        "p95": 57.632
+      },
+      "unique_ok_clips": 161,
+      "pre_boundary_pcm": 0,
+      "ok_within_2s": 91,
+      "errors": {
+        "TimeoutError: No audible response by deadline": 2
+      },
+      "transcription": {
+        "annotated_turns": 166,
+        "whole_question_heard": 161,
+        "whole_question_rate": 0.9698795180722891,
+        "word_edits": 71,
+        "reference_words": 1383,
+        "word_error_rate": 0.05133767172812726
+      },
+      "metrics": {
+        "audible_ms": {
+          "n": 161,
+          "p50": 1943.362,
+          "mean": 1996.946795031056,
+          "stdev": 410.77180032939395,
+          "p95": 2575.571,
+          "mean_ci95": [
+            1937.4732857142858,
+            2061.25199378882
+          ]
+        },
+        "first_pcm_ms": {
+          "n": 161,
+          "p50": 1814.944,
+          "mean": 1866.5120124223604,
+          "stdev": 400.0179540334563,
+          "p95": 2495.571,
+          "mean_ci95": [
+            1807.1894658385095,
+            1929.3583291925465
+          ]
+        },
+        "quiet_start_ms": {
+          "n": 161,
+          "p50": 130.0,
+          "mean": 130.43478260869566,
+          "stdev": 112.5241519968433,
+          "p95": 330.0,
+          "mean_ci95": [
+            113.91304347826087,
+            147.14285714285714
+          ]
+        },
+        "turn_end_ms": {
+          "n": 161,
+          "p50": 1641.95,
+          "mean": 1699.2259316770187,
+          "stdev": 387.5821449746996,
+          "p95": 2313.609,
+          "mean_ci95": [
+            1641.746701863354,
+            1760.4650621118012
+          ]
+        },
+        "vad_stop_ms": {
+          "n": 161,
+          "p50": 1641.86,
+          "mean": 1699.0929130434781,
+          "stdev": 387.59415402393506,
+          "p95": 2313.539,
+          "mean_ci95": [
+            1641.6093291925467,
+            1760.3184906832298
+          ]
+        },
+        "max_send_lag_ms": {
+          "n": 161,
+          "p50": 2.075,
+          "mean": 2.194472049689441,
+          "stdev": 0.5395975243423542,
+          "p95": 3.0,
+          "mean_ci95": [
+            2.119894409937888,
+            2.285751552795031
+          ]
+        }
+      }
+    }
+  },
+  "paired_audible_ms": [
+    {
+      "a": "Hugging Face Speech-to-Speech",
+      "b": "Hugging Face Speech-to-Speech (turn reopening on)",
+      "clips": 161,
+      "median_diff": 1.4790000000000418,
+      "mean_diff": -0.8148447204968863,
+      "median_ci95": [
+        -18.129000000000133,
+        31.264000000000124
+      ],
+      "mean_ci95": [
+        -25.00508695652173,
+        21.913354037267105
+      ]
+    }
+  ],
+  "footprint": {
+    "frameworks": {
+      "Hugging Face Speech-to-Speech (turn reopening on)": {
+        "cold_start_s": 17.89456373449991,
+        "service": {
+          "service": "hf-s2s",
+          "image_bytes": 812802292,
+          "idle_mem_bytes": 1619202670.592,
+          "peak_mem_bytes": 1693290856.448,
+          "turn_cpu_percent": 4.968598547570754,
+          "full_turn_cpu_percent": 5.206511725845423,
+          "samples": 1512
+        },
+        "adapter": {
+          "service": "speech-api",
+          "image_bytes": 88503319,
+          "idle_mem_bytes": 53435432.96,
+          "peak_mem_bytes": 64550338.56,
+          "turn_cpu_percent": 1.7311397610762946,
+          "full_turn_cpu_percent": 1.8457054534033774,
+          "samples": 1512
+        }
+      },
+      "Hugging Face Speech-to-Speech": {
+        "cold_start_s": 17.894572298999833,
+        "service": {
+          "service": "hf-s2s",
+          "image_bytes": 812802292,
+          "idle_mem_bytes": 1638530023.424,
+          "peak_mem_bytes": 1701880791.04,
+          "turn_cpu_percent": 5.081061068527266,
+          "full_turn_cpu_percent": 5.2187672376831955,
+          "samples": 1512
+        },
+        "adapter": {
+          "service": "speech-api",
+          "image_bytes": 88503319,
+          "idle_mem_bytes": 53115617.28,
+          "peak_mem_bytes": 63984107.52,
+          "turn_cpu_percent": 1.8270652673885779,
+          "full_turn_cpu_percent": 1.8727338496422559,
+          "samples": 1512
+        }
+      }
+    },
+    "shared": {
+      "stt": {
+        "image_bytes": 561533064,
+        "peak_mem_bytes": 1248761741.312,
+        "mean_cpu_percent": 23.388903194499637,
+        "samples": 3024
+      },
+      "llm": {
+        "image_bytes": 306680370,
+        "peak_mem_bytes": 1409823014.912,
+        "mean_cpu_percent": 27.507476179886382,
+        "samples": 3024
+      },
+      "tts": {
+        "image_bytes": 378558469,
+        "peak_mem_bytes": 883005849.6,
+        "mean_cpu_percent": 31.55715680726466,
+        "samples": 3024
+      }
+    }
+  }
+}

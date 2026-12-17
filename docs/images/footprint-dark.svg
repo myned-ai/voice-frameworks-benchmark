@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="500" viewBox="0 0 640 500" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<rect width="640" height="500" rx="12" fill="#14213d"/>
+<text x="24" y="34" font-size="12" fill="#7fd8b5" font-weight="700" letter-spacing="1.5">RUNTIME FOOTPRINT · ONE CONVERSATION</text>
+<text x="24" y="64" font-size="22" fill="#f5f1e8" font-weight="700">Framework CPU and memory, lower is better</text>
+<text x="24" y="100" font-size="13" fill="#b3bcd1" font-weight="600">CPU during a turn, % of one core</text>
+<text x="24" y="131" font-size="15" fill="#f5f1e8" >HF Speech-to-Speech</text>
+<rect x="200" y="117" width="328.5" height="18" rx="3" fill="#7c88a6"/>
+<text x="616" y="131" font-size="15" fill="#f5f1e8" font-weight="700" text-anchor="end">5.6%</text>
+<text x="24" y="165" font-size="15" fill="#f5f1e8" >LiveKit</text>
+<rect x="200" y="151" width="308.6" height="18" rx="3" fill="#7c88a6"/>
+<text x="616" y="165" font-size="15" fill="#f5f1e8" font-weight="700" text-anchor="end">5.2%</text>
+<text x="24" y="199" font-size="15" fill="#f5f1e8" >Pipecat</text>
+<rect x="200" y="185" width="330.0" height="18" rx="3" fill="#7c88a6"/>
+<text x="616" y="199" font-size="15" fill="#f5f1e8" font-weight="700" text-anchor="end">5.6%</text>
+<text x="24" y="233" font-size="15" fill="#f5f1e8" >Voice Pipes</text>
+<rect x="200" y="219" width="98.1" height="18" rx="3" fill="#7c88a6"/>
+<text x="616" y="233" font-size="15" fill="#f5f1e8" font-weight="700" text-anchor="end">1.7%</text>
+<rect x="24" y="258" width="592" height="1" fill="#2c3a5e"/>
+<text x="24" y="286" font-size="13" fill="#b3bcd1" font-weight="600">Peak memory</text>
+<text x="24" y="317" font-size="15" fill="#f5f1e8" >HF Speech-to-Speech</text>
+<rect x="200" y="303" width="330.0" height="18" rx="3" fill="#7c88a6"/>
+<text x="208" y="316" font-size="11.5" fill="#f5f1e8" >built to hold its models in this process</text>
+<text x="616" y="317" font-size="15" fill="#f5f1e8" font-weight="700" text-anchor="end">1,624 MiB</text>
+<text x="24" y="351" font-size="15" fill="#f5f1e8" >LiveKit</text>
+<rect x="200" y="337" width="40.3" height="18" rx="3" fill="#7c88a6"/>
+<text x="616" y="351" font-size="15" fill="#f5f1e8" font-weight="700" text-anchor="end">198 MiB</text>
+<text x="24" y="385" font-size="15" fill="#f5f1e8" >Pipecat</text>
+<rect x="200" y="371" width="48.0" height="18" rx="3" fill="#7c88a6"/>
+<text x="616" y="385" font-size="15" fill="#f5f1e8" font-weight="700" text-anchor="end">236 MiB</text>
+<text x="24" y="419" font-size="15" fill="#f5f1e8" >Voice Pipes</text>
+<rect x="200" y="405" width="16.0" height="18" rx="3" fill="#7c88a6"/>
+<text x="616" y="419" font-size="15" fill="#f5f1e8" font-weight="700" text-anchor="end">79 MiB</text>
+<rect x="24" y="449" width="3" height="38" fill="#7fd8b5"/>
+<text x="36" y="462" font-size="13" fill="#b3bcd1" >Framework process only. The shared models used far more CPU, and are not counted.</text>
+<text x="36" y="480" font-size="13" fill="#b3bcd1" >Voice Pipes ran a build with only the features this benchmark uses. See the notes.</text>
+</svg>

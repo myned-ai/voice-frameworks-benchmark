@@ -1,0 +1,593 @@
+[
+  {
+    "framework": "LiveKit Agents",
+    "level": 8,
+    "passes": 3,
+    "startup_errors": [],
+    "session_errors": [],
+    "attempted": 120,
+    "ok": 120,
+    "outcomes": {
+      "ok": 120
+    },
+    "timeouts": 0,
+    "ok_turns_per_s": 0.5783224538653539,
+    "audible_ms": {
+      "n": 120,
+      "p50": 1664.6970000000001,
+      "mean": 1642.2138166666666,
+      "p95": 1687.134
+    },
+    "reply_complete_ms": {
+      "n": 120,
+      "p50": 2149.0875,
+      "mean": 2126.8409833333335,
+      "p95": 2171.149
+    },
+    "turn_end_ms": {
+      "n": 120,
+      "p50": 1059.8605,
+      "mean": 1036.3767916666666,
+      "p95": 1080.506
+    },
+    "framework_cpu_percent": 34.406074481074484,
+    "framework_cpu_samples": 78,
+    "framework_peak_mem_bytes": 419744972.8,
+    "framework_idle_mem_bytes": 297515963.73333335,
+    "adapter_cpu_percent": 2.0959981684981686,
+    "adapter_peak_mem_bytes": 58867056.64,
+    "stt_cpu_percent": 2.6248382173382176,
+    "llm_cpu_percent": 1.5294398656898658,
+    "tts_cpu_percent": 1.439871794871795,
+    "turns_active_mean": 7.6593216752549464,
+    "turns_active_max": 8,
+    "sessions_open_mean": 8.0,
+    "sessions_open_max": 8,
+    "speaking_mean": 5.087385307007937,
+    "window_s": 56.00666666666667,
+    "send_lag_p50_ms": 1.9625,
+    "send_lag_max_ms": 3.414,
+    "session_send_lag_max_ms": 3.414,
+    "late_speech_frames": 0,
+    "sim_requests": {
+      "tts": 152,
+      "llm": 152,
+      "stt": 201,
+      "stt_low_score": 0
+    },
+    "start_s": 3.3366666666666664
+  },
+  {
+    "framework": "Pipecat",
+    "level": 8,
+    "passes": 3,
+    "startup_errors": [],
+    "session_errors": [],
+    "attempted": 120,
+    "ok": 120,
+    "outcomes": {
+      "ok": 120
+    },
+    "timeouts": 0,
+    "ok_turns_per_s": 0.5853479729054989,
+    "audible_ms": {
+      "n": 120,
+      "p50": 1763.2745,
+      "mean": 1750.0786,
+      "p95": 1823.621
+    },
+    "reply_complete_ms": {
+      "n": 120,
+      "p50": 4044.2169999999996,
+      "mean": 4030.9602,
+      "p95": 4104.883
+    },
+    "turn_end_ms": {
+      "n": 120,
+      "p50": 1060.0815,
+      "mean": 1045.606775,
+      "p95": 1120.123
+    },
+    "framework_cpu_percent": 42.17131105006105,
+    "framework_cpu_samples": 78,
+    "framework_peak_mem_bytes": 362597580.8,
+    "framework_idle_mem_bytes": 217859140.26666665,
+    "adapter_cpu_percent": 2.2267643467643468,
+    "adapter_peak_mem_bytes": 64372080.64,
+    "stt_cpu_percent": 2.3870894383394385,
+    "llm_cpu_percent": 1.5286080586080588,
+    "tts_cpu_percent": 1.460479242979243,
+    "turns_active_mean": 7.657573082237185,
+    "turns_active_max": 8,
+    "sessions_open_mean": 8.0,
+    "sessions_open_max": 8,
+    "speaking_mean": 5.142018604615667,
+    "window_s": 55.34,
+    "send_lag_p50_ms": 2.0105,
+    "send_lag_max_ms": 2.766,
+    "session_send_lag_max_ms": 2.766,
+    "late_speech_frames": 0,
+    "sim_requests": {
+      "llm": 152,
+      "tts": 144,
+      "stt": 192,
+      "stt_low_score": 0
+    },
+    "start_s": 2.3699999999999997
+  },
+  {
+    "framework": "LiveKit Agents",
+    "level": 16,
+    "passes": 3,
+    "startup_errors": [],
+    "session_errors": [],
+    "attempted": 192,
+    "ok": 192,
+    "outcomes": {
+      "ok": 192
+    },
+    "timeouts": 0,
+    "ok_turns_per_s": 1.1788199345228219,
+    "audible_ms": {
+      "n": 192,
+      "p50": 1663.9395,
+      "mean": 1638.0249375,
+      "p95": 1702.284
+    },
+    "reply_complete_ms": {
+      "n": 192,
+      "p50": 2148.9049999999997,
+      "mean": 2122.7396197916664,
+      "p95": 2186.697
+    },
+    "turn_end_ms": {
+      "n": 192,
+      "p50": 1059.5565,
+      "mean": 1030.14428125,
+      "p95": 1081.425
+    },
+    "framework_cpu_percent": 72.78562962962963,
+    "framework_cpu_samples": 52,
+    "framework_peak_mem_bytes": 521247129.6,
+    "framework_idle_mem_bytes": 298494634.6666667,
+    "adapter_cpu_percent": 2.828853801169591,
+    "adapter_peak_mem_bytes": 63889735.68,
+    "stt_cpu_percent": 3.0976315789473685,
+    "llm_cpu_percent": 1.7895672514619883,
+    "tts_cpu_percent": 1.9493976608187136,
+    "turns_active_mean": 15.314674101229409,
+    "turns_active_max": 16,
+    "sessions_open_mean": 16.0,
+    "sessions_open_max": 16,
+    "speaking_mean": 10.304528491846492,
+    "window_s": 36.70333333333333,
+    "send_lag_p50_ms": 1.084,
+    "send_lag_max_ms": 2.474,
+    "session_send_lag_max_ms": 3.62,
+    "late_speech_frames": 0,
+    "sim_requests": {
+      "llm": 255,
+      "tts": 255,
+      "stt": 339,
+      "stt_low_score": 0
+    },
+    "start_s": 3.3533333333333335
+  },
+  {
+    "framework": "Pipecat",
+    "level": 16,
+    "passes": 3,
+    "startup_errors": [],
+    "session_errors": [],
+    "attempted": 192,
+    "ok": 192,
+    "outcomes": {
+      "ok": 192
+    },
+    "timeouts": 0,
+    "ok_turns_per_s": 1.1877010053636807,
+    "audible_ms": {
+      "n": 192,
+      "p50": 1765.4245,
+      "mean": 1749.3136875,
+      "p95": 1828.667
+    },
+    "reply_complete_ms": {
+      "n": 192,
+      "p50": 4047.011,
+      "mean": 4030.241734375,
+      "p95": 4109.576
+    },
+    "turn_end_ms": {
+      "n": 192,
+      "p50": 1059.8139999999999,
+      "mean": 1041.0143489583334,
+      "p95": 1120.041
+    },
+    "framework_cpu_percent": 85.58292592592592,
+    "framework_cpu_samples": 51,
+    "framework_peak_mem_bytes": 474375782.4,
+    "framework_idle_mem_bytes": 217824187.73333335,
+    "adapter_cpu_percent": 2.676740740740741,
+    "adapter_peak_mem_bytes": 62652416.0,
+    "stt_cpu_percent": 2.921925925925926,
+    "llm_cpu_percent": 1.6475555555555557,
+    "tts_cpu_percent": 1.6203333333333332,
+    "turns_active_mean": 15.314321522871586,
+    "turns_active_max": 16,
+    "sessions_open_mean": 16.0,
+    "sessions_open_max": 16,
+    "speaking_mean": 10.409181099182847,
+    "window_s": 36.169999999999995,
+    "send_lag_p50_ms": 1.088,
+    "send_lag_max_ms": 3.04,
+    "session_send_lag_max_ms": 3.235,
+    "late_speech_frames": 0,
+    "sim_requests": {
+      "tts": 240,
+      "stt": 327,
+      "llm": 255,
+      "stt_low_score": 0
+    },
+    "start_s": 2.42
+  },
+  {
+    "framework": "LiveKit Agents",
+    "level": 32,
+    "passes": 3,
+    "startup_errors": [],
+    "session_errors": [],
+    "attempted": 384,
+    "ok": 384,
+    "outcomes": {
+      "ok": 384
+    },
+    "timeouts": 0,
+    "ok_turns_per_s": 2.3144846946254067,
+    "audible_ms": {
+      "n": 384,
+      "p50": 1671.004,
+      "mean": 1648.581921875,
+      "p95": 1713.33
+    },
+    "reply_complete_ms": {
+      "n": 384,
+      "p50": 2155.88,
+      "mean": 2134.0725260416666,
+      "p95": 2199.42
+    },
+    "turn_end_ms": {
+      "n": 384,
+      "p50": 1059.7685,
+      "mean": 1030.9456874999998,
+      "p95": 1081.018
+    },
+    "framework_cpu_percent": 159.85417892156863,
+    "framework_cpu_samples": 50,
+    "framework_peak_mem_bytes": 706949939.2,
+    "framework_idle_mem_bytes": 297970346.6666667,
+    "adapter_cpu_percent": 4.378370098039216,
+    "adapter_peak_mem_bytes": 63313018.88,
+    "stt_cpu_percent": 3.916862745098039,
+    "llm_cpu_percent": 1.754313725490196,
+    "tts_cpu_percent": 2.0769362745098037,
+    "turns_active_mean": 30.610141823163037,
+    "turns_active_max": 32,
+    "sessions_open_mean": 32.0,
+    "sessions_open_max": 32,
+    "speaking_mean": 20.399144500615154,
+    "window_s": 34.86666666666667,
+    "send_lag_p50_ms": 1.083,
+    "send_lag_max_ms": 3.583,
+    "session_send_lag_max_ms": 4.926,
+    "late_speech_frames": 0,
+    "sim_requests": {
+      "tts": 511,
+      "stt": 685,
+      "llm": 511,
+      "stt_low_score": 0
+    },
+    "start_s": 3.3866666666666667
+  },
+  {
+    "framework": "Pipecat",
+    "level": 32,
+    "passes": 3,
+    "startup_errors": [],
+    "session_errors": [],
+    "attempted": 384,
+    "ok": 384,
+    "outcomes": {
+      "ok": 384
+    },
+    "timeouts": 0,
+    "ok_turns_per_s": 2.310196655683629,
+    "audible_ms": {
+      "n": 384,
+      "p50": 1787.0425,
+      "mean": 1779.3452708333334,
+      "p95": 1889.442
+    },
+    "reply_complete_ms": {
+      "n": 384,
+      "p50": 4070.0975,
+      "mean": 4067.1440156249996,
+      "p95": 4197.418
+    },
+    "turn_end_ms": {
+      "n": 384,
+      "p50": 1060.2585,
+      "mean": 1050.123796875,
+      "p95": 1154.055
+    },
+    "framework_cpu_percent": 196.1422524509804,
+    "framework_cpu_samples": 48,
+    "framework_peak_mem_bytes": 710515097.6,
+    "framework_idle_mem_bytes": 217439709.86666667,
+    "adapter_cpu_percent": 4.278781862745098,
+    "adapter_peak_mem_bytes": 66448261.12,
+    "stt_cpu_percent": 4.148356209150326,
+    "llm_cpu_percent": 2.0541233660130715,
+    "tts_cpu_percent": 2.047982026143791,
+    "turns_active_mean": 30.59962921568285,
+    "turns_active_max": 32,
+    "sessions_open_mean": 32.0,
+    "sessions_open_max": 32,
+    "speaking_mean": 20.57267050853797,
+    "window_s": 34.49666666666667,
+    "send_lag_p50_ms": 1.083,
+    "send_lag_max_ms": 4.354,
+    "session_send_lag_max_ms": 4.354,
+    "late_speech_frames": 0,
+    "sim_requests": {
+      "tts": 480,
+      "stt": 650,
+      "llm": 511,
+      "stt_low_score": 0
+    },
+    "start_s": 2.37
+  },
+  {
+    "framework": "LiveKit Agents",
+    "level": 48,
+    "passes": 3,
+    "startup_errors": [],
+    "session_errors": [],
+    "attempted": 576,
+    "ok": 576,
+    "outcomes": {
+      "ok": 576
+    },
+    "timeouts": 0,
+    "ok_turns_per_s": 3.214454196087363,
+    "audible_ms": {
+      "n": 576,
+      "p50": 2357.58,
+      "mean": 2842.3271510416666,
+      "p95": 4658.357
+    },
+    "reply_complete_ms": {
+      "n": 576,
+      "p50": 2852.575,
+      "mean": 3326.2832187500003,
+      "p95": 5138.572
+    },
+    "turn_end_ms": {
+      "n": 576,
+      "p50": 1501.174,
+      "mean": 1871.2333993055556,
+      "p95": 3443.851
+    },
+    "framework_cpu_percent": 200.34370678534572,
+    "framework_cpu_samples": 52,
+    "framework_peak_mem_bytes": 902928793.6,
+    "framework_idle_mem_bytes": 298249966.93333334,
+    "adapter_cpu_percent": 5.265650799793601,
+    "adapter_peak_mem_bytes": 68786585.6,
+    "stt_cpu_percent": 4.280019994840042,
+    "llm_cpu_percent": 2.2434558823529414,
+    "tts_cpu_percent": 2.2847987616099075,
+    "turns_active_mean": 46.042719598155,
+    "turns_active_max": 48,
+    "sessions_open_mean": 48.0,
+    "sessions_open_max": 48,
+    "speaking_mean": 28.60672922476242,
+    "window_s": 36.63,
+    "send_lag_p50_ms": 1.082,
+    "send_lag_max_ms": 4.412,
+    "session_send_lag_max_ms": 6.907,
+    "late_speech_frames": 0,
+    "sim_requests": {
+      "tts": 740,
+      "stt": 1020,
+      "llm": 740,
+      "stt_low_score": 0
+    },
+    "start_s": 3.3699999999999997
+  },
+  {
+    "framework": "Pipecat",
+    "level": 48,
+    "passes": 3,
+    "startup_errors": [],
+    "session_errors": [],
+    "attempted": 576,
+    "ok": 319,
+    "outcomes": {
+      "ok": 319,
+      "error": 148,
+      "premature": 78,
+      "fragment": 31
+    },
+    "timeouts": 148,
+    "ok_turns_per_s": 1.6826533031536268,
+    "audible_ms": {
+      "n": 319,
+      "p50": 9776.155,
+      "mean": 10132.376445141066,
+      "p95": 14376.768
+    },
+    "reply_complete_ms": {
+      "n": 319,
+      "p50": 13288.676,
+      "mean": 13644.055034482759,
+      "p95": 17915.562
+    },
+    "turn_end_ms": {
+      "n": 319,
+      "p50": 8731.227,
+      "mean": 9095.303623824451,
+      "p95": 13363.861
+    },
+    "framework_cpu_percent": 200.21984432234433,
+    "framework_cpu_samples": 82,
+    "framework_peak_mem_bytes": 994469478.4,
+    "framework_idle_mem_bytes": 217649425.0666667,
+    "adapter_cpu_percent": 3.6896245421245424,
+    "adapter_peak_mem_bytes": 69510103.04,
+    "stt_cpu_percent": 3.2986080586080586,
+    "llm_cpu_percent": 1.8469505494505494,
+    "tts_cpu_percent": 1.8903479853479854,
+    "turns_active_mean": 46.7804876038874,
+    "turns_active_max": 48,
+    "sessions_open_mean": 48.0,
+    "sessions_open_max": 48,
+    "speaking_mean": 17.60795847095797,
+    "window_s": 56.82333333333333,
+    "send_lag_p50_ms": 1.082,
+    "send_lag_max_ms": 3.02,
+    "session_send_lag_max_ms": 3.287,
+    "late_speech_frames": 0,
+    "sim_requests": {
+      "tts": 589,
+      "llm": 622,
+      "stt": 884,
+      "stt_low_score": 53
+    },
+    "start_s": 2.2033333333333336
+  },
+  {
+    "framework": "LiveKit Agents",
+    "level": 64,
+    "passes": 3,
+    "startup_errors": [],
+    "session_errors": [],
+    "attempted": 768,
+    "ok": 278,
+    "outcomes": {
+      "ok": 278,
+      "error": 288,
+      "premature": 147,
+      "incomplete_reply": 4,
+      "fragment": 51
+    },
+    "timeouts": 288,
+    "ok_turns_per_s": 1.3892056836811169,
+    "audible_ms": {
+      "n": 278,
+      "p50": 9649.062,
+      "mean": 9901.81331294964,
+      "p95": 14572.434
+    },
+    "reply_complete_ms": {
+      "n": 278,
+      "p50": 10123.6315,
+      "mean": 10397.162514388488,
+      "p95": 15085.688
+    },
+    "turn_end_ms": {
+      "n": 278,
+      "p50": 8428.0715,
+      "mean": 8585.39966906475,
+      "p95": 13125.075
+    },
+    "framework_cpu_percent": 200.54658236714977,
+    "framework_cpu_samples": 72,
+    "framework_peak_mem_bytes": 1146756268.032,
+    "framework_idle_mem_bytes": 298040251.73333335,
+    "adapter_cpu_percent": 4.395467632850242,
+    "adapter_peak_mem_bytes": 66699919.36,
+    "stt_cpu_percent": 3.6845509661835742,
+    "llm_cpu_percent": 1.8879386473429953,
+    "tts_cpu_percent": 2.096083574879227,
+    "turns_active_mean": 62.029068925583154,
+    "turns_active_max": 64,
+    "sessions_open_mean": 64.0,
+    "sessions_open_max": 64,
+    "speaking_mean": 26.92489285688221,
+    "window_s": 50.49333333333333,
+    "send_lag_p50_ms": 1.083,
+    "send_lag_max_ms": 3.617,
+    "session_send_lag_max_ms": 3.921,
+    "late_speech_frames": 0,
+    "sim_requests": {
+      "tts": 731,
+      "llm": 740,
+      "stt": 1203,
+      "stt_low_score": 1
+    },
+    "start_s": 3.3866666666666667
+  },
+  {
+    "framework": "Pipecat",
+    "level": 64,
+    "passes": 3,
+    "startup_errors": [],
+    "session_errors": [],
+    "attempted": 768,
+    "ok": 10,
+    "outcomes": {
+      "error": 416,
+      "fragment": 180,
+      "premature": 139,
+      "incomplete_reply": 23,
+      "ok": 10
+    },
+    "timeouts": 416,
+    "ok_turns_per_s": 0.012691746796478517,
+    "audible_ms": {
+      "n": 10,
+      "p50": 13792.8305,
+      "mean": 13534.6493,
+      "p95": null
+    },
+    "reply_complete_ms": {
+      "n": 10,
+      "p50": 17933.838499999998,
+      "mean": 17049.5394,
+      "p95": null
+    },
+    "turn_end_ms": {
+      "n": 10,
+      "p50": 12679.4165,
+      "mean": 12571.6319,
+      "p95": null
+    },
+    "framework_cpu_percent": 200.12305987654318,
+    "framework_cpu_samples": 76,
+    "framework_peak_mem_bytes": 1298153865.216,
+    "framework_idle_mem_bytes": 217544567.46666667,
+    "adapter_cpu_percent": 3.2772950617283954,
+    "adapter_peak_mem_bytes": 69751275.52,
+    "stt_cpu_percent": 3.420829012345679,
+    "llm_cpu_percent": 1.7162092592592593,
+    "tts_cpu_percent": 1.9051154320987653,
+    "turns_active_mean": 62.02944676750542,
+    "turns_active_max": 64,
+    "sessions_open_mean": 64.0,
+    "sessions_open_max": 64,
+    "speaking_mean": 27.410007905624635,
+    "window_s": 52.07333333333333,
+    "send_lag_p50_ms": 1.084,
+    "send_lag_max_ms": 3.554,
+    "session_send_lag_max_ms": 3.554,
+    "late_speech_frames": 0,
+    "sim_requests": {
+      "tts": 588,
+      "llm": 626,
+      "stt": 927,
+      "stt_low_score": 81
+    },
+    "start_s": 2.3366666666666664
+  }
+]

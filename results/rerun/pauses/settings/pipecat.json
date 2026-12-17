@@ -1,0 +1,292 @@
+{
+  "target": {
+    "id": "pipecat",
+    "name": "Pipecat",
+    "protocol": "pcm-websocket",
+    "url": "ws://127.0.0.1:11810/ws",
+    "output_rate": 16000,
+    "compose": {
+      "file": "compose.yaml",
+      "profile": "pipecat",
+      "service": "pipecat",
+      "adapters": [
+        "speech-api"
+      ]
+    }
+  },
+  "services": {
+    "pipecat": {
+      "profiles": [
+        "pipecat"
+      ],
+      "build": {
+        "context": "/home/user/bench/runs/rerun/lanes/03-real/pipecat",
+        "dockerfile": "Dockerfile"
+      },
+      "cpus": 2,
+      "cpuset": "22,110,23,111",
+      "command": null,
+      "depends_on": {
+        "llm": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "speech-api": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "environment": {
+        "ENDPOINT_SILENCE_MS": "600",
+        "FRAMEWORK_DEFAULTS": "0"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "from urllib.request import urlopen; urlopen('http://localhost:8080/health', timeout=2).close()"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 12,
+        "start_period": "2m0s",
+        "start_interval": "500ms"
+      },
+      "image": "voice-framework-comparison/pipecat:local",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8080,
+          "published": "11810",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "speech-api": {
+      "profiles": [
+        "hf-s2s",
+        "pipecat",
+        "livekit"
+      ],
+      "build": {
+        "context": "/home/user/bench/runs/rerun/lanes/03-real/speech-api",
+        "dockerfile": "Dockerfile"
+      },
+      "cpus": 1,
+      "cpuset": "32,120",
+      "command": null,
+      "depends_on": {
+        "stt": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "tts": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "from urllib.request import urlopen; urlopen('http://localhost:8080/health', timeout=2).close()"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 12
+      },
+      "image": "voice-framework-comparison/speech-api:local",
+      "networks": {
+        "default": null
+      }
+    },
+    "stt": {
+      "build": {
+        "context": "/home/user/bench/runs/rerun/lanes/03-real/stt",
+        "dockerfile": "Dockerfile"
+      },
+      "cpus": 2,
+      "cpuset": "24,112,25,113",
+      "command": null,
+      "entrypoint": null,
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import grpc; grpc.channel_ready_future(grpc.insecure_channel('localhost:50051')).result(timeout=2)"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 12
+      },
+      "image": "voice-framework-comparison/stt:local",
+      "networks": {
+        "default": null
+      }
+    },
+    "llm": {
+      "cpus": 4,
+      "cpuset": "26,114,27,115,28,116,29,117",
+      "command": [
+        "-m",
+        "/models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "--alias",
+        "qwen2.5-1.5b-instruct",
+        "--host",
+        "0.0.0.0",
+        "--no-mmap",
+        "-t",
+        "4",
+        "-c",
+        "4096",
+        "-n",
+        "64",
+        "--temp",
+        "0"
+      ],
+      "entrypoint": null,
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "curl",
+          "-fsS",
+          "http://localhost:8080/health"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 12,
+        "start_period": "2m0s"
+      },
+      "image": "ghcr.io/ggml-org/llama.cpp:server-b9994",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8080,
+          "published": "11089",
+          "protocol": "tcp"
+        }
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/home/user/bench/runs/rerun/lanes/03-real/models",
+          "target": "/models",
+          "read_only": true,
+          "bind": {}
+        }
+      ]
+    },
+    "tts": {
+      "build": {
+        "context": "/home/user/bench/runs/rerun/lanes/03-real/tts",
+        "dockerfile": "Dockerfile"
+      },
+      "cpus": 2,
+      "cpuset": "30,118,31,119",
+      "command": null,
+      "entrypoint": null,
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "from urllib.request import urlopen; urlopen('http://localhost:8000/health', timeout=2).close()"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 12,
+        "start_period": "2m0s"
+      },
+      "image": "voice-framework-comparison/tts:local",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "pocket-cache",
+          "target": "/cache/huggingface",
+          "volume": {}
+        }
+      ]
+    }
+  },
+  "images": [
+    {
+      "ID": "sha256:51163940796abb810145257aee544530dd7c796c8dc7cea3c526a6e1d7b479f0",
+      "ContainerName": "voice-framework-bench-2df62ff9fe02-stt-1",
+      "Repository": "voice-framework-comparison/stt",
+      "Tag": "local",
+      "Platform": "linux/amd64",
+      "Size": 561533064,
+      "LastTagTime": "2026-12-15T17:49:21.679849112Z"
+    },
+    {
+      "ID": "sha256:823b6f019cafbee8878dfdd0d4750eae4f81dfafb60dc1fbefb66794a59903c8",
+      "ContainerName": "voice-framework-bench-2df62ff9fe02-llm-1",
+      "Repository": "ghcr.io/ggml-org/llama.cpp",
+      "Tag": "server-b9994",
+      "Platform": "linux/amd64",
+      "Size": 306680370,
+      "LastTagTime": "2026-12-15T17:49:21.683340609Z"
+    },
+    {
+      "ID": "sha256:4bf5572d74f582faf1bc49cc6e11f76764d40397a234e03a638173249319f7db",
+      "ContainerName": "voice-framework-bench-2df62ff9fe02-tts-1",
+      "Repository": "voice-framework-comparison/tts",
+      "Tag": "local",
+      "Platform": "linux/amd64",
+      "Size": 378558469,
+      "LastTagTime": "2026-12-15T17:49:21.681518852Z"
+    },
+    {
+      "ID": "sha256:aa0386e2d8877dfb46b25e89a8fa4c4f1976384550e2c23d90f1488de416a5dd",
+      "ContainerName": "voice-framework-bench-2df62ff9fe02-pipecat-1",
+      "Repository": "voice-framework-comparison/pipecat",
+      "Tag": "local",
+      "Platform": "linux/amd64",
+      "Size": 148063894,
+      "LastTagTime": "2026-12-15T17:49:21.674724088Z"
+    },
+    {
+      "ID": "sha256:018347b593702d4874cb9ffa558012badccc237d0de19ccbe53afd26cf13ec8d",
+      "ContainerName": "voice-framework-bench-2df62ff9fe02-livekit-1",
+      "Repository": "voice-framework-comparison/livekit",
+      "Tag": "local",
+      "Platform": "linux/amd64",
+      "Size": 296930200,
+      "LastTagTime": "2026-12-15T17:49:21.67297475Z"
+    },
+    {
+      "ID": "sha256:4994467c615cd0e730a1316d03221a6d79f9d17748eb04e6a21d3d76aa4adc92",
+      "ContainerName": "voice-framework-bench-2df62ff9fe02-speech-api-1",
+      "Repository": "voice-framework-comparison/speech-api",
+      "Tag": "local",
+      "Platform": "linux/amd64",
+      "Size": 88503319,
+      "LastTagTime": "2026-12-15T17:49:21.676392072Z"
+    }
+  ],
+  "files": {
+    "pipecat/Dockerfile": "FROM python:3.11-slim\nWORKDIR /app\nRUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \\\n    && rm -rf /var/lib/apt/lists/* \\\n    && pip install --no-cache-dir \"pipecat-ai[openai,websocket]==1.18.0\" uvicorn==0.40.0\nCOPY server.py .\nCMD [\"uvicorn\", \"server:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8080\"]\n",
+    "pipecat/server.py": "\"\"\"Pipecat's pipeline with its FastAPI WebSocket transport and raw PCM frames.\"\"\"\n\nimport json\nimport os\n\nfrom fastapi import FastAPI, WebSocket\nfrom pipecat.audio.vad.silero import SileroVADAnalyzer\nfrom pipecat.audio.vad.vad_analyzer import VADParams\nfrom pipecat.frames.frames import (\n    InputAudioRawFrame,\n    InterruptionFrame,\n    OutputAudioRawFrame,\n    TranscriptionFrame,\n    VADUserStoppedSpeakingFrame,\n)\nfrom pipecat.pipeline.pipeline import Pipeline\nfrom pipecat.pipeline.worker import PipelineParams, PipelineWorker\nfrom pipecat.processors.aggregators.llm_context import LLMContext\nfrom pipecat.processors.aggregators.llm_response_universal import LLMContextAggregatorPair, LLMUserAggregatorParams\nfrom pipecat.processors.frame_processor import FrameProcessor\nfrom pipecat.serializers.base_serializer import FrameSerializer\nfrom pipecat.services.openai import tts as openai_tts\nfrom pipecat.services.openai.llm import OpenAILLMService\nfrom pipecat.services.openai.stt import OpenAISTTService\nfrom pipecat.services.openai.tts import OpenAITTSService\nfrom pipecat.transports.websocket.fastapi import FastAPIWebsocketParams, FastAPIWebsocketTransport\nfrom pipecat.turns.user_stop.speech_timeout_user_turn_stop_strategy import SpeechTimeoutUserTurnStopStrategy\nfrom pipecat.turns.user_turn_strategies import UserTurnStrategies\nfrom pipecat.workers.runner import WorkerRunner\n\nRATE = 16000\n# Aligned endpointing (docs/methodology.md \"Endpoint alignment\"). Pipecat has one Silero threshold for onset and hangover,\n# so it uses the 0.35 that the other stacks need to stay active; no volume gate; 2 x 32 ms frames to start;\n# round(0.6 / 0.032) = 19 quiet frames = 608 ms to stop.\nSILENCE_S = int(os.environ.get(\"ENDPOINT_SILENCE_MS\", \"600\")) / 1000\nVAD_CONFIDENCE = 0.35\nVAD_START_S = 0.064\nMIN_VOLUME = 0.0\n# 1: Pipecat's own VAD parameters and turn strategies (local Smart Turn).\nDEFAULTS = os.environ.get(\"FRAMEWORK_DEFAULTS\", \"0\") == \"1\"\nAUDIO_API = \"http://speech-api:8080/v1\"\nPROMPT = \"Answer the question in one short, complete sentence.\"\napp = FastAPI()\n# Pipecat only accepts OpenAI voice names. Allow Pocket's Alba so the request names the same voice as the other\n# stacks. The adapter always synthesizes Alba; Pocket returns 24 kHz PCM and the transport resamples to 16 kHz.\nopenai_tts.VALID_VOICES.setdefault(\"alba\", \"alba\")\n\n\nclass PCMSerializer(FrameSerializer):\n    async def serialize(self, frame):\n        if isinstance(frame, InterruptionFrame):\n            # The output transport writes Pipecat's own interruption frame; forward it as the stop-playback signal.\n            return json.dumps({\"type\": \"interrupted\"})\n        return frame.audio if isinstance(frame, OutputAudioRawFrame) else None\n\n    async def deserialize(self, data):\n        if isinstance(data, bytes) and len(data) == 640:\n            return InputAudioRawFrame(audio=data, sample_rate=RATE, num_channels=1)\n        return None\n\n\nclass Transcript(FrameProcessor):\n    def __init__(self, ws):\n        super().__init__()\n        self.ws = ws\n\n    async def process_frame(self, frame, direction):\n        await super().process_frame(frame, direction)\n        if isinstance(frame, TranscriptionFrame):\n            await self.ws.send_json({\"type\": \"transcript\", \"text\": frame.text})\n        if isinstance(frame, VADUserStoppedSpeakingFrame):\n            await self.ws.send_json({\"type\": \"vad_stop\"})\n        await self.push_frame(frame, direction)\n\n\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ready\"}\n\n\n@app.websocket(\"/ws\")\nasync def websocket(ws: WebSocket):\n    await ws.accept()\n    transport = FastAPIWebsocketTransport(ws, FastAPIWebsocketParams(\n        audio_in_enabled=True, audio_out_enabled=True, audio_in_sample_rate=RATE,\n        audio_out_sample_rate=RATE, serializer=PCMSerializer(),\n    ))\n    stt = OpenAISTTService(\n        api_key=\"local\", base_url=AUDIO_API, settings=OpenAISTTService.Settings(model=\"parakeet-tdt-v3-int8\"),\n    )\n    llm = OpenAILLMService(\n        api_key=\"local\", base_url=\"http://llm:8080/v1\",\n        settings=OpenAILLMService.Settings(model=\"qwen2.5-1.5b-instruct\", temperature=0, max_completion_tokens=64),\n    )\n    tts = OpenAITTSService(\n        api_key=\"local\", base_url=AUDIO_API, sample_rate=24_000,\n        settings=OpenAITTSService.Settings(model=\"pocket-tts\", voice=\"alba\"),\n    )\n    user_params = LLMUserAggregatorParams(vad_analyzer=SileroVADAnalyzer()) if DEFAULTS else LLMUserAggregatorParams(\n        vad_analyzer=SileroVADAnalyzer(params=VADParams(\n            confidence=VAD_CONFIDENCE, start_secs=VAD_START_S, stop_secs=SILENCE_S, min_volume=MIN_VOLUME,\n        )),\n        user_turn_strategies=UserTurnStrategies(stop=[SpeechTimeoutUserTurnStopStrategy(user_speech_timeout=0)]),\n    )\n    user, assistant = LLMContextAggregatorPair(\n        LLMContext([{\"role\": \"system\", \"content\": PROMPT}]),\n        user_params=user_params,\n    )\n    pipeline = Pipeline([transport.input(), stt, Transcript(ws), user, llm, tts, transport.output(), assistant])\n    worker = PipelineWorker(pipeline, enable_rtvi=False, params=PipelineParams(\n        audio_in_sample_rate=RATE, audio_out_sample_rate=RATE,\n    ))\n\n    @user.event_handler(\"on_user_turn_stopped\")\n    async def turn_stopped(*_):\n        # The user turn is committed and the context goes to the LLM.\n        await ws.send_json({\"type\": \"turn_end\"})\n\n    @transport.event_handler(\"on_client_connected\")\n    async def ready(*_):\n        await ws.send_json({\"type\": \"ready\", \"input_rate\": RATE, \"output_rate\": RATE})\n\n    @transport.event_handler(\"on_client_disconnected\")\n    async def disconnected(*_):\n        await worker.cancel()\n\n    await WorkerRunner(handle_sigint=False, handle_sigterm=False).run(worker)\n",
+    "speech-api/Dockerfile": "FROM python:3.11-slim\nWORKDIR /app\nRUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \\\n    && rm -rf /var/lib/apt/lists/* \\\n    && pip install --no-cache-dir fastapi==0.128.0 grpcio-tools==1.76.0 httpx==0.28.1 \\\n       numpy==2.3.5 python-multipart==0.0.22 soxr==1.0.0 uvicorn==0.40.0\n\nARG VOICE_PIPES_REF=ace3772b5f304cb6a7420a34d92844bc404c602c\nADD https://raw.githubusercontent.com/myned-ai/voice-pipes/${VOICE_PIPES_REF}/voice-pipes/proto/stt.proto /app/stt.proto\nADD https://raw.githubusercontent.com/myned-ai/voice-pipes/${VOICE_PIPES_REF}/voice-pipes/proto/params.proto /app/params.proto\nRUN python -m grpc_tools.protoc -I /app --python_out=/app --grpc_python_out=/app stt.proto params.proto\nCOPY server.py .\nRUN python -X faulthandler -c \"import server\"\nCMD [\"uvicorn\", \"server:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8080\"]\n",
+    "speech-api/server.py": "\"\"\"OpenAI Audio API adapter for the shared Parakeet and Pocket TTS providers.\"\"\"\n\nimport struct\nimport wave\nfrom contextlib import asynccontextmanager\nfrom typing import Literal\n\nimport grpc\nimport httpx\nimport numpy as np\nimport soxr\nimport stt_pb2 as pb\nimport stt_pb2_grpc as rpc\nfrom fastapi import FastAPI, Form, HTTPException, UploadFile\nfrom fastapi.responses import PlainTextResponse, StreamingResponse\nfrom pydantic import BaseModel, Field\n\nSTT_RATE = 16_000\nTTS_RATE = 24_000\n\n\n@asynccontextmanager\nasync def lifespan(app):\n    async with grpc.aio.insecure_channel(\"stt:50051\") as channel, httpx.AsyncClient(timeout=30) as client:\n        app.state.recognizer = rpc.SttServiceStub(channel)\n        app.state.client = client\n        yield\n\n\napp = FastAPI(lifespan=lifespan)\n\n\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ready\"}\n\n\ndef pcm16(file):\n    with wave.open(file, \"rb\") as audio:\n        channels, width, rate = audio.getnchannels(), audio.getsampwidth(), audio.getframerate()\n        if channels not in (1, 2) or width != 2 or not 8_000 <= rate <= 48_000:\n            raise ValueError(\"Expected mono or stereo PCM16 WAV at 8 to 48 kHz\")\n        if audio.getnframes() > rate * 60:\n            raise ValueError(\"Expected at most 60 seconds of audio\")\n        pcm = audio.readframes(audio.getnframes())\n    if channels == 1 and rate == STT_RATE:\n        return pcm\n    waveform = np.frombuffer(pcm, dtype=\"<i2\").reshape(-1, channels).astype(np.float32).mean(axis=1)\n    if rate != STT_RATE:\n        waveform = soxr.resample(waveform, rate, STT_RATE)\n    return np.clip(np.rint(waveform), -32768, 32767).astype(\"<i2\").tobytes()\n\n\n@app.post(\"/v1/audio/transcriptions\")\nasync def transcribe(file: UploadFile, response_format: str = Form(\"json\")):\n    try:\n        pcm = pcm16(file.file)\n        result = await app.state.recognizer.Transcribe(\n            pb.TranscribeRequest(samples_i16=pcm, sample_rate=STT_RATE, channels=1), timeout=20,\n        )\n    except (EOFError, ValueError, wave.Error) as exc:\n        raise HTTPException(400, str(exc)) from exc\n    except grpc.RpcError as exc:\n        raise HTTPException(502, \"Shared STT failed\") from exc\n    if response_format == \"text\":\n        return PlainTextResponse(result.text)\n    return {\"text\": result.text}\n\n\nclass SpeechRequest(BaseModel):\n    input: str = Field(min_length=1, max_length=2000)\n    response_format: Literal[\"pcm\", \"wav\"] = \"pcm\"\n\n\nasync def wav_pcm(chunks):\n    \"\"\"Strip RIFF metadata without buffering synthesized PCM or odd bytes.\"\"\"\n    buffer = bytearray()\n\n    async def read(size):\n        while len(buffer) < size:\n            buffer.extend(await anext(chunks))\n        data = bytes(buffer[:size])\n        del buffer[:size]\n        return data\n\n    header = await read(12)\n    if header[:4] != b\"RIFF\" or header[8:] != b\"WAVE\":\n        raise ValueError(\"Pocket TTS did not return a WAV stream\")\n    fmt_seen = False\n    while True:\n        name, size = struct.unpack(\"<4sI\", await read(8))\n        if name == b\"data\":\n            if not fmt_seen:\n                raise ValueError(\"Pocket TTS WAV is missing format metadata\")\n            break\n        if size > 65_536:\n            raise ValueError(\"Pocket TTS WAV metadata is too large\")\n        chunk = await read(size + (size % 2))\n        if name == b\"fmt \":\n            kind, channels, rate, _, _, bits = struct.unpack_from(\"<HHIIHH\", chunk)\n            if (kind, channels, rate, bits) != (1, 1, TTS_RATE, 16):\n                raise ValueError(\"Expected mono PCM16 Pocket TTS audio at 24 kHz\")\n            fmt_seen = True\n\n    even = len(buffer) & ~1\n    if even:\n        yield bytes(buffer[:even])\n    tail = bytes(buffer[even:])\n    async for chunk in chunks:\n        data = tail + chunk\n        even = len(data) & ~1\n        if even:\n            yield data[:even]\n        tail = data[even:]\n\n\n@app.post(\"/v1/audio/speech\")\nasync def speech(request: SpeechRequest):\n    client = app.state.client\n    upstream = await client.send(\n        client.build_request(\"POST\", \"http://tts:8000/tts\", data={\"text\": request.input, \"voice_url\": \"alba\"}),\n        stream=True,\n    )\n    if upstream.is_error:\n        await upstream.aclose()\n        raise HTTPException(502, f\"Shared TTS returned HTTP {upstream.status_code}\")\n\n    async def stream():\n        try:\n            chunks = upstream.aiter_bytes()\n            if request.response_format == \"pcm\":\n                chunks = wav_pcm(chunks)\n            async for chunk in chunks:\n                yield chunk\n        finally:\n            await upstream.aclose()\n\n    media_type = \"audio/wav\" if request.response_format == \"wav\" else \"application/octet-stream\"\n    return StreamingResponse(stream(), media_type=media_type)\n",
+    "stt/Dockerfile": "FROM python:3.11-slim\nWORKDIR /app\nRUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \\\n    && rm -rf /var/lib/apt/lists/*\nRUN pip install --no-cache-dir grpcio-tools==1.76.0 numpy==2.3.5 sherpa-onnx==1.12.40\nARG VOICE_PIPES_REF=ace3772b5f304cb6a7420a34d92844bc404c602c\nADD https://raw.githubusercontent.com/myned-ai/voice-pipes/${VOICE_PIPES_REF}/voice-pipes/proto/stt.proto /app/stt.proto\nADD https://raw.githubusercontent.com/myned-ai/voice-pipes/${VOICE_PIPES_REF}/voice-pipes/proto/params.proto /app/params.proto\nRUN python -m grpc_tools.protoc -I /app --python_out=/app --grpc_python_out=/app stt.proto params.proto\nARG PARAKEET_REV=ed5d745623472f97cfc2e6c2916ee248798fc5a8\nADD https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/${PARAKEET_REV}/encoder.int8.onnx /models/encoder.int8.onnx\nADD https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/${PARAKEET_REV}/decoder.int8.onnx /models/decoder.int8.onnx\nADD https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/${PARAKEET_REV}/joiner.int8.onnx /models/joiner.int8.onnx\nADD https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/${PARAKEET_REV}/tokens.txt /models/tokens.txt\nCOPY server.py .\nCMD [\"python\", \"-u\", \"server.py\"]\n",
+    "stt/server.py": "\"\"\"Shared batch STT with unary and utterance-buffered gRPC interfaces.\"\"\"\n\nimport json\nimport time\nfrom concurrent.futures import ThreadPoolExecutor\nfrom threading import Lock\n\nimport grpc\nimport numpy as np\nimport sherpa_onnx\nimport stt_pb2 as pb\nimport stt_pb2_grpc as rpc\n\nRATE = 16000\nMAX_BYTES = RATE * 2 * 60\n# The int8 Parakeet decoder can return empty text when speech ends right at the end of the audio. Every request,\n# unary or streamed, from every framework, gets the same half second of silence appended before decoding.\nTAIL_PADDING = np.zeros(RATE // 2, dtype=np.float32)\n\n\nclass SpeechRecognizer(rpc.SttServiceServicer):\n    def __init__(self):\n        self.recognizer = sherpa_onnx.OfflineRecognizer.from_transducer(\n            encoder=\"/models/encoder.int8.onnx\",\n            decoder=\"/models/decoder.int8.onnx\",\n            joiner=\"/models/joiner.int8.onnx\",\n            tokens=\"/models/tokens.txt\",\n            model_type=\"nemo_transducer\",\n            sample_rate=RATE,\n            feature_dim=128,\n            provider=\"cpu\",\n            num_threads=2,\n        )\n        self.lock = Lock()\n\n    def decode(self, pcm, context, path):\n        if len(pcm) > MAX_BYTES or len(pcm) % 2:\n            context.abort(grpc.StatusCode.INVALID_ARGUMENT, \"Expected PCM16, up to 60 seconds\")\n        if not pcm:\n            return pb.TranscriptionResult(is_final=True)\n        received = time.monotonic()\n        samples = np.frombuffer(pcm, dtype=\"<i2\").astype(np.float32) / 32768.0\n        with self.lock:\n            started = time.monotonic()\n            stream = self.recognizer.create_stream()\n            stream.accept_waveform(RATE, np.concatenate([samples, TAIL_PADDING]))\n            self.recognizer.decode_stream(stream)\n            text = stream.result.text.strip()\n            finished = time.monotonic()\n        # On Linux this clock is the one of the client's *_t fields. The benchmark saves these lines as stt.jsonl.\n        print(\"STT \" + json.dumps({\"t\": round(received, 3), \"path\": path, \"audio_ms\": len(pcm) * 1000 // (2 * RATE),\n                                   \"queue_ms\": round((started - received) * 1000, 1),\n                                   \"decode_ms\": round((finished - started) * 1000, 1)}), flush=True)\n        return pb.TranscriptionResult(text=text, is_final=True)\n\n    def GetInfo(self, request, context):\n        return pb.SttInfo(expected_sample_rate=RATE, provider_name=\"shared-parakeet-tdt-v3-int8\")\n\n    def Transcribe(self, request, context):\n        if (request.sample_rate, request.channels) != (RATE, 1):\n            context.abort(grpc.StatusCode.INVALID_ARGUMENT, \"Expected 16 kHz mono input\")\n        return self.decode(request.samples_i16, context, \"unary\")\n\n    def TranscribeStream(self, request_iterator, context):\n        pcm = bytearray()\n        for chunk in request_iterator:\n            # Voice Pipes sends 0 to use the sample rate advertised by GetInfo.\n            if chunk.sample_rate not in (0, RATE) or len(chunk.samples_i16) % 2:\n                context.abort(grpc.StatusCode.INVALID_ARGUMENT, \"Expected 16 kHz PCM16\")\n            pcm.extend(chunk.samples_i16)\n            if len(pcm) > MAX_BYTES:\n                context.abort(grpc.StatusCode.INVALID_ARGUMENT, \"Utterance exceeds 60 seconds\")\n            if chunk.is_last:\n                yield self.decode(pcm, context, \"stream\")\n                pcm.clear()\n        if pcm:\n            yield self.decode(pcm, context, \"stream\")\n\n\nif __name__ == \"__main__\":\n    server = grpc.server(ThreadPoolExecutor(max_workers=4))\n    rpc.add_SttServiceServicer_to_server(SpeechRecognizer(), server)\n    server.add_insecure_port(\"[::]:50051\")\n    server.start()\n    print(\"Shared Parakeet service ready\", flush=True)\n    server.wait_for_termination()\n",
+    "tts/Dockerfile": "FROM python:3.11-slim\nRUN pip install --no-cache-dir \"torch==2.13.0+cpu\" --index-url https://download.pytorch.org/whl/cpu \\\n    && pip install --no-cache-dir pocket-tts==3.3.0\nENV OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 HF_HOME=/cache/huggingface\nENTRYPOINT [\"pocket-tts\", \"serve\"]\nCMD [\"--host\", \"0.0.0.0\", \"--port\", \"8000\", \"--default-voice\", \"alba\"]\n"
+  }
+}

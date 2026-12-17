@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="578" viewBox="0 0 640 578" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<rect width="640" height="578" rx="12" fill="#f8f6f1"/>
+<text x="24" y="34" font-size="12" fill="#1f7a5c" font-weight="700" letter-spacing="1.5">SIMULTANEOUS CONVERSATIONS · STAND-IN MODELS</text>
+<text x="24" y="64" font-size="22" fill="#14213d" font-weight="700">Turns completed, and median reply time</text>
+<text x="24" y="100" font-size="13" fill="#55607a" font-weight="600">Simultaneous conversations</text>
+<text x="398" y="100" font-size="13" fill="#55607a" font-weight="600" text-anchor="middle">32</text>
+<text x="484" y="100" font-size="13" fill="#55607a" font-weight="600" text-anchor="middle">48</text>
+<text x="570" y="100" font-size="13" fill="#55607a" font-weight="600" text-anchor="middle">64</text>
+<rect x="24" y="110" width="592" height="1" fill="#dedad0"/>
+<text x="24" y="136" font-size="15" fill="#14213d" >HF Speech-to-Speech</text>
+<text x="24" y="152" font-size="11.5" fill="#55607a" >1 process, 2 cores</text>
+<rect x="364" y="120" width="68" height="24" rx="4" fill="#e9e6de"/>
+<rect x="364" y="120" width="67.5" height="24" rx="4" fill="#aab2c5"/>
+<text x="398" y="137" font-size="14" fill="#14213d" font-weight="700" text-anchor="middle">99%</text>
+<text x="398" y="158" font-size="11.5" fill="#55607a" text-anchor="middle">1.9 s</text>
+<rect x="450" y="120" width="68" height="24" rx="4" fill="#e9e6de"/>
+<rect x="450" y="120" width="65.9" height="24" rx="4" fill="#aab2c5"/>
+<text x="484" y="137" font-size="14" fill="#14213d" font-weight="700" text-anchor="middle">97%</text>
+<text x="484" y="158" font-size="11.5" fill="#55607a" text-anchor="middle">10.5 s</text>
+<rect x="536" y="120" width="68" height="24" rx="4" fill="#e9e6de"/>
+<rect x="536" y="120" width="5.0" height="24" rx="4" fill="#aab2c5"/>
+<text x="570" y="137" font-size="14" fill="#14213d" font-weight="700" text-anchor="middle">7%</text>
+<text x="570" y="158" font-size="11.5" fill="#55607a" text-anchor="middle">–</text>
+<rect x="24" y="164" width="592" height="1" fill="#dedad0"/>
+<text x="24" y="190" font-size="15" fill="#14213d" >HF Speech-to-Speech</text>
+<text x="24" y="206" font-size="11.5" fill="#55607a" >live transcription off</text>
+<rect x="364" y="174" width="68" height="24" rx="4" fill="#e9e6de"/>
+<rect x="364" y="174" width="68.0" height="24" rx="4" fill="#aab2c5"/>
+<text x="398" y="191" font-size="14" fill="#14213d" font-weight="700" text-anchor="middle">100%</text>
+<text x="398" y="212" font-size="11.5" fill="#55607a" text-anchor="middle">1.7 s</text>
+<rect x="450" y="174" width="68" height="24" rx="4" fill="#e9e6de"/>
+<rect x="450" y="174" width="67.8" height="24" rx="4" fill="#aab2c5"/>
+<text x="484" y="191" font-size="14" fill="#14213d" font-weight="700" text-anchor="middle">99%</text>
+<text x="484" y="212" font-size="11.5" fill="#55607a" text-anchor="middle">1.7 s</text>
+<rect x="536" y="174" width="68" height="24" rx="4" fill="#e9e6de"/>
+<rect x="536" y="174" width="67.6" height="24" rx="4" fill="#aab2c5"/>
+<text x="570" y="191" font-size="14" fill="#14213d" font-weight="700" text-anchor="middle">99%</text>
+<text x="570" y="212" font-size="11.5" fill="#55607a" text-anchor="middle">8.1 s</text>
+<rect x="24" y="218" width="592" height="1" fill="#dedad0"/>
+<text x="24" y="244" font-size="15" fill="#14213d" >LiveKit</text>
+<text x="24" y="260" font-size="11.5" fill="#55607a" >1 process, 2 cores</text>
+<rect x="364" y="228" width="68" height="24" rx="4" fill="#e9e6de"/>
+<rect x="364" y="228" width="68.0" height="24" rx="4" fill="#aab2c5"/>
+<text x="398" y="245" font-size="14" fill="#14213d" font-weight="700" text-anchor="middle">100%</text>
+<text x="398" y="266" font-size="11.5" fill="#55607a" text-anchor="middle">1.7 s</text>
+<rect x="450" y="228" width="68" height="24" rx="4" fill="#e9e6de"/>
+<rect x="450" y="228" width="68.0" height="24" rx="4" fill="#aab2c5"/>
+<text x="484" y="245" font-size="14" fill="#14213d" font-weight="700" text-anchor="middle">100%</text>
+<text x="484" y="266" font-size="11.5" fill="#55607a" text-anchor="middle">2.4 s</text>
+<rect x="536" y="228" width="68" height="24" rx="4" fill="#e9e6de"/>
+<rect x="536" y="228" width="28.4" height="24" rx="4" fill="#aab2c5"/>
+<text x="570" y="245" font-size="14" fill="#14213d" font-weight="700" text-anchor="middle">42%</text>
+<text x="570" y="266" font-size="11.5" fill="#55607a" text-anchor="middle">–</text>
+<rect x="24" y="272" width="592" height="1" fill="#dedad0"/>
+<text x="24" y="298" font-size="15" fill="#14213d" >LiveKit</text>
+<text x="24" y="314" font-size="11.5" fill="#55607a" >4 processes, 4 cores</text>
+<rect x="364" y="282" width="68" height="24" rx="4" fill="#e9e6de"/>
+<rect x="364" y="282" width="68.0" height="24" rx="4" fill="#aab2c5"/>
+<text x="398" y="299" font-size="14" fill="#14213d" font-weight="700" text-anchor="middle">100%</text>
+<text x="398" y="320" font-size="11.5" fill="#55607a" text-anchor="middle">1.7 s</text>
+<rect x="450" y="282" width="68" height="24" rx="4" fill="#e9e6de"/>
+<rect x="450" y="282" width="68.0" height="24" rx="4" fill="#aab2c5"/>
+<text x="484" y="299" font-size="14" fill="#14213d" font-weight="700" text-anchor="middle">100%</text>
+<text x="484" y="320" font-size="11.5" fill="#55607a" text-anchor="middle">1.7 s</text>
+<rect x="536" y="282" width="68" height="24" rx="4" fill="#e9e6de"/>
+<rect x="536" y="282" width="68.0" height="24" rx="4" fill="#aab2c5"/>
+<text x="570" y="299" font-size="14" fill="#14213d" font-weight="700" text-anchor="middle">100%</text>
+<text x="570" y="320" font-size="11.5" fill="#55607a" text-anchor="middle">1.7 s</text>
+<rect x="24" y="326" width="592" height="1" fill="#dedad0"/>
+<text x="24" y="352" font-size="15" fill="#14213d" >Pipecat</text>
+<text x="24" y="368" font-size="11.5" fill="#55607a" >1 process, 2 cores</text>
+<rect x="364" y="336" width="68" height="24" rx="4" fill="#e9e6de"/>
+<rect x="364" y="336" width="68.0" height="24" rx="4" fill="#aab2c5"/>
+<text x="398" y="353" font-size="14" fill="#14213d" font-weight="700" text-anchor="middle">100%</text>
+<text x="398" y="374" font-size="11.5" fill="#55607a" text-anchor="middle">2.4 s</text>
+<rect x="450" y="336" width="68" height="24" rx="4" fill="#e9e6de"/>
+<rect x="450" y="336" width="5.3" height="24" rx="4" fill="#aab2c5"/>
+<text x="484" y="353" font-size="14" fill="#14213d" font-weight="700" text-anchor="middle">8%</text>
+<text x="484" y="374" font-size="11.5" fill="#55607a" text-anchor="middle">–</text>
+<rect x="536" y="336" width="68" height="24" rx="4" fill="#e9e6de"/>
+<text x="570" y="353" font-size="14" fill="#14213d" font-weight="700" text-anchor="middle">0%</text>
+<text x="570" y="374" font-size="11.5" fill="#55607a" text-anchor="middle">–</text>
+<rect x="24" y="380" width="592" height="1" fill="#dedad0"/>
+<text x="24" y="406" font-size="15" fill="#14213d" >Pipecat</text>
+<text x="24" y="422" font-size="11.5" fill="#55607a" >4 processes, 4 cores</text>
+<rect x="364" y="390" width="68" height="24" rx="4" fill="#e9e6de"/>
+<rect x="364" y="390" width="68.0" height="24" rx="4" fill="#aab2c5"/>
+<text x="398" y="407" font-size="14" fill="#14213d" font-weight="700" text-anchor="middle">100%</text>
+<text x="398" y="428" font-size="11.5" fill="#55607a" text-anchor="middle">1.8 s</text>
+<rect x="450" y="390" width="68" height="24" rx="4" fill="#e9e6de"/>
+<rect x="450" y="390" width="68.0" height="24" rx="4" fill="#aab2c5"/>
+<text x="484" y="407" font-size="14" fill="#14213d" font-weight="700" text-anchor="middle">100%</text>
+<text x="484" y="428" font-size="11.5" fill="#55607a" text-anchor="middle">1.8 s</text>
+<rect x="536" y="390" width="68" height="24" rx="4" fill="#e9e6de"/>
+<rect x="536" y="390" width="68.0" height="24" rx="4" fill="#aab2c5"/>
+<text x="570" y="407" font-size="14" fill="#14213d" font-weight="700" text-anchor="middle">100%</text>
+<text x="570" y="428" font-size="11.5" fill="#55607a" text-anchor="middle">1.8 s</text>
+<rect x="24" y="434" width="592" height="1" fill="#dedad0"/>
+<text x="24" y="460" font-size="15" fill="#14213d" >Voice Pipes</text>
+<text x="24" y="476" font-size="11.5" fill="#55607a" >1 process, 2 cores</text>
+<rect x="364" y="444" width="68" height="24" rx="4" fill="#e9e6de"/>
+<rect x="364" y="444" width="68.0" height="24" rx="4" fill="#aab2c5"/>
+<text x="398" y="461" font-size="14" fill="#14213d" font-weight="700" text-anchor="middle">100%</text>
+<text x="398" y="482" font-size="11.5" fill="#55607a" text-anchor="middle">1.6 s</text>
+<rect x="450" y="444" width="68" height="24" rx="4" fill="#e9e6de"/>
+<rect x="450" y="444" width="68.0" height="24" rx="4" fill="#aab2c5"/>
+<text x="484" y="461" font-size="14" fill="#14213d" font-weight="700" text-anchor="middle">100%</text>
+<text x="484" y="482" font-size="11.5" fill="#55607a" text-anchor="middle">1.6 s</text>
+<rect x="536" y="444" width="68" height="24" rx="4" fill="#e9e6de"/>
+<rect x="536" y="444" width="68.0" height="24" rx="4" fill="#aab2c5"/>
+<text x="570" y="461" font-size="14" fill="#14213d" font-weight="700" text-anchor="middle">100%</text>
+<text x="570" y="482" font-size="11.5" fill="#55607a" text-anchor="middle">1.6 s</text>
+<rect x="24" y="505" width="3" height="56" fill="#1f7a5c"/>
+<text x="36" y="518" font-size="13" fill="#55607a" >Stand-in models with a fixed delay: the frameworks' own overhead, not a deployment</text>
+<text x="36" y="536" font-size="13" fill="#55607a" >with real models and not the most any framework can serve. Reply time is shown</text>
+<text x="36" y="554" font-size="13" fill="#55607a" >where at least 90% of turns completed.</text>
+</svg>

@@ -1,0 +1,60 @@
+[pipeline]
+name = "voice-framework-benchmark-defaults"
+
+[stt]
+provider = "grpc"
+endpoint = "http://stt:50051"
+
+[[text_processor]]
+type = "openai-compat"
+base_url = "http://llm:8080/v1"
+model = "qwen2.5-1.5b-instruct"
+system_prompt = "Answer the question in one short, complete sentence."
+max_tokens = 64
+temperature = 0.0
+api_key = ""
+
+[tts]
+provider = "pocket-http"
+endpoint = "http://tts:8000"
+voice = "alba"
+
+# The sections below are what the setup wizard (`voice-pipes config`) writes when every question is answered with its
+# preselected choice, on the benchmark commit. Only the model paths differ.
+[vad]
+mode = "auto"
+model = "/models/silero_vad.onnx"
+min_silence_ms = 350
+
+[turn_detection]
+mode = "smart"
+silence_timeout_ms = 1500
+smart_model_path = "/models/smart-turn-v3.2-cpu.onnx"
+smart_output = "probability"
+smart_threshold = 0.5
+smart_window_secs = 8
+smart_min_audio_ms = 250
+
+[barge_in]
+enabled = true
+min_chunks = 3
+speech_threshold = 1200.0
+# Not what the wizard writes today: it leaves this off. On here so that Voice Pipes, like the others, drops a reply
+# nobody has heard yet when the caller speaks again (docs/plan-v1-rerun.md).
+during_processing = true
+
+[output]
+sample_rate = 16000
+
+[output.chunking]
+enabled = true
+frame_ms = 50
+
+[transport]
+enabled = true
+bind = "0.0.0.0"
+port = 8800
+max_sessions = 1
+
+[auth]
+required = false

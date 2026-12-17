@@ -1,0 +1,26 @@
+{
+  "Hugging Face Speech-to-Speech": {
+    "first_bytes": 1877606524.655888,
+    "last_bytes": 1925744698.3178742,
+    "peak_bytes": 1929514057.728,
+    "minutes": 60.18649435171667
+  },
+  "Pipecat": {
+    "first_bytes": 228065280.0,
+    "last_bytes": 231449320.72727272,
+    "peak_bytes": 241591910.4,
+    "minutes": 59.79426055478334
+  },
+  "LiveKit Agents": {
+    "first_bytes": 259192588.53146854,
+    "last_bytes": 641535662.0083916,
+    "peak_bytes": 657981440.0,
+    "minutes": 60.4341357123
+  },
+  "Voice Pipes": {
+    "first_bytes": 73433537.12783217,
+    "last_bytes": 76493692.526993,
+    "peak_bytes": 85112913.92,
+    "minutes": 59.10489312081666
+  }
+}

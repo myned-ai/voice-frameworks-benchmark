@@ -1,0 +1,60 @@
+[pipeline]
+name = "voice-framework-benchmark-smart-turn"
+
+[pipeline.text_chunking]
+min_soft_split_chars = 100000
+
+[stt]
+provider = "grpc"
+endpoint = "http://stt:50051"
+
+[[text_processor]]
+type = "openai-compat"
+base_url = "http://llm:8080/v1"
+model = "qwen2.5-1.5b-instruct"
+system_prompt = "Answer the question in one short, complete sentence."
+max_tokens = 64
+temperature = 0.0
+api_key = ""
+
+[tts]
+provider = "pocket-http"
+endpoint = "http://tts:8000"
+voice = "alba"
+
+[vad]
+mode = "silero"
+model = "/models/silero_vad.onnx"
+# Same Silero thresholds as pipeline.toml (0.5 on / 0.35 off). min_silence_ms stays unset: with a plugin turn
+# detector the VAD flushes the segment to STT after 350 ms of silence so Smart Turn can decide before the fallback.
+speech_prob = 0.5
+neg_threshold = 0.35
+
+[turn_detection]
+# Smart Turn v3.2 (CPU) decides end of turn after a pause of at least 250 ms;
+# the silence timeout is only the hard fallback, as the Voice Pipes guide recommends.
+mode = "smart"
+silence_timeout_ms = 2000
+smart_model_path = "/models/smart-turn-v3.2-cpu.onnx"
+# Threshold 0.5 as in Pipecat.
+smart_threshold = 0.5
+smart_window_secs = 8
+# Pipecat parity: Pipecat runs Smart Turn on every VAD stop with no minimum-audio gate.
+smart_min_audio_ms = 0
+
+# Barge-in is off unless this section exists (or the client asks for it). Enable it with the documented
+# defaults: 3 consecutive 20 ms input chunks above RMS 2000 on the i16 scale while the agent speaks.
+[barge_in]
+enabled = true
+
+[output]
+sample_rate = 16000
+
+[transport]
+enabled = true
+bind = "0.0.0.0"
+port = 8800
+max_sessions = 1
+
+[auth]
+required = false

@@ -1,0 +1,645 @@
+{
+  "summary": {
+    "stt_s": 0.4353,
+    "llm_ttft_s": 0.2496,
+    "llm_tokens": 11.0,
+    "llm_decode_tok_s": 37.6943,
+    "llm_reply_chars": 32.5,
+    "tts_ttfb_s": 0.0886,
+    "tts_rtf": 0.2094,
+    "tts_ms_per_char": 73.7037,
+    "tts_audio_s": 2.48
+  },
+  "rows": [
+    {
+      "clip": "reader1_item02_topup_01_05",
+      "clip_s": 8.24,
+      "stt_s": 0.37880234599651885,
+      "stt_text": "I already sent 20 emails today, and I just sent five more. How many emails have I sent in total?",
+      "llm": {
+        "ttft_s": 0.028546954999910668,
+        "total_s": 0.28212966000137385,
+        "tokens": 11,
+        "decode_tok_s": 39.434866032927204,
+        "text": "You have sent 25 emails in total."
+      },
+      "tts": {
+        "ttfb_s": 0.07940783099911641,
+        "total_s": 0.6107657619977545,
+        "audio_s": 2.68,
+        "chars": 33,
+        "ms_per_char": 75.15151515151516,
+        "rtf": 0.19826788470098433
+      }
+    },
+    {
+      "clip": "reader1_item05_v4_repl_020",
+      "clip_s": 13.06,
+      "stt_s": 0.5540653319985722,
+      "stt_text": "The IT department said to use password alpha123, but now the system alert says to switch to beta 456. Which one should I use?",
+      "llm": {
+        "ttft_s": 0.27134906900028,
+        "total_s": 0.6586221139987174,
+        "tokens": 16,
+        "decode_tok_s": 38.732362589450354,
+        "text": "You should use 'beta456' as it is more secure."
+      },
+      "tts": {
+        "ttfb_s": 0.08372551499996916,
+        "total_s": 0.7991307629999937,
+        "audio_s": 3.56,
+        "chars": 46,
+        "ms_per_char": 73.04347826086956,
+        "rtf": 0.20095653033708555
+      }
+    },
+    {
+      "clip": "reader1_item04_topup_03_04",
+      "clip_s": 9.76,
+      "stt_s": 0.4523329149997153,
+      "stt_text": "Uh I thought the shuttle rounds until ten, but the driver just said the last one leaves at nine thirty. When's the last shadow?",
+      "llm": {
+        "ttft_s": 0.25101984399952926,
+        "total_s": 0.52270326299913,
+        "tokens": 12,
+        "decode_tok_s": 40.4883008337589,
+        "text": "The last shuttle leaves at 9:30."
+      },
+      "tts": {
+        "ttfb_s": 0.08320438200098579,
+        "total_s": 0.6581622750018141,
+        "audio_s": 2.76,
+        "chars": 32,
+        "ms_per_char": 79.99999999999999,
+        "rtf": 0.2083180771742132
+      }
+    },
+    {
+      "clip": "reader1_item14_v4_repl_032",
+      "clip_s": 6.08,
+      "stt_s": 0.3244082060009532,
+      "stt_text": "So we have six batteries but I just use one for my remote. How many do we have left?",
+      "llm": {
+        "ttft_s": 0.2047317690012278,
+        "total_s": 0.3487283469985414,
+        "tokens": 7,
+        "decode_tok_s": 41.66765685301172,
+        "text": "We have five batteries left."
+      },
+      "tts": {
+        "ttfb_s": 0.06909861999884015,
+        "total_s": 0.45263051399888354,
+        "audio_s": 2.04,
+        "chars": 28,
+        "ms_per_char": 65.71428571428571,
+        "rtf": 0.18800583039217814
+      }
+    },
+    {
+      "clip": "reader1_item19_v4_repl_015",
+      "clip_s": 10.8,
+      "stt_s": 0.43225492199781,
+      "stt_text": "So my ticket says I'm in seed twelve A, but the flight attendant just m moved me to 14C. So where should I sit?",
+      "llm": {
+        "ttft_s": 0.2712170539998624,
+        "total_s": 0.5108612660005747,
+        "tokens": 11,
+        "decode_tok_s": 41.7285271215742,
+        "text": "You should sit in seat 14C."
+      },
+      "tts": {
+        "ttfb_s": 0.08995323600174743,
+        "total_s": 0.5132312339992495,
+        "audio_s": 2.28,
+        "chars": 27,
+        "ms_per_char": 77.03703703703702,
+        "rtf": 0.18564824473574654
+      }
+    },
+    {
+      "clip": "reader1_item06_topup_04_06",
+      "clip_s": 10.8,
+      "stt_s": 0.4383574730018154,
+      "stt_text": "I can attend the workshop from one to two, but the instructor is only available from one thirty to two thirty. When should I attend?",
+      "llm": {
+        "ttft_s": 0.2765005619985459,
+        "total_s": 0.7189104919998499,
+        "tokens": 19,
+        "decode_tok_s": 40.686247706842714,
+        "text": "You should attend the workshop from 1:30 to 2:30."
+      },
+      "tts": {
+        "ttfb_s": 0.08997114700105158,
+        "total_s": 0.7344832369999494,
+        "audio_s": 3.16,
+        "chars": 49,
+        "ms_per_char": 60.40816326530612,
+        "rtf": 0.20395952215154994
+      }
+    },
+    {
+      "clip": "reader2_item18_v4_repl_034",
+      "clip_s": 7.54,
+      "stt_s": 0.3170394380031212,
+      "stt_text": "I cooked two meals yesterday and just prepared three more today. How many meals have I cooked in total?",
+      "llm": {
+        "ttft_s": 0.1864026110015402,
+        "total_s": 0.4220536409993656,
+        "tokens": 10,
+        "decode_tok_s": 38.192067312767755,
+        "text": "You have cooked 5 meals in total."
+      },
+      "tts": {
+        "ttfb_s": 0.07813835900014965,
+        "total_s": 0.6057173189983587,
+        "audio_s": 2.52,
+        "chars": 33,
+        "ms_per_char": 70.3030303030303,
+        "rtf": 0.20935673015801945
+      }
+    },
+    {
+      "clip": "reader2_item02_topup_01_08",
+      "clip_s": 9.94,
+      "stt_s": 0.4258172489971912,
+      "stt_text": "I've already packed three boxes and I just finished packing two more. How many boxes have I packed in total?",
+      "llm": {
+        "ttft_s": 0.2107382489994052,
+        "total_s": 0.4551448620004521,
+        "tokens": 11,
+        "decode_tok_s": 40.9154231843848,
+        "text": "You have packed a total of 5 boxes."
+      },
+      "tts": {
+        "ttfb_s": 0.07110071400165907,
+        "total_s": 0.5287225970023428,
+        "audio_s": 2.44,
+        "chars": 35,
+        "ms_per_char": 63.999999999999986,
+        "rtf": 0.18754995204946054
+      }
+    },
+    {
+      "clip": "reader2_item01_v4_repl_018",
+      "clip_s": 10.08,
+      "stt_s": 0.44916399599969736,
+      "stt_text": "I thought we had five tickets left for the concert. But after checking, there are only three. How many tickets do we have now?",
+      "llm": {
+        "ttft_s": 0.19814364000194473,
+        "total_s": 0.3863328410006943,
+        "tokens": 8,
+        "decode_tok_s": 37.19660832210298,
+        "text": "We now have two tickets left."
+      },
+      "tts": {
+        "ttfb_s": 0.0733860439977434,
+        "total_s": 0.49015546399823506,
+        "audio_s": 2.2,
+        "chars": 29,
+        "ms_per_char": 68.96551724137932,
+        "rtf": 0.18944064545476894
+      }
+    },
+    {
+      "clip": "reader2_item03_topup_01_06",
+      "clip_s": 10.02,
+      "stt_s": 0.4102466869990167,
+      "stt_text": "I had twelve bags, used four for breakfast, and just bought a dozen more. How many eggs do I have now?",
+      "llm": {
+        "ttft_s": 0.18739897400155314,
+        "total_s": 0.3751737670027069,
+        "tokens": 9,
+        "decode_tok_s": 42.60422750113667,
+        "text": "You have 19 eggs now."
+      },
+      "tts": {
+        "ttfb_s": 0.06769755100322072,
+        "total_s": 0.4489690910013451,
+        "audio_s": 2.04,
+        "chars": 21,
+        "ms_per_char": 87.61904761904762,
+        "rtf": 0.18689781372457076
+      }
+    },
+    {
+      "clip": "reader2_item04_v4_repl_016",
+      "clip_s": 9.94,
+      "stt_s": 0.4005153770012839,
+      "stt_text": "I thought the train would arrive at three PM but now they say it's delayed until four PM. When should I expect it?",
+      "llm": {
+        "ttft_s": 0.19533112100180006,
+        "total_s": 0.501318867001828,
+        "tokens": 13,
+        "decode_tok_s": 39.21725675903016,
+        "text": "You should expect the train to arrive at 4 PM."
+      },
+      "tts": {
+        "ttfb_s": 0.08642518800115795,
+        "total_s": 0.6958829600007448,
+        "audio_s": 3.16,
+        "chars": 46,
+        "ms_per_char": 64.34782608695652,
+        "rtf": 0.19286638354417304
+      }
+    },
+    {
+      "clip": "reader2_item06_topup_04_08",
+      "clip_s": 11.06,
+      "stt_s": 0.5187671519997821,
+      "stt_text": "I can join the video call from 3 to 4, but the host is only available from 315 to 415. When should I join?",
+      "llm": {
+        "ttft_s": 0.2741783089986711,
+        "total_s": 0.6138249729992822,
+        "tokens": 14,
+        "decode_tok_s": 38.275070471402046,
+        "text": "You should join the video call at 3:15."
+      },
+      "tts": {
+        "ttfb_s": 0.0759967769990908,
+        "total_s": 0.6086550229993009,
+        "audio_s": 2.6,
+        "chars": 39,
+        "ms_per_char": 61.53846153846154,
+        "rtf": 0.20486855615392693
+      }
+    },
+    {
+      "clip": "reader3_item02_v4_repl_017",
+      "clip_s": 6.16,
+      "stt_s": 0.26662134599973797,
+      "stt_text": "I had twelve markers, but I lost two. How many markers do I have now?",
+      "llm": {
+        "ttft_s": 0.15165665400127182,
+        "total_s": 0.38396474700130057,
+        "tokens": 9,
+        "decode_tok_s": 34.437026694541416,
+        "text": "You have 10 markers now."
+      },
+      "tts": {
+        "ttfb_s": 0.09331683100026567,
+        "total_s": 0.5184131139976671,
+        "audio_s": 1.96,
+        "chars": 24,
+        "ms_per_char": 73.33333333333333,
+        "rtf": 0.21688585867214358
+      }
+    },
+    {
+      "clip": "reader3_item01_topup_01_14",
+      "clip_s": 8.82,
+      "stt_s": 0.3778299910009082,
+      "stt_text": "I saw that I had two pairs sunglasses, but I just found another pair in my backpack. How many pairs do I have now?",
+      "llm": {
+        "ttft_s": 0.24813010299840244,
+        "total_s": 0.4723472289988422,
+        "tokens": 9,
+        "decode_tok_s": 35.679700934103984,
+        "text": "You now have three pairs of sunglasses."
+      },
+      "tts": {
+        "ttfb_s": 0.0834398480001255,
+        "total_s": 0.6024101430011797,
+        "audio_s": 2.68,
+        "chars": 39,
+        "ms_per_char": 63.58974358974359,
+        "rtf": 0.19364563246307992
+      }
+    },
+    {
+      "clip": "reader3_item04_topup_02_11",
+      "clip_s": 9.28,
+      "stt_s": 0.4025908099974913,
+      "stt_text": "My bus ticket says stop twelve, but the driver just announced we are stopping at stop fifteen instead. Which stop should I get off at?",
+      "llm": {
+        "ttft_s": 0.22982184899956337,
+        "total_s": 0.4663934079981118,
+        "tokens": 11,
+        "decode_tok_s": 42.270508096289625,
+        "text": "You should get off at stop 15."
+      },
+      "tts": {
+        "ttfb_s": 0.07122752399664023,
+        "total_s": 0.49834375599675695,
+        "audio_s": 2.2,
+        "chars": 30,
+        "ms_per_char": 66.66666666666667,
+        "rtf": 0.19414374181823485
+      }
+    },
+    {
+      "clip": "reader3_item03_v4_repl_012",
+      "clip_s": 8.48,
+      "stt_s": 0.372516795003321,
+      "stt_text": "I had ten apples, use four for a pie, and just picked six more from the tree. How many do I have now?",
+      "llm": {
+        "ttft_s": 0.1967923040028836,
+        "total_s": 0.6401897600007942,
+        "tokens": 19,
+        "decode_tok_s": 40.595632105035854,
+        "text": "I have 10 - 4 + 6 = 12 apples now."
+      },
+      "tts": {
+        "ttfb_s": 0.10685194699908607,
+        "total_s": 0.7853574379987549,
+        "audio_s": 3.24,
+        "chars": 34,
+        "ms_per_char": 89.41176470588235,
+        "rtf": 0.2094152749998978
+      }
+    },
+    {
+      "clip": "reader3_item21_topup_04_11",
+      "clip_s": 8.9,
+      "stt_s": 0.3807677690019773,
+      "stt_text": "I can take buses A, B, or C, but only bus C goes directly to the airport. Which bus should I take?",
+      "llm": {
+        "ttft_s": 0.20617465100076515,
+        "total_s": 0.42349026500232867,
+        "tokens": 10,
+        "decode_tok_s": 41.414419490056744,
+        "text": "You should take bus C to the airport."
+      },
+      "tts": {
+        "ttfb_s": 0.07882372599851806,
+        "total_s": 0.6082851959981781,
+        "audio_s": 2.36,
+        "chars": 37,
+        "ms_per_char": 58.378378378378365,
+        "rtf": 0.22434808050833055
+      }
+    },
+    {
+      "clip": "reader3_item06_topup_04_12",
+      "clip_s": 9.68,
+      "stt_s": 0.48498737100089784,
+      "stt_text": "I can reserve the lab from eleven to twelve, but the technician is only available from eleven fifteen to twelve fifteen. When should I reserve it?",
+      "llm": {
+        "ttft_s": 0.34779464000166627,
+        "total_s": 0.8625601170024311,
+        "tokens": 21,
+        "decode_tok_s": 38.85264434695236,
+        "text": "You should reserve the lab from 11:15 to 12:15."
+      },
+      "tts": {
+        "ttfb_s": 0.10230880499875639,
+        "total_s": 1.229577688001882,
+        "audio_s": 4.12,
+        "chars": 47,
+        "ms_per_char": 83.40425531914893,
+        "rtf": 0.2736089521852247
+      }
+    },
+    {
+      "clip": "reader4_item01_topup_02_06",
+      "clip_s": 8.72,
+      "stt_s": 0.4249436219979543,
+      "stt_text": "I thought we have four light bulbs left. But I just counted and there are actually six. How many do we have now?",
+      "llm": {
+        "ttft_s": 0.26999990699914633,
+        "total_s": 0.4924006429973815,
+        "tokens": 8,
+        "decode_tok_s": 31.474715983204064,
+        "text": "We now have six light bulbs."
+      },
+      "tts": {
+        "ttfb_s": 0.09349410700087901,
+        "total_s": 0.7162029369974334,
+        "audio_s": 2.52,
+        "chars": 28,
+        "ms_per_char": 82.85714285714286,
+        "rtf": 0.24710667857006127
+      }
+    },
+    {
+      "clip": "reader4_item02_v4_repl_019",
+      "clip_s": 9.2,
+      "stt_s": 0.4409093850008503,
+      "stt_text": "I thought we had eight chairs in the conference room, but after checking, there are only five. How many chairs are there now?",
+      "llm": {
+        "ttft_s": 0.2403191949997563,
+        "total_s": 0.526917016999505,
+        "tokens": 11,
+        "decode_tok_s": 34.892100471052316,
+        "text": "There are now five chairs in the conference room."
+      },
+      "tts": {
+        "ttfb_s": 0.08944776199859916,
+        "total_s": 0.7550212450005347,
+        "audio_s": 3.0,
+        "chars": 49,
+        "ms_per_char": 57.142857142857146,
+        "rtf": 0.22185782766731185
+      }
+    },
+    {
+      "clip": "reader4_item03_topup_07_04",
+      "clip_s": 9.52,
+      "stt_s": 0.41454875500130584,
+      "stt_text": "We have fifty chairs, but five broke during the event. How many chairs are still usable?",
+      "llm": {
+        "ttft_s": 0.21678095899915206,
+        "total_s": 0.4137350989985862,
+        "tokens": 8,
+        "decode_tok_s": 35.54126864263991,
+        "text": "45 chairs are still usable."
+      },
+      "tts": {
+        "ttfb_s": 0.08779166199747124,
+        "total_s": 0.5267309219998424,
+        "audio_s": 2.2,
+        "chars": 27,
+        "ms_per_char": 74.07407407407408,
+        "rtf": 0.19951784545562323
+      }
+    },
+    {
+      "clip": "reader4_item06_topup_04_02",
+      "clip_s": 11.84,
+      "stt_s": 0.5051902949999203,
+      "stt_text": "I have a meeting slot available from 2 to 3, but the only time the manager is free is from 230 to 330. When should we meet?",
+      "llm": {
+        "ttft_s": 0.3818764919997193,
+        "total_s": 0.8769557119994715,
+        "tokens": 17,
+        "decode_tok_s": 32.318060127847836,
+        "text": "We should meet from 2:30 to 3:30."
+      },
+      "tts": {
+        "ttfb_s": 0.1263650820001203,
+        "total_s": 0.954023395999684,
+        "audio_s": 2.44,
+        "chars": 33,
+        "ms_per_char": 67.87878787878786,
+        "rtf": 0.3392042270490015
+      }
+    },
+    {
+      "clip": "reader4_item04_topup_02_03",
+      "clip_s": 11.28,
+      "stt_s": 0.5922378559989738,
+      "stt_text": "The plumber was supposed to come at three PM, but he just took card to say he'll be here at four PM instead. What time should I expect him?",
+      "llm": {
+        "ttft_s": 0.35833749399898807,
+        "total_s": 0.6968145859973447,
+        "tokens": 11,
+        "decode_tok_s": 29.54409688691296,
+        "text": "You should expect the plumber at 4 PM."
+      },
+      "tts": {
+        "ttfb_s": 0.09993103799934033,
+        "total_s": 0.6605184709987952,
+        "audio_s": 2.36,
+        "chars": 38,
+        "ms_per_char": 56.84210526315788,
+        "rtf": 0.23753704788112498
+      }
+    },
+    {
+      "clip": "reader4_item13_topup_05_08",
+      "clip_s": 7.36,
+      "stt_s": 0.39143220700134407,
+      "stt_text": "We had ten towers. But I just put three in the wash. How many do we have left?",
+      "llm": {
+        "ttft_s": 0.21988996299842256,
+        "total_s": 0.3975821009989886,
+        "tokens": 7,
+        "decode_tok_s": 33.76626601217937,
+        "text": "We have seven towels left."
+      },
+      "tts": {
+        "ttfb_s": 0.08679688999836799,
+        "total_s": 0.6235060789986164,
+        "audio_s": 2.28,
+        "chars": 26,
+        "ms_per_char": 79.99999999999999,
+        "rtf": 0.23539876710537214
+      }
+    },
+    {
+      "clip": "reader5_item02_v4_repl_039",
+      "clip_s": 9.94,
+      "stt_s": 0.5029499910015147,
+      "stt_text": "We saw that there were twenty pins in the supply closet, but I just checked it and there are only fifteen. How many pants do we have?",
+      "llm": {
+        "ttft_s": 0.33088713899996947,
+        "total_s": 0.4888659570024174,
+        "tokens": 6,
+        "decode_tok_s": 31.649812697817012,
+        "text": "We have fifteen pens."
+      },
+      "tts": {
+        "ttfb_s": 0.09592098700159113,
+        "total_s": 0.592269070999464,
+        "audio_s": 2.2,
+        "chars": 21,
+        "ms_per_char": 95.23809523809524,
+        "rtf": 0.22561276545357856
+      }
+    },
+    {
+      "clip": "reader5_item18_topup_04_13",
+      "clip_s": 10.56,
+      "stt_s": 0.5944760249985848,
+      "stt_text": "My boarding pass says gate 22, but the announcement just changed it to gate 18. Which gate should I go to?",
+      "llm": {
+        "ttft_s": 0.310580815999856,
+        "total_s": 0.5679259999997157,
+        "tokens": 10,
+        "decode_tok_s": 34.972482718017005,
+        "text": "You should go to gate 18."
+      },
+      "tts": {
+        "ttfb_s": 0.09587471000122605,
+        "total_s": 0.7604869429997052,
+        "audio_s": 2.2,
+        "chars": 25,
+        "ms_per_char": 80.0,
+        "rtf": 0.3020964695447632
+      }
+    },
+    {
+      "clip": "reader5_item04_topup_02_09",
+      "clip_s": 10.4,
+      "stt_s": 0.46653792500001146,
+      "stt_text": "The repairman was coming at ten AM, but he just texted to say he will arrive at noon. What time should I expect him?",
+      "llm": {
+        "ttft_s": 0.31442884799980675,
+        "total_s": 0.5996502790003433,
+        "tokens": 11,
+        "decode_tok_s": 35.06047902824381,
+        "text": "You should expect him at 12 PM."
+      },
+      "tts": {
+        "ttfb_s": 0.10870637400148553,
+        "total_s": 0.8346625890007999,
+        "audio_s": 2.52,
+        "chars": 31,
+        "ms_per_char": 74.83870967741936,
+        "rtf": 0.288077863094966
+      }
+    },
+    {
+      "clip": "reader5_item20_topup_04_04",
+      "clip_s": 11.6,
+      "stt_s": 0.6440083329980553,
+      "stt_text": "The IT department said the server maintainance would be at ten A. But I just got an email saying it's moved to three p.m. Where is the maintenance now?",
+      "llm": {
+        "ttft_s": 0.4105460499995388,
+        "total_s": 0.7020645449993026,
+        "tokens": 10,
+        "decode_tok_s": 30.87282678242179,
+        "text": "The maintenance is now at 3 PM."
+      },
+      "tts": {
+        "ttfb_s": 0.09144217200082494,
+        "total_s": 0.8704071169995586,
+        "audio_s": 2.6,
+        "chars": 31,
+        "ms_per_char": 77.41935483870968,
+        "rtf": 0.2996019019225899
+      }
+    },
+    {
+      "clip": "reader5_item01_topup_07_02",
+      "clip_s": 9.2,
+      "stt_s": 0.5833117929978471,
+      "stt_text": "We had fifty penes in the supply closet, but after the meeting there are only thirty left. How many were you?",
+      "llm": {
+        "ttft_s": 0.3272112369995739,
+        "total_s": 0.5206179710003198,
+        "tokens": 7,
+        "decode_tok_s": 31.022704721216478,
+        "text": "10 pens were used."
+      },
+      "tts": {
+        "ttfb_s": 0.09970718899785425,
+        "total_s": 0.6996450829974492,
+        "audio_s": 2.04,
+        "chars": 18,
+        "ms_per_char": 102.22222222222223,
+        "rtf": 0.2940872029409779
+      }
+    },
+    {
+      "clip": "reader5_item05_topup_04_14",
+      "clip_s": 8.72,
+      "stt_s": 0.5149350569990929,
+      "stt_text": "I can meet a client from four to five, but they are only available from four thirty to five thirty. When should we meet?",
+      "llm": {
+        "ttft_s": 0.4269185019984434,
+        "total_s": 0.9139586880010029,
+        "tokens": 17,
+        "decode_tok_s": 32.851498623392686,
+        "text": "We should meet from 4:30 to 5:30."
+      },
+      "tts": {
+        "ttfb_s": 0.10502369399910094,
+        "total_s": 0.7392113649984822,
+        "audio_s": 2.68,
+        "chars": 33,
+        "ms_per_char": 75.15151515151516,
+        "rtf": 0.2366371906714109
+      }
+    }
+  ]
+}

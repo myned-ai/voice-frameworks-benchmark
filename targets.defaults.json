@@ -1,0 +1,80 @@
+{
+  "llm_warmup_url": "http://127.0.0.1:8089/v1/chat/completions",
+  "shared_services": [
+    "stt",
+    "llm",
+    "tts"
+  ],
+  "targets": [
+    {
+      "id": "hf-s2s-defaults",
+      "name": "HF Speech-to-Speech defaults",
+      "protocol": "hf-s2s",
+      "url": "ws://127.0.0.1:8765/v1/realtime",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "hf-s2s",
+        "service": "hf-s2s",
+        "adapters": [
+          "speech-api"
+        ]
+      },
+      "env": {
+        "HF_TURN_ARGS": "--stream_batch_sentences 3 --smart_turn_model_path /opt/smart-turn/smart-turn-v3.2-cpu.onnx"
+      }
+    },
+    {
+      "id": "pipecat-defaults",
+      "name": "Pipecat defaults",
+      "protocol": "pcm-websocket",
+      "url": "ws://127.0.0.1:8810/ws",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "pipecat",
+        "service": "pipecat",
+        "adapters": [
+          "speech-api"
+        ]
+      },
+      "env": {
+        "FRAMEWORK_DEFAULTS": "1"
+      }
+    },
+    {
+      "id": "livekit-defaults",
+      "name": "LiveKit Agents defaults",
+      "protocol": "pcm-websocket",
+      "url": "ws://127.0.0.1:8820/ws",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "livekit",
+        "service": "livekit",
+        "adapters": [
+          "speech-api"
+        ]
+      },
+      "env": {
+        "FRAMEWORK_DEFAULTS": "1"
+      }
+    },
+    {
+      "id": "voice-pipes-defaults",
+      "name": "Voice Pipes defaults + early cancel",
+      "ref": "myned-ai/voice-pipes, 0.5.0 + unreleased commits; the commit is VOICE_PIPES_REF of this service in compose.yaml",
+      "protocol": "voice-pipes",
+      "url": "ws://127.0.0.1:8803/ws",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "voice-pipes-bargein",
+        "service": "voice-pipes-bargein"
+      },
+      "env": {
+        "VP_PIPELINE": "pipeline-defaults.toml"
+      }
+    }
+  ]
+}

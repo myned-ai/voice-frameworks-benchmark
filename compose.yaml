@@ -1,0 +1,274 @@
+services:
+  hf-s2s:
+    profiles: [hf-s2s]
+    image: voice-framework-comparison/hf-s2s:local
+    build: ./hf-s2s
+    entrypoint: ["sh", "-c", "exec speech-to-speech serve \"$$@\" $$HF_TURN_ARGS $$HF_EXTRA_ARGS --num_pipelines $$CONC_SESSIONS", "serve"]
+    command:
+      - --host
+      - 0.0.0.0
+      - --device
+      - cpu
+      - --stt
+      - openai
+      - --openai_stt_base_url
+      - http://speech-api:8080/v1
+      - --openai_stt_language
+      - en
+      - --llm_backend
+      - chat-completions
+      - --responses_api_base_url
+      - http://llm:8080/v1
+      - --responses_api_api_key
+      - local
+      - --responses_api_reasoning_effort
+      - ""
+      - --model_name
+      - qwen2.5-1.5b-instruct
+      - --init_chat_prompt
+      - Answer the question in one short, complete sentence.
+      - --stream_batch_sentences
+      - "1"
+      - --tts
+      - openai
+      - --openai_tts_base_url
+      - http://speech-api:8080/v1
+      - --openai_tts_model
+      - pocket-tts
+      - --openai_tts_voice_override
+      - alba
+    environment:
+      # Endpointing aligned with the other stacks (docs/methodology.md "Endpoint alignment"): Silero 0.5 on / 0.35 off
+      # (HF stays active above thresh - 0.15), 64 ms onset, close after 19 quiet 32 ms frames = 608 ms.
+      # HF counts the first quiet frame before min_silence_ms starts, so 576 here means 608 ms of silence.
+      # No Smart Turn and no turn reopening, so a soft-ended turn cannot be revised after the endpoint.
+      HF_TURN_ARGS: >-
+        ${HF_TURN_ARGS:---thresh 0.5 --min_speech_ms 64 --min_speech_continuation_ms 0
+        --min_silence_ms ${HF_MIN_SILENCE_MS:-576} --no_smart_turn --speculative_reopen_ms 0 --unanswered_reopen_ms 0}
+      HF_EXTRA_ARGS: ${HF_EXTRA_ARGS:-}
+      CONC_SESSIONS: ${CONC_SESSIONS:-1}
+    depends_on:
+      speech-api: {condition: service_healthy}
+      llm: {condition: service_healthy}
+    ports: ["127.0.0.1:8765:8765"]
+    cpus: 2
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost', 8765), timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 2m
+      start_interval: 500ms
+
+  pipecat:
+    profiles: [pipecat]
+    image: voice-framework-comparison/pipecat:local
+    build: ./pipecat
+    environment:
+      FRAMEWORK_DEFAULTS: ${FRAMEWORK_DEFAULTS:-0}
+      ENDPOINT_SILENCE_MS: ${ENDPOINT_SILENCE_MS:-600}
+    depends_on:
+      speech-api: {condition: service_healthy}
+      llm: {condition: service_healthy}
+    ports: ["127.0.0.1:8810:8080"]
+    cpus: ${FW_CPUS:-2}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8080/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 2m
+      start_interval: 500ms
+
+  livekit:
+    profiles: [livekit]
+    image: voice-framework-comparison/livekit:local
+    build: ./livekit
+    environment:
+      FRAMEWORK_DEFAULTS: ${FRAMEWORK_DEFAULTS:-0}
+      LIVEKIT_MIN_DELAY_MS: ${LIVEKIT_MIN_DELAY_MS:-1100}
+      ENDPOINT_SILENCE_MS: ${ENDPOINT_SILENCE_MS:-600}
+      LIVEKIT_TURN: ${LIVEKIT_TURN:-transcript}
+      LIVEKIT_PREEMPTIVE: ${LIVEKIT_PREEMPTIVE:-0}
+      LIVEKIT_MIN_INTERRUPTION_MS: ${LIVEKIT_MIN_INTERRUPTION_MS:-60}
+    depends_on:
+      speech-api: {condition: service_healthy}
+      llm: {condition: service_healthy}
+    ports: ["127.0.0.1:8820:8080"]
+    cpus: ${FW_CPUS:-2}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8080/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 2m
+      start_interval: 500ms
+
+  speech-api:
+    profiles: [hf-s2s, pipecat, livekit]
+    image: voice-framework-comparison/speech-api:local
+    build: ./speech-api
+    depends_on:
+      stt: {condition: service_healthy}
+      tts: {condition: service_healthy}
+    cpus: 1
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8080/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  voice-pipes:
+    profiles: [voice-pipes]
+    image: voice-framework-comparison/voice-pipes:local
+    build: ./voice-pipes
+    entrypoint: ["sh", "-c"]
+    # Fill the endpoint knobs from the environment, then serve. Config files are mounted, not baked in.
+    command:
+      - >-
+        sed -e "s/^silence_timeout_ms = 600$$/silence_timeout_ms = $$ENDPOINT_SILENCE_MS/"
+        -e "s/^min_silence_ms = 600$$/min_silence_ms = $$ENDPOINT_SILENCE_MS/" /config/pipeline.toml > /tmp/pipeline.toml
+        && exec voice-pipes serve --config /tmp/pipeline.toml
+    environment:
+      ENDPOINT_SILENCE_MS: ${ENDPOINT_SILENCE_MS:-600}
+    volumes: ["./voice-pipes/pipeline.toml:/config/pipeline.toml:ro", "./voice-pipes/pipeline-smart-turn.toml:/config/pipeline-smart-turn.toml:ro"]
+    depends_on:
+      stt: {condition: service_healthy}
+      llm: {condition: service_healthy}
+      tts: {condition: service_healthy}
+    ports: ["127.0.0.1:8800:8800"]
+    cpus: 2
+    healthcheck:
+      test: ["CMD", "voice-pipes", "healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 2m
+      start_interval: 500ms
+
+  voice-pipes-smart-turn:
+    profiles: [voice-pipes-smart-turn]
+    # The same commit as every other Voice Pipes service.
+    image: voice-framework-comparison/voice-pipes-smart-turn:local
+    build:
+      context: ./voice-pipes
+      args:
+        VOICE_PIPES_REF: ace3772b5f304cb6a7420a34d92844bc404c602c
+    entrypoint: ["sh", "-c"]
+    # Fill the endpoint knobs from the environment, then serve. Config files are mounted, not baked in.
+    command:
+      - >-
+        sed -e "s/^silence_timeout_ms = 600$$/silence_timeout_ms = $$ENDPOINT_SILENCE_MS/"
+        /config/pipeline-smart-turn.toml > /tmp/pipeline.toml
+        && exec voice-pipes serve --config /tmp/pipeline.toml
+    environment:
+      ENDPOINT_SILENCE_MS: ${ENDPOINT_SILENCE_MS:-600}
+    volumes: ["./voice-pipes/pipeline.toml:/config/pipeline.toml:ro", "./voice-pipes/pipeline-smart-turn.toml:/config/pipeline-smart-turn.toml:ro"]
+    depends_on:
+      stt: {condition: service_healthy}
+      llm: {condition: service_healthy}
+      tts: {condition: service_healthy}
+    ports: ["127.0.0.1:8802:8800"]
+    cpus: 2
+    healthcheck:
+      test: ["CMD", "voice-pipes", "healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 2m
+      start_interval: 500ms
+
+  voice-pipes-bargein:
+    profiles: [voice-pipes-bargein]
+    # The Voice Pipes entry. Its commit is VOICE_PIPES_REF below; keep the other services and Dockerfiles on the same value.
+    image: voice-framework-comparison/voice-pipes-bargein:local
+    build:
+      context: ./voice-pipes
+      args:
+        VOICE_PIPES_REF: ace3772b5f304cb6a7420a34d92844bc404c602c
+    entrypoint: ["sh", "-c"]
+    # Fill the endpoint knobs from the environment, then serve. Config files are mounted, not baked in.
+    command:
+      - >-
+        sed -e "s/^silence_timeout_ms = 600$$/silence_timeout_ms = $$ENDPOINT_SILENCE_MS/"
+        -e "s/^min_silence_ms = 600$$/min_silence_ms = $$ENDPOINT_SILENCE_MS/"
+        -e "s/^max_sessions = 1$$/max_sessions = $$CONC_SESSIONS/" /config/$$VP_PIPELINE > /tmp/pipeline.toml
+        && exec voice-pipes serve --config /tmp/pipeline.toml
+    environment:
+      CONC_SESSIONS: ${CONC_SESSIONS:-1}
+      VP_PIPELINE: ${VP_PIPELINE:-pipeline-bargein.toml}
+      ENDPOINT_SILENCE_MS: ${ENDPOINT_SILENCE_MS:-600}
+    volumes: ["./voice-pipes:/config:ro"]
+    depends_on:
+      stt: {condition: service_healthy}
+      llm: {condition: service_healthy}
+      tts: {condition: service_healthy}
+    ports: ["127.0.0.1:8803:8800"]
+    cpus: 2
+    healthcheck:
+      test: ["CMD", "voice-pipes", "healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 2m
+      start_interval: 500ms
+
+  stt:
+    image: voice-framework-comparison/stt:local
+    build: ./stt
+    cpus: 2
+    healthcheck:
+      test: ["CMD", "python", "-c", "import grpc; grpc.channel_ready_future(grpc.insecure_channel('localhost:50051')).result(timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server-b9994
+    command:
+      - "-m"
+      - "/models/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+      - "--alias"
+      - "qwen2.5-1.5b-instruct"
+      - "--host"
+      - "0.0.0.0"
+      - "--no-mmap"
+      - "-t"
+      - "4"
+      - "-c"
+      - "4096"
+      - "-n"
+      - "64"
+      - "--temp"
+      - "0"
+    volumes:
+      - type: bind
+        source: ./models
+        target: /models
+        read_only: true
+        bind:
+          create_host_path: false
+    ports: ["127.0.0.1:8089:8080"]  # for the harness's warm-up request
+    cpus: 4
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 2m
+
+  tts:
+    image: voice-framework-comparison/tts:local
+    build: ./tts
+    volumes: ["pocket-cache:/cache/huggingface"]
+    cpus: 2
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8000/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 2m
+
+volumes:
+  pocket-cache:
+    name: voice-framework-comparison-pocket-cache

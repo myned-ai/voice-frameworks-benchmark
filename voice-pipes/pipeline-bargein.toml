@@ -1,0 +1,56 @@
+[pipeline]
+name = "voice-framework-benchmark"
+
+[pipeline.text_chunking]
+min_soft_split_chars = 100000
+
+[stt]
+provider = "grpc"
+endpoint = "http://stt:50051"
+
+[[text_processor]]
+type = "openai-compat"
+base_url = "http://llm:8080/v1"
+model = "qwen2.5-1.5b-instruct"
+system_prompt = "Answer the question in one short, complete sentence."
+max_tokens = 64
+temperature = 0.0
+api_key = ""
+
+[tts]
+provider = "pocket-http"
+endpoint = "http://tts:8000"
+voice = "alba"
+
+[vad]
+mode = "silero"
+model = "/models/silero_vad.onnx"
+# Aligned endpointing (docs/methodology.md "Endpoint alignment"): Silero 0.5 on / 0.35 off. The utterance flush to STT
+# and the turn timeout both wait 600 ms; compose substitutes ENDPOINT_SILENCE_MS into both.
+speech_prob = 0.5
+neg_threshold = 0.35
+min_silence_ms = 600
+
+[turn_detection]
+mode = "silence"
+silence_timeout_ms = 600
+
+# Also cancel a reply that has not been heard yet (during_processing). The other frameworks gate interruption on
+# Silero. Voice Pipes needs Silero and loudness: three 20 ms chunks above the threshold. The threshold is the highest multiple of 100 at which at least 95% of 40 LibriSpeech
+# speakers, who are in none of the tests, trigger it within 500 ms of their first word (docs/plan-v1-rerun.md).
+[barge_in]
+enabled = true
+speech_threshold = 1000.0
+during_processing = true
+
+[output]
+sample_rate = 16000
+
+[transport]
+enabled = true
+bind = "0.0.0.0"
+port = 8800
+max_sessions = 1
+
+[auth]
+required = false

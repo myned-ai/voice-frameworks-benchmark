@@ -66,7 +66,7 @@ With matched settings LiveKit and Voice Pipes are level. With each framework's o
 
 ### Simultaneous conversations
 
-With the models replaced by stand-ins, one Voice Pipes process on two cores completed every turn at 64 conversations, and one LiveKit process at 48. With four processes on four cores, LiveKit and Pipecat also completed every turn at 64.
+With the models replaced by stand-ins, one Voice Pipes process on two cores completed every turn at 64 conversations, and one LiveKit process at 48. With four processes on four cores, LiveKit and Pipecat also completed every turn at 64. The single-process LiveKit and Pipecat rows are how our benchmark servers host sessions; LiveKit's own worker runs each call in its own process, which we did not test.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/concurrency-dark.svg">

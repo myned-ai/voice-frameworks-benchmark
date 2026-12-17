@@ -73,20 +73,36 @@ Each line is one way our setup, not the framework, moves a published number. The
 - A small turn detector we wrote makes it wait for the final transcript.
 - Early start (`preemptive_generation`), on by default, is off in the matched settings.
 - It interrupts after 60 ms of speech, the length Voice Pipes needs, instead of its default 500 ms.
+- In the default-settings tests it ran as `AgentSession(stt, llm, tts)` with nothing else set: its bundled voice detection, its turn detector model on the local CPU (`turn-detector-v1-mini`), its default endpointing delays and early start on. The container logs of that run show no failed prediction from the turn detector.
 
 **Numbers this affects**
 
 - **Reply time.** With early start on, LiveKit heard 184 of 186 questions, its median reply time was 1.91 s, and it replied a median 41 ms sooner than Voice Pipes (95% interval 17 to 81 ms). In its default settings it skips the early start once the caller has spoken for more than 10 s (`max_speech_duration`); 139 of the 186 questions are longer than that. We did not check how often it fired.
 - **Interruptions.** Its 500 ms default is given under the [interruption table](results.md#interruptions).
 - **Backchannels.** LiveKit pauses the reply first and resumes it if no words follow. Our client stopped listening 0.2 s after the stop signal, so a follow-up run listened for 3.5 s: on all 30 clips the backchannel was transcribed, LiveKit ended a new caller turn and sent a second stop signal, then sent new reply audio ([turns](../results/rerun/backchannels-livekit-long-window/turns.jsonl)). It dropped the paused reply and answered the backchannel. We did not repeat the longer window for the other three.
-- **Memory over one hour.** Its memory grew from 247 to 612 MiB. The 8 sessions stayed open for the whole hour. Its `AgentSession` keeps every session event until the session closes, by design, and the sessions here never closed. We take that to be the growth but did not profile it. In LiveKit's own worker each call has its own process, which ends with the call.
-- **Simultaneous conversations.** The extra processes follow how LiveKit is usually deployed. A second process on the same two cores did not help.
+- **Memory over one hour.** Its memory grew from 247 to 612 MiB. The 8 sessions stayed open for the whole hour. Its `AgentSession` keeps every session event until the session closes, by design, and the sessions here never closed. We take that to be the growth but did not profile it. In LiveKit's own worker each call has its own process, which ends with the call. The questions test opens a new session for every question, so its peak is a per-call figure: 198 MiB with the matched settings, and 522 MiB with LiveKit's defaults, which load its turn detector.
+- **Simultaneous conversations.** The one- and two-process rows are how our server hosts sessions, not a LiveKit configuration: LiveKit's worker runs each call in its own process from a pre-warmed pool. The four-process row is closer to that, and completed every turn at every level. A second process on the same two cores did not help.
 
 **Not tested**
 
 - A WebRTC room and LiveKit's own worker.
-- Its adaptive interruption detector, off by default here.
+- One process per call.
+- Its adaptive interruption handling. It sends the caller's audio to LiveKit's hosted inference service, so it is not local CPU inference and is outside this benchmark.
 - Memory after a session closes.
+
+### Feedback from LiveKit
+
+We asked for a review on the [LiveKit community forum](https://community.livekit.io/t/review-request-did-we-run-livekit-agents-fairly-in-our-cpu-only-framework-benchmark/2780) on 2026-12-17 and a LiveKit team member replied the same day. LiveKit has not reviewed or endorsed this benchmark; the reply points out where our setup differs from how LiveKit Agents runs in production.
+
+| Point raised | What we did |
+| --- | --- |
+| LiveKit's worker gives each session its own process. Many sessions in one process is our configuration, not LiveKit's. | The single-process rows are now labelled as our server's configuration, for LiveKit and Pipecat alike. The four-process rows were already there. |
+| Use LiveKit's turn detector model, or its default endpointing, and show it next to the matched setting. | The default-settings run already used it: `turn-detector-v1-mini`, running locally, with default endpointing delays and early start on. The results page now says so. |
+| Memory growth over an hour is conversation history kept until the session closes, not a leak. A per-call measurement reflects production. | Stated beside the one-hour figure. The questions test opens a new session per question: 198 MiB peak in the matched run, 522 MiB in the default run with the turn detector loaded. |
+| Show early generation, matched and default side by side. | Already shown: LiveKit has the lowest default reply time of the four (1.30 s), and with early start on it replied 41 ms sooner than Voice Pipes. |
+| Include adaptive interruption handling. | Not tested, and now listed with the reason: it runs on LiveKit's inference service, so it is outside a benchmark of local CPU inference. |
+| The audio adapter gives three frameworks an extra hop. | Already reported separately: 1.5–1.9% CPU and about 60 MiB, left out of the framework figures, and a delay of −6 ms and +1 ms. |
+| Note the differences beside the numbers, and that the authors make one of the frameworks. | The disclosure opens the README and the results page. The labels above put the differences beside the numbers. |
 
 ## Pipecat
 
@@ -102,7 +118,7 @@ Each line is one way our setup, not the framework, moves a published number. The
 - **Empty transcripts.** When the recogniser returned no text on a CommonEval clip, Pipecat replied after 6.7 s: its 5 s `user_turn_stop_timeout` ended the turn, and its default handling of an empty turn then asked the caller to repeat. That counts as not heard. None of the other frameworks' empty turns got a reply.
 - **Pauses.** On 7 clips that count as heard for Pipecat, the recogniser returned nothing for the speech after the pause, and Pipecat replied about 7 s after the question, once the same timeout had ended the turn.
 - **Interruptions and time to finish.** Pipecat sends reply audio at playback speed and the others as it is made. Its time to finish a reply therefore includes playout, and how much reply audio it has sent when an interruption begins is not comparable with the others. Reply onset is not affected.
-- **Simultaneous conversations.** The extra processes follow how Pipecat is usually deployed. An overloaded server falls behind instead of answering early: each of Pipecat's 127 turns counted as answered early at 48 followed a turn of the same caller that got no reply within the 15 s deadline, so the reply was a late one.
+- **Simultaneous conversations.** The one- and two-process rows are how our server hosts sessions, not a Pipecat configuration: Pipecat deployments often run one process per bot. The four-process row is closer to that, and completed every turn at every level. An overloaded server falls behind instead of answering early: each of Pipecat's 127 turns counted as answered early at 48 followed a turn of the same caller that got no reply within the 15 s deadline, so the reply was a late one.
 
 **Not tested**
 

@@ -89,9 +89,9 @@ LOAD = {(run, r["framework"], r["level"]): r for run in ("one", "four", "nolive"
         for r in load(f"concurrency-{run}/summary.json") if r["level"] in LEVELS}
 LOAD_ROWS = (("HF Speech-to-Speech", "one", "Hugging Face Speech-to-Speech", "1 process, 2 cores"),
              ("HF Speech-to-Speech", "nolive", "Hugging Face Speech-to-Speech (live transcription off)", "live transcription off"),
-             ("LiveKit", "one", "LiveKit Agents", "1 process, 2 cores"),
+             ("LiveKit", "one", "LiveKit Agents", "our server: 1 process, 2 cores"),
              ("LiveKit", "four", "LiveKit Agents", "4 processes, 4 cores"),
-             ("Pipecat", "one", "Pipecat", "1 process, 2 cores"),
+             ("Pipecat", "one", "Pipecat", "our server: 1 process, 2 cores"),
              ("Pipecat", "four", "Pipecat", "4 processes, 4 cores"),
              ("Voice Pipes", "one", "Voice Pipes", "1 process, 2 cores"))
 

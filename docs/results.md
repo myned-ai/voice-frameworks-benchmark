@@ -112,6 +112,8 @@ Caveats: [all four](notes.md#all-four-frameworks) · [Hugging Face Speech-to-Spe
 
 Framework container only, from the questions test; 100% is one core. The shared models used far more: about 21% for recognition, 16% for the language model and 14% for the voice, averaged over the run. Peak memory comes from the questions test, which opens a new session for every question; in one long conversation with stand-in models it was 1,602 MiB for Hugging Face Speech-to-Speech, 168 MiB for LiveKit, 132 MiB for Pipecat and 58 MiB for Voice Pipes ([report](../results/rerun/concurrency-one/report.md)). [Footprint method](methodology.md#runtime-footprint)
 
+These are the matched settings, which turn off the turn-detection models that LiveKit, Pipecat and Voice Pipes run by default. With each framework's default settings, in the same questions test, peak memory was 1,690 MiB for Hugging Face Speech-to-Speech, 522 MiB for LiveKit, 714 MiB for Pipecat and 172 MiB for Voice Pipes, and CPU during a turn 7.2%, 11.7%, 13.5% and 2.5% ([report](../results/rerun/defaults-questions/report.md)).
+
 Caveats: [all four](notes.md#all-four-frameworks) · [Hugging Face Speech-to-Speech](notes.md#hugging-face-speech-to-speech) · [Voice Pipes](notes.md#voice-pipes)
 
 ## Simultaneous conversations
@@ -131,15 +133,15 @@ Turns completed (heard, with at least 90% of the reply delivered) and median rep
 | --- | ---: | ---: | ---: |
 | HF Speech-to-Speech | 381 / 384 · 1.93 s | 558 / 576 · 10.5 s | 57 / 768 |
 | HF Speech-to-Speech, live transcription off | 384 / 384 · 1.68 s | 574 / 576 · 1.72 s | 763 / 768 · 8.1 s |
-| LiveKit, one process | 384 / 384 · 1.68 s | 576 / 576 · 2.39 s | 321 / 768 |
-| LiveKit, two processes | 384 / 384 · 1.67 s | 576 / 576 · 2.36 s | 278 / 768 |
+| LiveKit, one process (our server) | 384 / 384 · 1.68 s | 576 / 576 · 2.39 s | 321 / 768 |
+| LiveKit, two processes (our server) | 384 / 384 · 1.67 s | 576 / 576 · 2.36 s | 278 / 768 |
 | LiveKit, four processes on four cores | 384 / 384 · 1.66 s | 576 / 576 · 1.67 s | 768 / 768 · 1.68 s |
-| Pipecat, one process | 384 / 384 · 2.35 s | 45 / 576 | 0 / 768 |
-| Pipecat, two processes | 384 / 384 · 1.79 s | 319 / 576 | 10 / 768 |
+| Pipecat, one process (our server) | 384 / 384 · 2.35 s | 45 / 576 | 0 / 768 |
+| Pipecat, two processes (our server) | 384 / 384 · 1.79 s | 319 / 576 | 10 / 768 |
 | Pipecat, four processes on four cores | 384 / 384 · 1.77 s | 576 / 576 · 1.77 s | 768 / 768 · 1.80 s |
 | Voice Pipes | 384 / 384 · 1.64 s | 576 / 576 · 1.64 s | 768 / 768 · 1.64 s |
 
-More completed turns and a shorter reply time are better.
+More completed turns and a shorter reply time are better. The one- and two-process rows for LiveKit and Pipecat show how our benchmark servers host sessions, all in one or two Python processes, not how either framework is deployed: LiveKit's own worker runs each call in its own process, and Pipecat deployments often run one process per bot. We did not test one process per call.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/concurrency-cpu-dark.svg">
@@ -148,7 +150,7 @@ More completed turns and a shorter reply time are better.
 
 At 32 conversations Hugging Face Speech-to-Speech used 199% of a core (121% with live transcription off), Pipecat 141%, LiveKit 136% and Voice Pipes 27%. Pipecat's single process levelled off at about 1.4 cores; LiveKit's used up to 1.9. A second process on the same two cores helped Pipecat (319 instead of 45 turns at 48) and did not help LiveKit. This is capacity per two cores under a demanding calling pattern, not the most any framework can serve.
 
-Over one hour with 8 callers, framework memory went from 1,791 to 1,837 MiB for Hugging Face Speech-to-Speech, 247 to 612 MiB for LiveKit, which ran here inside our WebSocket server and not its own worker, 218 to 221 MiB for Pipecat and 70 to 73 MiB for Voice Pipes. [Report](../results/rerun/concurrency-soak/report.md) · [Memory over the hour](../results/rerun/concurrency-soak/memory.json)
+Over one hour with 8 callers, framework memory went from 1,791 to 1,837 MiB for Hugging Face Speech-to-Speech, 247 to 612 MiB for LiveKit, which ran here inside our WebSocket server and not its own worker (its sessions keep their history until they close, and these never closed; per call it peaked at 198 MiB), 218 to 221 MiB for Pipecat and 70 to 73 MiB for Voice Pipes. [Report](../results/rerun/concurrency-soak/report.md) · [Memory over the hour](../results/rerun/concurrency-soak/memory.json)
 
 Reports: [one process](../results/rerun/concurrency-one/report.md) · [two processes](../results/rerun/concurrency-two/report.md) · [four processes on four cores](../results/rerun/concurrency-four/report.md) · [live transcription off](../results/rerun/concurrency-nolive/report.md). Caveats: [all four](notes.md#all-four-frameworks) · [Hugging Face Speech-to-Speech](notes.md#hugging-face-speech-to-speech) · [LiveKit](notes.md#livekit-agents) · [Pipecat](notes.md#pipecat). [Method](concurrency.md)
 
@@ -189,7 +191,7 @@ Each framework with its own turn-taking defaults, the same models and prompt ([q
 | Median reply time, questions heard | lower | 2.11 s | 1.30 s | 1.37 s | 1.54 s |
 | Median reply time, pauses heard | lower | 2.40 s | 1.34 s | 4.09 s | 2.28 s |
 
-Each default decides differently when to reply, so these reply times mostly show that choice. The order also depends on the test: Pipecat is second fastest on the questions and slowest on the pauses.
+LiveKit's defaults here are its bundled voice detection, its turn detector model that runs on the agent's own CPU (`turn-detector-v1-mini`), early start on, and no interruptions in the first 3 s of a reply. Pipecat and Voice Pipes use Smart Turn, and Hugging Face Speech-to-Speech its own voice detection and reply hold. Each default decides differently when to reply, so these reply times mostly show that choice. The order also depends on the test: Pipecat is second fastest on the questions and slowest on the pauses.
 
 Caveats: [all four](notes.md#all-four-frameworks) · [LiveKit](notes.md#livekit-agents)
 

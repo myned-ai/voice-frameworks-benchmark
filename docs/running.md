@@ -43,6 +43,8 @@ uv run --python 3.13 benchmark.py --manifest runs/human-questions/clips.aligned.
 | `livekit-early-start` | Opt-in: early start, with the matched endpointing. LiveKit's own defaults are `livekit-defaults` in `targets.defaults.json`. |
 | `livekit-500ms-interruption` | Opt-in: interrupts after 500 ms of speech, LiveKit's default. |
 | `livekit-timer` | Opt-in: fixed endpoint delay instead of the transcript rule (`LIVEKIT_TURN=timer`, `LIVEKIT_MIN_DELAY_MS` default 1100). |
+| `livekit-195` | Opt-in: LiveKit Agents 1.9.5, the LiveKit column of the results, with one Silero model per process. Variants: `livekit-195-early-start` (60 s limit), `livekit-195-vad-endpointing` (LiveKit's voice-detection turn rule), `livekit-195-500ms-interruption`, `livekit-195-model-per-session`, and `livekit-195-defaults` in `targets.defaults.json`. |
+| `livekit-191-control` | Opt-in: LiveKit Agents 1.9.1 as the control of that run; also `livekit-191-500ms-interruption-control`. |
 | `hf-s2s-no-live` | Opt-in: Hugging Face without live transcription. |
 | `hf-s2s-reopen` | Opt-in: Hugging Face with turn reopening on (`--unanswered_reopen_ms 7000`), used by the follow-up runs. |
 | `voice-pipes-bargein` | **Voice Pipes** in the published comparison. Compose builds `voice-framework-comparison/voice-pipes-bargein:local` from the commit set as `VOICE_PIPES_REF` in [compose.yaml](../compose.yaml). The native WebSocket worker can reopen a turn during reply preparation with `[barge_in] during_processing = true`. [Pipeline](../voice-pipes/pipeline-bargein.toml) |

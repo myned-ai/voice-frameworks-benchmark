@@ -1,0 +1,936 @@
+{
+  "coverage_threshold": 0.7,
+  "frameworks": {
+    "LiveKit Agents 1.9.1 (control)": {
+      "attempts": 30,
+      "outcomes": {
+        "ok": 30,
+        "fragment": 0,
+        "premature": 0,
+        "error": 0
+      },
+      "ok_ci95": [
+        0.8864829086095221,
+        1.0
+      ],
+      "premature_ci95": [
+        0.0,
+        0.113517091390478
+      ],
+      "several_commits": 0,
+      "early_commits": 3,
+      "harness_llm_warmups": {
+        "n": 60,
+        "p50": 61.061499999999995,
+        "mean": 65.36005,
+        "stdev": 17.230301512678082,
+        "p95": null
+      },
+      "unique_ok_clips": 30,
+      "pre_boundary_pcm": 0,
+      "ok_within_2s": 28,
+      "errors": {},
+      "transcription": {
+        "annotated_turns": 30,
+        "whole_question_heard": 30,
+        "whole_question_rate": 1.0,
+        "word_edits": 64,
+        "reference_words": 677,
+        "word_error_rate": 0.09453471196454949
+      },
+      "metrics": {
+        "audible_ms": {
+          "n": 30,
+          "p50": 1714.272,
+          "mean": 1736.2475333333334,
+          "stdev": 231.967822158775,
+          "p95": null,
+          "mean_ci95": [
+            1657.3094333333333,
+            1815.2384666666667
+          ]
+        },
+        "first_pcm_ms": {
+          "n": 30,
+          "p50": 1556.1565,
+          "mean": 1556.5808666666667,
+          "stdev": 213.7956679180692,
+          "p95": null,
+          "mean_ci95": [
+            1484.5454333333332,
+            1631.5347
+          ]
+        },
+        "quiet_start_ms": {
+          "n": 30,
+          "p50": 180.0,
+          "mean": 179.66666666666666,
+          "stdev": 82.64937713153006,
+          "p95": null,
+          "mean_ci95": [
+            150.66666666666666,
+            208.0
+          ]
+        },
+        "turn_end_ms": {
+          "n": 30,
+          "p50": 917.7090000000001,
+          "mean": 925.6568666666666,
+          "stdev": 135.47287269329868,
+          "p95": null,
+          "mean_ci95": [
+            875.9084333333334,
+            972.5413333333333
+          ]
+        },
+        "vad_stop_ms": {
+          "n": 30,
+          "p50": 582.5515,
+          "mean": 569.2591333333334,
+          "stdev": 71.5643547569229,
+          "p95": null,
+          "mean_ci95": [
+            539.9463666666667,
+            590.7372333333333
+          ]
+        },
+        "max_send_lag_ms": {
+          "n": 30,
+          "p50": 1.6375000000000002,
+          "mean": 1.6691333333333334,
+          "stdev": 0.35918314734036916,
+          "p95": null,
+          "mean_ci95": [
+            1.5434666666666668,
+            1.8059666666666667
+          ]
+        }
+      },
+      "barge_in": {
+        "attempted": 30,
+        "failures": 0,
+        "reply_already_finished": 0,
+        "skipped": 0,
+        "signal_ms": {
+          "n": 30,
+          "p50": 101.124,
+          "mean": 94.68383333333333,
+          "stdev": 9.678468577504766,
+          "p95": null
+        },
+        "audible_after_ms": {
+          "n": 30,
+          "p50": 200.0,
+          "mean": 215.66666666666666,
+          "stdev": 70.89007193430244,
+          "p95": null
+        },
+        "stopped_while_playing": 30,
+        "stopped_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "signals": {
+          "interrupted": 30
+        }
+      }
+    },
+    "LiveKit Agents 1.9.1 (500 ms interruption, control)": {
+      "attempts": 30,
+      "outcomes": {
+        "ok": 30,
+        "fragment": 0,
+        "premature": 0,
+        "error": 0
+      },
+      "ok_ci95": [
+        0.8864829086095221,
+        1.0
+      ],
+      "premature_ci95": [
+        0.0,
+        0.113517091390478
+      ],
+      "several_commits": 0,
+      "early_commits": 3,
+      "harness_llm_warmups": {
+        "n": 60,
+        "p50": 60.7345,
+        "mean": 65.25938333333333,
+        "stdev": 17.768816349934053,
+        "p95": null
+      },
+      "unique_ok_clips": 30,
+      "pre_boundary_pcm": 0,
+      "ok_within_2s": 27,
+      "errors": {},
+      "transcription": {
+        "annotated_turns": 30,
+        "whole_question_heard": 30,
+        "whole_question_rate": 1.0,
+        "word_edits": 64,
+        "reference_words": 677,
+        "word_error_rate": 0.09453471196454949
+      },
+      "metrics": {
+        "audible_ms": {
+          "n": 30,
+          "p50": 1716.197,
+          "mean": 1733.0394999999999,
+          "stdev": 195.44636935217878,
+          "p95": null,
+          "mean_ci95": [
+            1667.0648333333334,
+            1800.5797333333333
+          ]
+        },
+        "first_pcm_ms": {
+          "n": 30,
+          "p50": 1545.334,
+          "mean": 1553.3005333333335,
+          "stdev": 202.32435551220692,
+          "p95": null,
+          "mean_ci95": [
+            1482.7794666666666,
+            1623.6479
+          ]
+        },
+        "quiet_start_ms": {
+          "n": 30,
+          "p50": 170.0,
+          "mean": 179.739,
+          "stdev": 64.43811927893998,
+          "p95": null,
+          "mean_ci95": [
+            157.0,
+            200.81133333333335
+          ]
+        },
+        "turn_end_ms": {
+          "n": 30,
+          "p50": 928.1545000000001,
+          "mean": 921.1261666666667,
+          "stdev": 125.57226390823824,
+          "p95": null,
+          "mean_ci95": [
+            874.8509333333333,
+            964.4064999999999
+          ]
+        },
+        "vad_stop_ms": {
+          "n": 30,
+          "p50": 582.182,
+          "mean": 569.2556999999999,
+          "stdev": 71.62721208242019,
+          "p95": null,
+          "mean_ci95": [
+            539.9828333333334,
+            590.9903333333333
+          ]
+        },
+        "max_send_lag_ms": {
+          "n": 30,
+          "p50": 1.782,
+          "mean": 1.8952333333333333,
+          "stdev": 0.7003618613128567,
+          "p95": null,
+          "mean_ci95": [
+            1.6701666666666666,
+            2.166233333333333
+          ]
+        }
+      },
+      "barge_in": {
+        "attempted": 30,
+        "failures": 0,
+        "reply_already_finished": 0,
+        "skipped": 0,
+        "signal_ms": {
+          "n": 30,
+          "p50": 521.0374999999999,
+          "mean": 597.8943666666667,
+          "stdev": 224.92956639533173,
+          "p95": null
+        },
+        "audible_after_ms": {
+          "n": 30,
+          "p50": 1005.0,
+          "mean": 1033.3333333333333,
+          "stdev": 252.31798948170928,
+          "p95": null
+        },
+        "stopped_while_playing": 30,
+        "stopped_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "signals": {
+          "interrupted": 30
+        }
+      }
+    },
+    "LiveKit Agents 1.9.5": {
+      "attempts": 30,
+      "outcomes": {
+        "ok": 30,
+        "fragment": 0,
+        "premature": 0,
+        "error": 0
+      },
+      "ok_ci95": [
+        0.8864829086095221,
+        1.0
+      ],
+      "premature_ci95": [
+        0.0,
+        0.113517091390478
+      ],
+      "several_commits": 0,
+      "early_commits": 3,
+      "harness_llm_warmups": {
+        "n": 60,
+        "p50": 61.089,
+        "mean": 66.86481666666667,
+        "stdev": 22.870054596283886,
+        "p95": null
+      },
+      "unique_ok_clips": 30,
+      "pre_boundary_pcm": 0,
+      "ok_within_2s": 24,
+      "errors": {},
+      "transcription": {
+        "annotated_turns": 30,
+        "whole_question_heard": 30,
+        "whole_question_rate": 1.0,
+        "word_edits": 64,
+        "reference_words": 677,
+        "word_error_rate": 0.09453471196454949
+      },
+      "metrics": {
+        "audible_ms": {
+          "n": 30,
+          "p50": 1729.348,
+          "mean": 1727.5562666666667,
+          "stdev": 249.65739913604548,
+          "p95": null,
+          "mean_ci95": [
+            1644.5934000000002,
+            1814.1380666666666
+          ]
+        },
+        "first_pcm_ms": {
+          "n": 30,
+          "p50": 1524.8220000000001,
+          "mean": 1557.2229333333335,
+          "stdev": 219.14613950653134,
+          "p95": null,
+          "mean_ci95": [
+            1481.6029999999998,
+            1633.0059333333334
+          ]
+        },
+        "quiet_start_ms": {
+          "n": 30,
+          "p50": 155.0,
+          "mean": 170.33333333333334,
+          "stdev": 95.28481202321203,
+          "p95": null,
+          "mean_ci95": [
+            137.66666666666666,
+            205.66666666666666
+          ]
+        },
+        "turn_end_ms": {
+          "n": 30,
+          "p50": 934.1600000000001,
+          "mean": 933.3530333333333,
+          "stdev": 137.49478060049466,
+          "p95": null,
+          "mean_ci95": [
+            883.507,
+            981.2295333333333
+          ]
+        },
+        "vad_stop_ms": {
+          "n": 30,
+          "p50": 582.736,
+          "mean": 569.2068666666667,
+          "stdev": 71.6256793021808,
+          "p95": null,
+          "mean_ci95": [
+            539.8643666666667,
+            590.7859666666666
+          ]
+        },
+        "max_send_lag_ms": {
+          "n": 30,
+          "p50": 1.8780000000000001,
+          "mean": 1.9902333333333333,
+          "stdev": 0.6334480183519584,
+          "p95": null,
+          "mean_ci95": [
+            1.7793,
+            2.2265666666666664
+          ]
+        }
+      },
+      "barge_in": {
+        "attempted": 30,
+        "failures": 0,
+        "reply_already_finished": 0,
+        "skipped": 0,
+        "signal_ms": {
+          "n": 30,
+          "p50": 100.97149999999999,
+          "mean": 96.0716,
+          "stdev": 11.656260894531286,
+          "p95": null
+        },
+        "audible_after_ms": {
+          "n": 30,
+          "p50": 200.0,
+          "mean": 205.0,
+          "stdev": 83.11811288555084,
+          "p95": null
+        },
+        "stopped_while_playing": 30,
+        "stopped_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "signals": {
+          "interrupted": 30
+        }
+      }
+    },
+    "LiveKit Agents 1.9.5 (500 ms interruption)": {
+      "attempts": 30,
+      "outcomes": {
+        "ok": 30,
+        "fragment": 0,
+        "premature": 0,
+        "error": 0
+      },
+      "ok_ci95": [
+        0.8864829086095221,
+        1.0
+      ],
+      "premature_ci95": [
+        0.0,
+        0.113517091390478
+      ],
+      "several_commits": 0,
+      "early_commits": 4,
+      "harness_llm_warmups": {
+        "n": 60,
+        "p50": 60.8475,
+        "mean": 65.83075,
+        "stdev": 17.106324966271828,
+        "p95": null
+      },
+      "unique_ok_clips": 30,
+      "pre_boundary_pcm": 0,
+      "ok_within_2s": 27,
+      "errors": {},
+      "transcription": {
+        "annotated_turns": 30,
+        "whole_question_heard": 30,
+        "whole_question_rate": 1.0,
+        "word_edits": 64,
+        "reference_words": 677,
+        "word_error_rate": 0.09453471196454949
+      },
+      "metrics": {
+        "audible_ms": {
+          "n": 30,
+          "p50": 1760.078,
+          "mean": 1729.8227,
+          "stdev": 218.059776107244,
+          "p95": null,
+          "mean_ci95": [
+            1654.1952333333331,
+            1806.4183333333335
+          ]
+        },
+        "first_pcm_ms": {
+          "n": 30,
+          "p50": 1547.3525,
+          "mean": 1562.8227,
+          "stdev": 197.84688147066035,
+          "p95": null,
+          "mean_ci95": [
+            1493.38,
+            1633.1320999999998
+          ]
+        },
+        "quiet_start_ms": {
+          "n": 30,
+          "p50": 160.0,
+          "mean": 167.0,
+          "stdev": 85.74822809067051,
+          "p95": null,
+          "mean_ci95": [
+            136.66666666666666,
+            197.0
+          ]
+        },
+        "turn_end_ms": {
+          "n": 30,
+          "p50": 954.524,
+          "mean": 929.1473333333332,
+          "stdev": 123.70983865657888,
+          "p95": null,
+          "mean_ci95": [
+            883.7670666666667,
+            973.0808666666667
+          ]
+        },
+        "vad_stop_ms": {
+          "n": 30,
+          "p50": 581.9670000000001,
+          "mean": 569.1821333333334,
+          "stdev": 71.61039527925101,
+          "p95": null,
+          "mean_ci95": [
+            539.9063666666667,
+            590.6543333333334
+          ]
+        },
+        "max_send_lag_ms": {
+          "n": 30,
+          "p50": 1.8045,
+          "mean": 1.8139333333333334,
+          "stdev": 0.4274745351022907,
+          "p95": null,
+          "mean_ci95": [
+            1.6673666666666667,
+            1.9835
+          ]
+        }
+      },
+      "barge_in": {
+        "attempted": 30,
+        "failures": 0,
+        "reply_already_finished": 0,
+        "skipped": 0,
+        "signal_ms": {
+          "n": 30,
+          "p50": 521.001,
+          "mean": 597.466,
+          "stdev": 219.738182969862,
+          "p95": null
+        },
+        "audible_after_ms": {
+          "n": 30,
+          "p50": 1045.0,
+          "mean": 1001.3333333333334,
+          "stdev": 248.43972880876905,
+          "p95": null
+        },
+        "stopped_while_playing": 30,
+        "stopped_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "signals": {
+          "interrupted": 30
+        }
+      }
+    },
+    "Voice Pipes": {
+      "attempts": 30,
+      "outcomes": {
+        "ok": 30,
+        "fragment": 0,
+        "premature": 0,
+        "error": 0
+      },
+      "ok_ci95": [
+        0.8864829086095221,
+        1.0
+      ],
+      "premature_ci95": [
+        0.0,
+        0.113517091390478
+      ],
+      "several_commits": 0,
+      "early_commits": 3,
+      "harness_llm_warmups": {
+        "n": 60,
+        "p50": 61.183,
+        "mean": 65.55116666666667,
+        "stdev": 22.181951631340763,
+        "p95": null
+      },
+      "unique_ok_clips": 30,
+      "pre_boundary_pcm": 0,
+      "ok_within_2s": 27,
+      "errors": {},
+      "transcription": {
+        "annotated_turns": 30,
+        "whole_question_heard": 30,
+        "whole_question_rate": 1.0,
+        "word_edits": 58,
+        "reference_words": 677,
+        "word_error_rate": 0.08567208271787297
+      },
+      "metrics": {
+        "audible_ms": {
+          "n": 30,
+          "p50": 1765.0880000000002,
+          "mean": 1724.8476999999998,
+          "stdev": 240.0766494072904,
+          "p95": null,
+          "mean_ci95": [
+            1642.1668666666667,
+            1808.2032666666667
+          ]
+        },
+        "first_pcm_ms": {
+          "n": 30,
+          "p50": 1527.7035,
+          "mean": 1539.8476999999998,
+          "stdev": 211.42737891803012,
+          "p95": null,
+          "mean_ci95": [
+            1466.6758666666667,
+            1612.9323
+          ]
+        },
+        "quiet_start_ms": {
+          "n": 30,
+          "p50": 155.0,
+          "mean": 185.0,
+          "stdev": 87.08893591393047,
+          "p95": null,
+          "mean_ci95": [
+            154.66666666666666,
+            214.66666666666666
+          ]
+        },
+        "turn_end_ms": {
+          "n": 30,
+          "p50": 880.197,
+          "mean": 885.6826333333333,
+          "stdev": 162.97595770235205,
+          "p95": null,
+          "mean_ci95": [
+            829.0627000000001,
+            941.4903666666667
+          ]
+        },
+        "max_send_lag_ms": {
+          "n": 30,
+          "p50": 1.6925,
+          "mean": 1.7884666666666669,
+          "stdev": 0.7035441183300316,
+          "p95": null,
+          "mean_ci95": [
+            1.5681666666666667,
+            2.0669333333333335
+          ]
+        }
+      },
+      "barge_in": {
+        "attempted": 30,
+        "failures": 0,
+        "reply_already_finished": 0,
+        "skipped": 0,
+        "signal_ms": {
+          "n": 30,
+          "p50": 80.489,
+          "mean": 92.6682,
+          "stdev": 57.7295767895751,
+          "p95": null
+        },
+        "audible_after_ms": {
+          "n": 30,
+          "p50": 100.0,
+          "mean": 119.0,
+          "stdev": 74.43349264669908,
+          "p95": null
+        },
+        "stopped_while_playing": 30,
+        "stopped_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "signals": {
+          "clear_audio:server_vad": 30
+        }
+      }
+    }
+  },
+  "paired_audible_ms": [
+    {
+      "a": "LiveKit Agents 1.9.1 (control)",
+      "b": "LiveKit Agents 1.9.1 (500 ms interruption, control)",
+      "clips": 30,
+      "median_diff": -6.111999999999853,
+      "mean_diff": 3.2080333333333253,
+      "median_ci95": [
+        -42.30550000000005,
+        22.471499999999992
+      ],
+      "mean_ci95": [
+        -28.467199999999995,
+        40.83026666666667
+      ]
+    },
+    {
+      "a": "LiveKit Agents 1.9.1 (control)",
+      "b": "LiveKit Agents 1.9.5",
+      "clips": 30,
+      "median_diff": 35.86250000000007,
+      "mean_diff": 8.691266666666653,
+      "median_ci95": [
+        -34.501499999999965,
+        65.45950000000005
+      ],
+      "mean_ci95": [
+        -28.50583333333337,
+        42.76526666666666
+      ]
+    },
+    {
+      "a": "LiveKit Agents 1.9.1 (control)",
+      "b": "LiveKit Agents 1.9.5 (500 ms interruption)",
+      "clips": 30,
+      "median_diff": 14.332499999999982,
+      "mean_diff": 6.4248333333333445,
+      "median_ci95": [
+        -48.480999999999995,
+        45.00400000000002
+      ],
+      "mean_ci95": [
+        -31.125233333333345,
+        45.905466666666676
+      ]
+    },
+    {
+      "a": "LiveKit Agents 1.9.1 (control)",
+      "b": "Voice Pipes",
+      "clips": 30,
+      "median_diff": 18.68299999999988,
+      "mean_diff": 11.399833333333337,
+      "median_ci95": [
+        -37.37450000000001,
+        65.7695
+      ],
+      "mean_ci95": [
+        -48.85633333333332,
+        75.9467333333333
+      ]
+    },
+    {
+      "a": "LiveKit Agents 1.9.1 (500 ms interruption, control)",
+      "b": "LiveKit Agents 1.9.5",
+      "clips": 30,
+      "median_diff": 5.0090000000000146,
+      "mean_diff": 5.483233333333328,
+      "median_ci95": [
+        -41.644499999999994,
+        72.55000000000007
+      ],
+      "mean_ci95": [
+        -38.92080000000001,
+        47.2986
+      ]
+    },
+    {
+      "a": "LiveKit Agents 1.9.1 (500 ms interruption, control)",
+      "b": "LiveKit Agents 1.9.5 (500 ms interruption)",
+      "clips": 30,
+      "median_diff": 2.1455000000000837,
+      "mean_diff": 3.2168000000000196,
+      "median_ci95": [
+        -62.96049999999991,
+        71.69499999999994
+      ],
+      "mean_ci95": [
+        -33.76299999999999,
+        38.27583333333338
+      ]
+    },
+    {
+      "a": "LiveKit Agents 1.9.1 (500 ms interruption, control)",
+      "b": "Voice Pipes",
+      "clips": 30,
+      "median_diff": 4.793000000000006,
+      "mean_diff": 8.191800000000011,
+      "median_ci95": [
+        -53.59550000000013,
+        92.6155
+      ],
+      "mean_ci95": [
+        -49.89656666666664,
+        67.97090000000001
+      ]
+    },
+    {
+      "a": "LiveKit Agents 1.9.5",
+      "b": "LiveKit Agents 1.9.5 (500 ms interruption)",
+      "clips": 30,
+      "median_diff": 6.539499999999975,
+      "mean_diff": -2.2664333333333087,
+      "median_ci95": [
+        -54.595500000000015,
+        55.553499999999985
+      ],
+      "mean_ci95": [
+        -44.48236666666662,
+        39.1326666666667
+      ]
+    },
+    {
+      "a": "LiveKit Agents 1.9.5",
+      "b": "Voice Pipes",
+      "clips": 30,
+      "median_diff": 4.00649999999996,
+      "mean_diff": 2.708566666666684,
+      "median_ci95": [
+        -91.2360000000001,
+        80.39999999999998
+      ],
+      "mean_ci95": [
+        -56.985033333333305,
+        67.79080000000002
+      ]
+    },
+    {
+      "a": "LiveKit Agents 1.9.5 (500 ms interruption)",
+      "b": "Voice Pipes",
+      "clips": 30,
+      "median_diff": -2.8320000000001073,
+      "mean_diff": 4.9749999999999925,
+      "median_ci95": [
+        -78.40099999999984,
+        46.97750000000008
+      ],
+      "mean_ci95": [
+        -59.1555,
+        76.4372
+      ]
+    }
+  ],
+  "footprint": {
+    "frameworks": {
+      "LiveKit Agents 1.9.5 (500 ms interruption)": {
+        "cold_start_s": 3.8466653435007174,
+        "service": {
+          "service": "livekit-195",
+          "image_bytes": 297209994,
+          "idle_mem_bytes": 150680371.2,
+          "peak_mem_bytes": 178572492.8,
+          "turn_cpu_percent": 5.238678841101427,
+          "full_turn_cpu_percent": 5.4708546782164476,
+          "samples": 350
+        },
+        "adapter": {
+          "service": "speech-api",
+          "image_bytes": 88503319,
+          "idle_mem_bytes": 51789168.64,
+          "peak_mem_bytes": 62201528.32,
+          "turn_cpu_percent": 1.4035222407477579,
+          "full_turn_cpu_percent": 1.495903760127105,
+          "samples": 350
+        }
+      },
+      "LiveKit Agents 1.9.1 (500 ms interruption, control)": {
+        "cold_start_s": 3.8699697820002257,
+        "service": {
+          "service": "livekit",
+          "image_bytes": 296932742,
+          "idle_mem_bytes": 149684224.0,
+          "peak_mem_bytes": 182766796.8,
+          "turn_cpu_percent": 5.333305900621118,
+          "full_turn_cpu_percent": 5.588101746502581,
+          "samples": 350
+        },
+        "adapter": {
+          "service": "speech-api",
+          "image_bytes": 88503319,
+          "idle_mem_bytes": 51773440.0,
+          "peak_mem_bytes": 63512248.32,
+          "turn_cpu_percent": 1.5427946201624463,
+          "full_turn_cpu_percent": 1.5971695815750597,
+          "samples": 350
+        }
+      },
+      "LiveKit Agents 1.9.1 (control)": {
+        "cold_start_s": 3.8218901620002725,
+        "service": {
+          "service": "livekit",
+          "image_bytes": 296932742,
+          "idle_mem_bytes": 149369651.2,
+          "peak_mem_bytes": 182452224.0,
+          "turn_cpu_percent": 5.43162541168976,
+          "full_turn_cpu_percent": 5.592751472601472,
+          "samples": 338
+        },
+        "adapter": {
+          "service": "speech-api",
+          "image_bytes": 88503319,
+          "idle_mem_bytes": 51935969.28,
+          "peak_mem_bytes": 63008931.84,
+          "turn_cpu_percent": 1.6016482475978129,
+          "full_turn_cpu_percent": 1.6341763606763606,
+          "samples": 338
+        }
+      },
+      "LiveKit Agents 1.9.5": {
+        "cold_start_s": 3.820971457000269,
+        "service": {
+          "service": "livekit-195",
+          "image_bytes": 297209994,
+          "idle_mem_bytes": 150680371.2,
+          "peak_mem_bytes": 180879360.0,
+          "turn_cpu_percent": 5.43381764957265,
+          "full_turn_cpu_percent": 5.552805217005217,
+          "samples": 336
+        },
+        "adapter": {
+          "service": "speech-api",
+          "image_bytes": 88503319,
+          "idle_mem_bytes": 51962183.68,
+          "peak_mem_bytes": 60806922.24,
+          "turn_cpu_percent": 1.5594092022792023,
+          "full_turn_cpu_percent": 1.5961210115810116,
+          "samples": 336
+        }
+      },
+      "Voice Pipes": {
+        "cold_start_s": 1.868312431999584,
+        "service": {
+          "service": "voice-pipes-bargein",
+          "image_bytes": 63384484,
+          "idle_mem_bytes": 47600107.519999996,
+          "peak_mem_bytes": 72299315.2,
+          "turn_cpu_percent": 1.7807020857699805,
+          "full_turn_cpu_percent": 1.7854395495309288,
+          "samples": 334
+        }
+      }
+    },
+    "shared": {
+      "stt": {
+        "image_bytes": 561533064,
+        "peak_mem_bytes": 1302448832.512,
+        "mean_cpu_percent": 10.328896051254294,
+        "samples": 1708
+      },
+      "llm": {
+        "image_bytes": 306680370,
+        "peak_mem_bytes": 1363652116.48,
+        "mean_cpu_percent": 25.22562120323193,
+        "samples": 1708
+      },
+      "tts": {
+        "image_bytes": 378558469,
+        "peak_mem_bytes": 865389772.8,
+        "mean_cpu_percent": 31.714312463081775,
+        "samples": 1708
+      }
+    }
+  }
+}

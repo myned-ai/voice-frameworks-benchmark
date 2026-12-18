@@ -8,6 +8,8 @@ What it cannot show: the capacity of a deployment with real models, which would 
 
 Reports of the rerun of 2026-12-16, with the fixed LiveKit server ([why](plan-v1-rerun.md#deviations-from-the-plan)): [one process](../results/rerun/concurrency-one/report.md) · [two processes](../results/rerun/concurrency-two/report.md) · [four processes on four cores](../results/rerun/concurrency-four/report.md) · [Hugging Face Speech-to-Speech without live transcription](../results/rerun/concurrency-nolive/report.md) · [one hour](../results/rerun/concurrency-soak/report.md)
 
+LiveKit ran again on 2026-12-18 on 1.9.5, with one voice-detection model per process, and these are the LiveKit rows on the results page: [one process](../results/followup/concurrency-one/report.md) · [two processes](../results/followup/concurrency-two/report.md) · [four processes on four cores](../results/followup/concurrency-four/report.md) · [one hour](../results/followup/concurrency-soak/report.md). LiveKit 1.9.1 as published and Voice Pipes ran beside it in the first pass of the one-process test, and LiveKit 1.9.1 in the first pass of the two-process test. Compare them with 1.9.5 on that pass only: the merged reports pool three passes for 1.9.5 and one for the others.
+
 ## Stand-in models
 
 The code and the Compose files call the stand-in models simulated providers or simulators.

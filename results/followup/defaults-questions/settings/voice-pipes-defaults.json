@@ -1,0 +1,259 @@
+{
+  "target": {
+    "id": "voice-pipes-defaults",
+    "name": "Voice Pipes defaults + early cancel",
+    "ref": "myned-ai/voice-pipes, 0.5.0 + unreleased commits; the commit is VOICE_PIPES_REF of this service in compose.yaml",
+    "protocol": "voice-pipes",
+    "url": "ws://127.0.0.1:11803/ws",
+    "output_rate": 16000,
+    "compose": {
+      "file": "compose.yaml",
+      "profile": "voice-pipes-bargein",
+      "service": "voice-pipes-bargein"
+    },
+    "env": {
+      "VP_PIPELINE": "pipeline-defaults.toml"
+    }
+  },
+  "services": {
+    "voice-pipes-bargein": {
+      "profiles": [
+        "voice-pipes-bargein"
+      ],
+      "build": {
+        "context": "/home/user/bench/runs/followup/lanes/03-real/voice-pipes",
+        "dockerfile": "Dockerfile",
+        "args": {
+          "VOICE_PIPES_REF": "ace3772b5f304cb6a7420a34d92844bc404c602c"
+        }
+      },
+      "cpus": 2,
+      "cpuset": "22,110,23,111",
+      "command": [
+        "sed -e \"s/^silence_timeout_ms = 600$$/silence_timeout_ms = $$ENDPOINT_SILENCE_MS/\" -e \"s/^min_silence_ms = 600$$/min_silence_ms = $$ENDPOINT_SILENCE_MS/\" -e \"s/^max_sessions = 1$$/max_sessions = $$CONC_SESSIONS/\" /config/$$VP_PIPELINE > /tmp/pipeline.toml && exec voice-pipes serve --config /tmp/pipeline.toml"
+      ],
+      "depends_on": {
+        "llm": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "stt": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "tts": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "entrypoint": [
+        "sh",
+        "-c"
+      ],
+      "environment": {
+        "CONC_SESSIONS": "1",
+        "ENDPOINT_SILENCE_MS": "600",
+        "VP_PIPELINE": "pipeline-defaults.toml"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "voice-pipes",
+          "healthz"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 12,
+        "start_period": "2m0s",
+        "start_interval": "500ms"
+      },
+      "image": "voice-framework-comparison/voice-pipes-bargein:local",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8800,
+          "published": "11803",
+          "protocol": "tcp"
+        }
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/home/user/bench/runs/followup/lanes/03-real/voice-pipes",
+          "target": "/config",
+          "read_only": true,
+          "bind": {
+            "create_host_path": true
+          }
+        }
+      ]
+    },
+    "stt": {
+      "build": {
+        "context": "/home/user/bench/runs/followup/lanes/03-real/stt",
+        "dockerfile": "Dockerfile"
+      },
+      "cpus": 2,
+      "cpuset": "24,112,25,113",
+      "command": null,
+      "entrypoint": null,
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import grpc; grpc.channel_ready_future(grpc.insecure_channel('localhost:50051')).result(timeout=2)"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 12
+      },
+      "image": "voice-framework-comparison/stt:local",
+      "networks": {
+        "default": null
+      }
+    },
+    "llm": {
+      "cpus": 4,
+      "cpuset": "26,114,27,115,28,116,29,117",
+      "command": [
+        "-m",
+        "/models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "--alias",
+        "qwen2.5-1.5b-instruct",
+        "--host",
+        "0.0.0.0",
+        "--no-mmap",
+        "-t",
+        "4",
+        "-c",
+        "4096",
+        "-n",
+        "64",
+        "--temp",
+        "0"
+      ],
+      "entrypoint": null,
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "curl",
+          "-fsS",
+          "http://localhost:8080/health"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 12,
+        "start_period": "2m0s"
+      },
+      "image": "ghcr.io/ggml-org/llama.cpp:server-b9994",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8080,
+          "published": "11089",
+          "protocol": "tcp"
+        }
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/home/user/bench/runs/followup/lanes/03-real/models",
+          "target": "/models",
+          "read_only": true,
+          "bind": {}
+        }
+      ]
+    },
+    "tts": {
+      "build": {
+        "context": "/home/user/bench/runs/followup/lanes/03-real/tts",
+        "dockerfile": "Dockerfile"
+      },
+      "cpus": 2,
+      "cpuset": "30,118,31,119",
+      "command": null,
+      "entrypoint": null,
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "from urllib.request import urlopen; urlopen('http://localhost:8000/health', timeout=2).close()"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 12,
+        "start_period": "2m0s"
+      },
+      "image": "voice-framework-comparison/tts:local",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "pocket-cache",
+          "target": "/cache/huggingface",
+          "volume": {}
+        }
+      ]
+    }
+  },
+  "images": [
+    {
+      "ID": "sha256:823b6f019cafbee8878dfdd0d4750eae4f81dfafb60dc1fbefb66794a59903c8",
+      "ContainerName": "voice-framework-bench-57ba5f542cd5-llm-1",
+      "Repository": "ghcr.io/ggml-org/llama.cpp",
+      "Tag": "server-b9994",
+      "Platform": "linux/amd64",
+      "Size": 306680370,
+      "LastTagTime": "2026-12-18T19:07:29.767103164Z"
+    },
+    {
+      "ID": "sha256:4bf5572d74f582faf1bc49cc6e11f76764d40397a234e03a638173249319f7db",
+      "ContainerName": "voice-framework-bench-57ba5f542cd5-tts-1",
+      "Repository": "voice-framework-comparison/tts",
+      "Tag": "local",
+      "Platform": "linux/amd64",
+      "Size": 378558469,
+      "LastTagTime": "2026-12-18T19:07:29.763825324Z"
+    },
+    {
+      "ID": "sha256:b0f365eda407f797c8ee2b281baf25044aa10caadb5095d8a67fa855db02ac33",
+      "ContainerName": "voice-framework-bench-57ba5f542cd5-voice-pipes-bargein-1",
+      "Repository": "voice-framework-comparison/voice-pipes-bargein",
+      "Tag": "local",
+      "Platform": "linux/amd64",
+      "Size": 63384484,
+      "LastTagTime": "2026-12-18T19:07:29.758895814Z"
+    },
+    {
+      "ID": "sha256:e6d1829ce30a14512a6858787fca29352c77a568fb346dc29d6799ec44b93f44",
+      "ContainerName": "voice-framework-bench-57ba5f542cd5-stt-1",
+      "Repository": "voice-framework-comparison/stt",
+      "Tag": "local",
+      "Platform": "linux/amd64",
+      "Size": 561533064,
+      "LastTagTime": "2026-12-18T19:07:29.762172944Z"
+    }
+  ],
+  "files": {
+    "voice-pipes/Dockerfile": "FROM rust:1.91-trixie AS build\nRUN apt-get update && apt-get install -y --no-install-recommends \\\n    clang cmake libclang-dev libssl-dev pkg-config \\\n    && rm -rf /var/lib/apt/lists/*\n\nARG VOICE_PIPES_REF=ace3772b5f304cb6a7420a34d92844bc404c602c\nADD https://codeload.github.com/myned-ai/voice-pipes/tar.gz/${VOICE_PIPES_REF} /tmp/voice-pipes.tar.gz\nWORKDIR /src\nRUN tar -xzf /tmp/voice-pipes.tar.gz --strip-components=1 \\\n    && cargo build --locked --release -p voice-pipes-cli --no-default-features \\\n       --features vad-silero,turn-smart,stt-grpc,llm-openai-compat,tts-pocket\n\nFROM debian:trixie-slim\nRUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libssl3t64 \\\n    && rm -rf /var/lib/apt/lists/*\nARG SILERO_REF=57053ec6ef95ab4704d380e3ff5b98c2f093586c\nADD https://raw.githubusercontent.com/snakers4/silero-vad/${SILERO_REF}/src/silero_vad/data/silero_vad.onnx /models/silero_vad.onnx\nARG SMART_TURN_REF=f766f81d3cfdf7737ac64aad813d91bbfd56bf93\nADD https://huggingface.co/pipecat-ai/smart-turn-v3/resolve/${SMART_TURN_REF}/smart-turn-v3.2-cpu.onnx /models/smart-turn-v3.2-cpu.onnx\nCOPY --from=build /src/target/release/voice-pipes /usr/local/bin/voice-pipes\nCOPY pipeline.toml pipeline-smart-turn.toml /config/\nEXPOSE 8800\nENTRYPOINT [\"voice-pipes\"]\nCMD [\"serve\", \"--config\", \"/config/pipeline.toml\"]\n",
+    "voice-pipes/pipeline-bargein.toml": "[pipeline]\nname = \"voice-framework-benchmark\"\n\n[pipeline.text_chunking]\nmin_soft_split_chars = 100000\n\n[stt]\nprovider = \"grpc\"\nendpoint = \"http://stt:50051\"\n\n[[text_processor]]\ntype = \"openai-compat\"\nbase_url = \"http://llm:8080/v1\"\nmodel = \"qwen2.5-1.5b-instruct\"\nsystem_prompt = \"Answer the question in one short, complete sentence.\"\nmax_tokens = 64\ntemperature = 0.0\napi_key = \"\"\n\n[tts]\nprovider = \"pocket-http\"\nendpoint = \"http://tts:8000\"\nvoice = \"alba\"\n\n[vad]\nmode = \"silero\"\nmodel = \"/models/silero_vad.onnx\"\n# Aligned endpointing (docs/methodology.md \"Endpoint alignment\"): Silero 0.5 on / 0.35 off. The utterance flush to STT\n# and the turn timeout both wait 600 ms; compose substitutes ENDPOINT_SILENCE_MS into both.\nspeech_prob = 0.5\nneg_threshold = 0.35\nmin_silence_ms = 600\n\n[turn_detection]\nmode = \"silence\"\nsilence_timeout_ms = 600\n\n# Also cancel a reply that has not been heard yet (during_processing). The other frameworks gate interruption on\n# Silero. Voice Pipes needs Silero and loudness: three 20 ms chunks above the threshold. The threshold is the highest multiple of 100 at which at least 95% of 40 LibriSpeech\n# speakers, who are in none of the tests, trigger it within 500 ms of their first word (docs/plan-v1-rerun.md).\n[barge_in]\nenabled = true\nspeech_threshold = 1000.0\nduring_processing = true\n\n[output]\nsample_rate = 16000\n\n[transport]\nenabled = true\nbind = \"0.0.0.0\"\nport = 8800\nmax_sessions = 1\n\n[auth]\nrequired = false\n",
+    "voice-pipes/pipeline-defaults.toml": "[pipeline]\nname = \"voice-framework-benchmark-defaults\"\n\n[stt]\nprovider = \"grpc\"\nendpoint = \"http://stt:50051\"\n\n[[text_processor]]\ntype = \"openai-compat\"\nbase_url = \"http://llm:8080/v1\"\nmodel = \"qwen2.5-1.5b-instruct\"\nsystem_prompt = \"Answer the question in one short, complete sentence.\"\nmax_tokens = 64\ntemperature = 0.0\napi_key = \"\"\n\n[tts]\nprovider = \"pocket-http\"\nendpoint = \"http://tts:8000\"\nvoice = \"alba\"\n\n# The sections below are what the setup wizard (`voice-pipes config`) writes when every question is answered with its\n# preselected choice, on the benchmark commit. Only the model paths differ.\n[vad]\nmode = \"auto\"\nmodel = \"/models/silero_vad.onnx\"\nmin_silence_ms = 350\n\n[turn_detection]\nmode = \"smart\"\nsilence_timeout_ms = 1500\nsmart_model_path = \"/models/smart-turn-v3.2-cpu.onnx\"\nsmart_output = \"probability\"\nsmart_threshold = 0.5\nsmart_window_secs = 8\nsmart_min_audio_ms = 250\n\n[barge_in]\nenabled = true\nmin_chunks = 3\nspeech_threshold = 1200.0\n# Not what the wizard writes today: it leaves this off. On here so that Voice Pipes, like the others, drops a reply\n# nobody has heard yet when the caller speaks again (docs/plan-v1-rerun.md).\nduring_processing = true\n\n[output]\nsample_rate = 16000\n\n[output.chunking]\nenabled = true\nframe_ms = 50\n\n[transport]\nenabled = true\nbind = \"0.0.0.0\"\nport = 8800\nmax_sessions = 1\n\n[auth]\nrequired = false\n",
+    "voice-pipes/pipeline-smart-turn.toml": "[pipeline]\nname = \"voice-framework-benchmark-smart-turn\"\n\n[pipeline.text_chunking]\nmin_soft_split_chars = 100000\n\n[stt]\nprovider = \"grpc\"\nendpoint = \"http://stt:50051\"\n\n[[text_processor]]\ntype = \"openai-compat\"\nbase_url = \"http://llm:8080/v1\"\nmodel = \"qwen2.5-1.5b-instruct\"\nsystem_prompt = \"Answer the question in one short, complete sentence.\"\nmax_tokens = 64\ntemperature = 0.0\napi_key = \"\"\n\n[tts]\nprovider = \"pocket-http\"\nendpoint = \"http://tts:8000\"\nvoice = \"alba\"\n\n[vad]\nmode = \"silero\"\nmodel = \"/models/silero_vad.onnx\"\n# Same Silero thresholds as pipeline.toml (0.5 on / 0.35 off). min_silence_ms stays unset: with a plugin turn\n# detector the VAD flushes the segment to STT after 350 ms of silence so Smart Turn can decide before the fallback.\nspeech_prob = 0.5\nneg_threshold = 0.35\n\n[turn_detection]\n# Smart Turn v3.2 (CPU) decides end of turn after a pause of at least 250 ms;\n# the silence timeout is only the hard fallback, as the Voice Pipes guide recommends.\nmode = \"smart\"\nsilence_timeout_ms = 2000\nsmart_model_path = \"/models/smart-turn-v3.2-cpu.onnx\"\n# Threshold 0.5 as in Pipecat.\nsmart_threshold = 0.5\nsmart_window_secs = 8\n# Pipecat parity: Pipecat runs Smart Turn on every VAD stop with no minimum-audio gate.\nsmart_min_audio_ms = 0\n\n# Barge-in is off unless this section exists (or the client asks for it). Enable it with the documented\n# defaults: 3 consecutive 20 ms input chunks above RMS 2000 on the i16 scale while the agent speaks.\n[barge_in]\nenabled = true\n\n[output]\nsample_rate = 16000\n\n[transport]\nenabled = true\nbind = \"0.0.0.0\"\nport = 8800\nmax_sessions = 1\n\n[auth]\nrequired = false\n",
+    "voice-pipes/pipeline.toml": "[pipeline]\nname = \"voice-framework-benchmark\"\n\n[pipeline.text_chunking]\nmin_soft_split_chars = 100000\n\n[stt]\nprovider = \"grpc\"\nendpoint = \"http://stt:50051\"\n\n[[text_processor]]\ntype = \"openai-compat\"\nbase_url = \"http://llm:8080/v1\"\nmodel = \"qwen2.5-1.5b-instruct\"\nsystem_prompt = \"Answer the question in one short, complete sentence.\"\nmax_tokens = 64\ntemperature = 0.0\napi_key = \"\"\n\n[tts]\nprovider = \"pocket-http\"\nendpoint = \"http://tts:8000\"\nvoice = \"alba\"\n\n[vad]\nmode = \"silero\"\nmodel = \"/models/silero_vad.onnx\"\n# Aligned endpointing (docs/methodology.md \"Endpoint alignment\"): Silero 0.5 on / 0.35 off. The utterance flush to STT\n# and the turn timeout both wait 600 ms; compose substitutes ENDPOINT_SILENCE_MS into both.\nspeech_prob = 0.5\nneg_threshold = 0.35\nmin_silence_ms = 600\n\n[turn_detection]\nmode = \"silence\"\nsilence_timeout_ms = 600\n\n# Barge-in is off unless this section exists (or the client asks for it). Enable it with the documented\n# defaults: 3 consecutive 20 ms input chunks above RMS 2000 on the i16 scale while the agent speaks.\n[barge_in]\nenabled = true\n\n[output]\nsample_rate = 16000\n\n[transport]\nenabled = true\nbind = \"0.0.0.0\"\nport = 8800\nmax_sessions = 1\n\n[auth]\nrequired = false\n",
+    "stt/Dockerfile": "FROM python:3.11-slim\nWORKDIR /app\nRUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \\\n    && rm -rf /var/lib/apt/lists/*\nRUN pip install --no-cache-dir grpcio-tools==1.76.0 numpy==2.3.5 sherpa-onnx==1.12.40\nARG VOICE_PIPES_REF=ace3772b5f304cb6a7420a34d92844bc404c602c\nADD https://raw.githubusercontent.com/myned-ai/voice-pipes/${VOICE_PIPES_REF}/voice-pipes/proto/stt.proto /app/stt.proto\nADD https://raw.githubusercontent.com/myned-ai/voice-pipes/${VOICE_PIPES_REF}/voice-pipes/proto/params.proto /app/params.proto\nRUN python -m grpc_tools.protoc -I /app --python_out=/app --grpc_python_out=/app stt.proto params.proto\nARG PARAKEET_REV=ed5d745623472f97cfc2e6c2916ee248798fc5a8\nADD https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/${PARAKEET_REV}/encoder.int8.onnx /models/encoder.int8.onnx\nADD https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/${PARAKEET_REV}/decoder.int8.onnx /models/decoder.int8.onnx\nADD https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/${PARAKEET_REV}/joiner.int8.onnx /models/joiner.int8.onnx\nADD https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/${PARAKEET_REV}/tokens.txt /models/tokens.txt\nCOPY server.py .\nCMD [\"python\", \"-u\", \"server.py\"]\n",
+    "stt/server.py": "\"\"\"Shared batch STT with unary and utterance-buffered gRPC interfaces.\"\"\"\n\nimport json\nimport time\nfrom concurrent.futures import ThreadPoolExecutor\nfrom threading import Lock\n\nimport grpc\nimport numpy as np\nimport sherpa_onnx\nimport stt_pb2 as pb\nimport stt_pb2_grpc as rpc\n\nRATE = 16000\nMAX_BYTES = RATE * 2 * 60\n# The int8 Parakeet decoder can return empty text when speech ends right at the end of the audio. Every request,\n# unary or streamed, from every framework, gets the same half second of silence appended before decoding.\nTAIL_PADDING = np.zeros(RATE // 2, dtype=np.float32)\n\n\nclass SpeechRecognizer(rpc.SttServiceServicer):\n    def __init__(self):\n        self.recognizer = sherpa_onnx.OfflineRecognizer.from_transducer(\n            encoder=\"/models/encoder.int8.onnx\",\n            decoder=\"/models/decoder.int8.onnx\",\n            joiner=\"/models/joiner.int8.onnx\",\n            tokens=\"/models/tokens.txt\",\n            model_type=\"nemo_transducer\",\n            sample_rate=RATE,\n            feature_dim=128,\n            provider=\"cpu\",\n            num_threads=2,\n        )\n        self.lock = Lock()\n\n    def decode(self, pcm, context, path):\n        if len(pcm) > MAX_BYTES or len(pcm) % 2:\n            context.abort(grpc.StatusCode.INVALID_ARGUMENT, \"Expected PCM16, up to 60 seconds\")\n        if not pcm:\n            return pb.TranscriptionResult(is_final=True)\n        received = time.monotonic()\n        samples = np.frombuffer(pcm, dtype=\"<i2\").astype(np.float32) / 32768.0\n        with self.lock:\n            started = time.monotonic()\n            stream = self.recognizer.create_stream()\n            stream.accept_waveform(RATE, np.concatenate([samples, TAIL_PADDING]))\n            self.recognizer.decode_stream(stream)\n            text = stream.result.text.strip()\n            finished = time.monotonic()\n        # On Linux this clock is the one of the client's *_t fields. The benchmark saves these lines as stt.jsonl.\n        print(\"STT \" + json.dumps({\"t\": round(received, 3), \"path\": path, \"audio_ms\": len(pcm) * 1000 // (2 * RATE),\n                                   \"queue_ms\": round((started - received) * 1000, 1),\n                                   \"decode_ms\": round((finished - started) * 1000, 1)}), flush=True)\n        return pb.TranscriptionResult(text=text, is_final=True)\n\n    def GetInfo(self, request, context):\n        return pb.SttInfo(expected_sample_rate=RATE, provider_name=\"shared-parakeet-tdt-v3-int8\")\n\n    def Transcribe(self, request, context):\n        if (request.sample_rate, request.channels) != (RATE, 1):\n            context.abort(grpc.StatusCode.INVALID_ARGUMENT, \"Expected 16 kHz mono input\")\n        return self.decode(request.samples_i16, context, \"unary\")\n\n    def TranscribeStream(self, request_iterator, context):\n        pcm = bytearray()\n        for chunk in request_iterator:\n            # Voice Pipes sends 0 to use the sample rate advertised by GetInfo.\n            if chunk.sample_rate not in (0, RATE) or len(chunk.samples_i16) % 2:\n                context.abort(grpc.StatusCode.INVALID_ARGUMENT, \"Expected 16 kHz PCM16\")\n            pcm.extend(chunk.samples_i16)\n            if len(pcm) > MAX_BYTES:\n                context.abort(grpc.StatusCode.INVALID_ARGUMENT, \"Utterance exceeds 60 seconds\")\n            if chunk.is_last:\n                yield self.decode(pcm, context, \"stream\")\n                pcm.clear()\n        if pcm:\n            yield self.decode(pcm, context, \"stream\")\n\n\nif __name__ == \"__main__\":\n    server = grpc.server(ThreadPoolExecutor(max_workers=4))\n    rpc.add_SttServiceServicer_to_server(SpeechRecognizer(), server)\n    server.add_insecure_port(\"[::]:50051\")\n    server.start()\n    print(\"Shared Parakeet service ready\", flush=True)\n    server.wait_for_termination()\n",
+    "tts/Dockerfile": "FROM python:3.11-slim\nRUN pip install --no-cache-dir \"torch==2.13.0+cpu\" --index-url https://download.pytorch.org/whl/cpu \\\n    && pip install --no-cache-dir pocket-tts==3.3.0\nENV OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 HF_HOME=/cache/huggingface\nENTRYPOINT [\"pocket-tts\", \"serve\"]\nCMD [\"--host\", \"0.0.0.0\", \"--port\", \"8000\", \"--default-voice\", \"alba\"]\n"
+  }
+}

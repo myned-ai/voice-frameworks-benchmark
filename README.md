@@ -19,7 +19,7 @@ A reproducible, CPU-only benchmark of four voice-agent frameworks, by the makers
 
 ## Why this benchmark
 
-Comparisons of voice-agent frameworks usually change the models and the hardware along with the framework, so they cannot say what the framework itself costs. This one replays the same recorded questions through [Hugging Face Speech-to-Speech](https://github.com/huggingface/speech-to-speech), [LiveKit Agents](https://github.com/livekit/agents), [Pipecat](https://github.com/pipecat-ai/pipecat) and [Voice Pipes](https://github.com/myned-ai/voice-pipes), with the same three models on one CPU-only machine type: 3,734 measured turns in all.
+Comparisons of voice-agent frameworks usually change the models and the hardware along with the framework, so they cannot say what the framework itself costs. This one replays the same recorded questions through [Hugging Face Speech-to-Speech](https://github.com/huggingface/speech-to-speech), [LiveKit Agents](https://github.com/livekit/agents), [Pipecat](https://github.com/pipecat-ai/pipecat) and [Voice Pipes](https://github.com/myned-ai/voice-pipes), with the same three models on one CPU-only machine type: 3,734 measured turns in the main run.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/setup-dark.svg">
@@ -30,17 +30,17 @@ Comparisons of voice-agent frameworks usually change the models and the hardware
 
 The four frameworks are level on hearing the question and on interruptions, close on reply time, and far apart on the CPU and memory their own process uses.
 
-December 2026, one Google Cloud `c3-highcpu-176`, two CPU cores per framework. All four end a turn by the same rule here, so none ran exactly as it ships.
+December 2026, one Google Cloud `c3-highcpu-176`, two CPU cores per framework. All four end a turn by the same rule here, so none ran exactly as it ships. The LiveKit column is LiveKit Agents 1.9.5, run on 2026-12-18 after feedback from a LiveKit team member; the [results page](docs/results.md) gives the 1.9.1 numbers beside it. LiveKit has not reviewed or endorsed these results.
 
 | Measure | Better | HF Speech-to-Speech | LiveKit | Pipecat | Voice Pipes |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Questions heard, of 186 | higher | 184† | 185 | 186 | 183 |
+| Questions heard, of 186 | higher | 184† | 184 | 186 | 183 |
 | Other speakers (CommonEval) heard, of 166 | higher | 161† | 160 | 162 | 157 |
 | Questions with a pause, heard and not answered early, of 137 | higher | 125† | 130 | 131 | 124 |
 | Interruptions stopped while the reply played, of 30 | higher | 30 | 30 | 30 | 30 |
 | Median reply time, questions | lower | 2.41 s† | 1.92 s† | 2.18 s† | 1.93 s |
 | Runtime CPU during a turn, one conversation | lower | 5.6% | 5.2% | 5.6% | 1.7%† |
-| Peak runtime memory, questions test | lower | 1,624 MiB† | 198 MiB | 236 MiB | 79 MiB† |
+| Peak runtime memory, questions test | lower | 1,624 MiB† | 197 MiB | 236 MiB | 79 MiB† |
 
 † Affected by how we ran that framework; the notes and caveats say how.
 
@@ -52,7 +52,7 @@ Voice Pipes' own process used about a third of the CPU of the other three and th
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/footprint-dark.svg">
-  <img src="docs/images/footprint-light.svg" width="800" alt="Runtime CPU during a turn: HF Speech-to-Speech 5.6%, LiveKit 5.2%, Pipecat 5.6%, Voice Pipes 1.7%. Peak runtime memory: HF Speech-to-Speech 1,624 MiB, LiveKit 198 MiB, Pipecat 236 MiB, Voice Pipes 79 MiB. Framework process only.">
+  <img src="docs/images/footprint-light.svg" width="800" alt="Runtime CPU during a turn: HF Speech-to-Speech 5.6%, LiveKit 5.2%, Pipecat 5.6%, Voice Pipes 1.7%. Peak runtime memory: HF Speech-to-Speech 1,624 MiB, LiveKit 197 MiB, Pipecat 236 MiB, Voice Pipes 79 MiB. Framework process only.">
 </picture>
 
 ### Reply time
@@ -61,16 +61,16 @@ With matched settings LiveKit and Voice Pipes are level. With each framework's o
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/reply-dark.svg">
-  <img src="docs/images/reply-light.svg" width="800" alt="Median reply time on the questions. Matched settings: HF Speech-to-Speech 2.41 s, LiveKit 1.92 s, Pipecat 2.18 s, Voice Pipes 1.93 s. Default settings: HF Speech-to-Speech 2.11 s, LiveKit 1.30 s, Pipecat 1.37 s, Voice Pipes 1.54 s.">
+  <img src="docs/images/reply-light.svg" width="800" alt="Median reply time on the questions. Matched settings: HF Speech-to-Speech 2.41 s, LiveKit 1.92 s, Pipecat 2.18 s, Voice Pipes 1.93 s. Default settings: HF Speech-to-Speech 2.11 s, LiveKit 1.25 s, Pipecat 1.37 s, Voice Pipes 1.54 s.">
 </picture>
 
 ### Simultaneous conversations
 
-With the models replaced by stand-ins, one Voice Pipes process on two cores completed every turn at 64 conversations, and one LiveKit process at 48. With four processes on four cores, LiveKit and Pipecat also completed every turn at 64. The single-process LiveKit and Pipecat rows are how our benchmark servers host sessions; LiveKit's own worker runs each call in its own process, which we did not test.
+With the models replaced by stand-ins, one Voice Pipes process and one LiveKit process on two cores both completed every turn at 64 conversations, with a median reply time of 1.6 s for Voice Pipes and 6.5 s for LiveKit. A turn counts if its reply starts within 15 s, so 6.5 s means an overloaded server, not a usable call. LiveKit's conversations share one voice-detection model in this run; in the main run they loaded one each, and it completed 321 of 768 turns. Pipecat's still load one each, and we did not test sharing it there. With four processes on four cores, LiveKit and Pipecat completed every turn at 64 in 1.7 s and 1.8 s. The single-process LiveKit and Pipecat rows are how our benchmark servers host sessions; LiveKit's own worker runs each call in its own process, which we did not test.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/concurrency-dark.svg">
-  <img src="docs/images/concurrency-light.svg" width="800" alt="Share of turns completed at 32, 48 and 64 simultaneous conversations with stand-in models. HF Speech-to-Speech, one process on two cores: 99%, 97%, 7%; with live transcription off: 100%, 99%, 99%. LiveKit, one process on two cores: 100%, 100%, 42%; four processes on four cores: 100% at every level. Pipecat, one process on two cores: 100%, 8%, 0%; four processes on four cores: 100% at every level. Voice Pipes, one process on two cores: 100% at every level.">
+  <img src="docs/images/concurrency-light.svg" width="800" alt="Share of turns completed at 32, 48 and 64 simultaneous conversations with stand-in models. HF Speech-to-Speech, one process on two cores: 99%, 97%, 7%; with live transcription off: 100%, 99%, 99%. LiveKit, one process on two cores: 100% at every level; four processes on four cores: 100% at every level. Pipecat, one process on two cores: 100%, 8%, 0%; four processes on four cores: 100% at every level. Voice Pipes, one process on two cores: 100% at every level.">
 </picture>
 
 ## Quickstart

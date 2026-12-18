@@ -47,6 +47,18 @@ python lanes.py merge --output runs/hfreopen
 
 The LiveKit long-window backchannel check is not a `lanes.py` job. We ran the ten backchannel rounds for `--framework livekit` only, with `QUIET_GAP_S` in `replay.py` changed from 0.2 to 3.5 and `--barge-in-timeout 8`; only its `turns.jsonl` is published.
 
+## LiveKit 1.9.5, 2026-12-18
+
+The same machine type ran the 89 jobs of the follow-up in about 3 hours 5 minutes: every LiveKit test on 1.9.5, with LiveKit 1.9.1 and Voice Pipes as controls. The rules are in the [change log](../CHANGELOG.md#020-run-on-2026-12-18). [Reports, per-turn records and settings](../results/followup) · [Run log](../results/followup/followup.log)
+
+```sh
+docker compose --profile livekit --profile livekit-195 -f compose.yaml build livekit livekit-195
+python lanes.py run --plan followup --output runs/followup
+python lanes.py merge --plan followup --output runs/followup
+```
+
+Both LiveKit images install the Python packages of the published 1.9.1 image from [constraints.txt](../livekit/constraints.txt); their package lists are in [pip-freeze-livekit.txt](../results/followup/pip-freeze-livekit.txt) and [pip-freeze-livekit-195.txt](../results/followup/pip-freeze-livekit-195.txt), and all image IDs in [images.txt](../results/followup/images.txt). The speech recogniser's image was rebuilt from the same sources as the published one. The run used the code of commit `411a32f`. The settings files are those of the first part of each test.
+
 ## Comparing artefacts
 
 Each test folder has the report, the summary and the raw turns (`turns.jsonl`); `adapter-timing` has its requests and summary, and `backchannels-livekit-long-window` only the turns. The concurrency folders also have the per-block CPU and memory samples (`blocks.jsonl`). Every figure is drawn from these files by one script, `python docs/images/panels.py`. [Figure script](images/panels.py)

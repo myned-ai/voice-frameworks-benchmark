@@ -1,0 +1,305 @@
+{
+  "target": {
+    "id": "livekit-195",
+    "name": "LiveKit Agents 1.9.5",
+    "protocol": "pcm-websocket",
+    "url": "ws://127.0.0.1:15821/ws",
+    "output_rate": 16000,
+    "compose": {
+      "file": "compose.yaml",
+      "profile": "livekit-195",
+      "service": "livekit-195",
+      "adapters": [
+        "speech-api"
+      ]
+    },
+    "excluded": "the follow-up run on livekit-agents 1.9.5 (CHANGELOG.md, 0.2.0); select it with --framework livekit-195"
+  },
+  "services": {
+    "livekit-195": {
+      "profiles": [
+        "livekit-195"
+      ],
+      "build": {
+        "context": "/home/user/bench/runs/followup/lanes/07-real/livekit",
+        "dockerfile": "Dockerfile",
+        "args": {
+          "LIVEKIT_VERSION": "1.9.5"
+        }
+      },
+      "cpus": 2,
+      "cpuset": "66,154,67,155",
+      "command": null,
+      "depends_on": {
+        "llm": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "speech-api": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "environment": {
+        "ENDPOINT_SILENCE_MS": "600",
+        "FRAMEWORK_DEFAULTS": "0",
+        "LIVEKIT_MAX_SPEECH_S": "",
+        "LIVEKIT_MIN_DELAY_MS": "1100",
+        "LIVEKIT_MIN_INTERRUPTION_MS": "60",
+        "LIVEKIT_PREEMPTIVE": "0",
+        "LIVEKIT_REPORT_EARLY_START": "1",
+        "LIVEKIT_REPORT_PID": "1",
+        "LIVEKIT_SHARED_VAD": "1",
+        "LIVEKIT_TURN": "transcript"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "from urllib.request import urlopen; urlopen('http://localhost:8080/health', timeout=2).close()"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 12,
+        "start_period": "2m0s",
+        "start_interval": "500ms"
+      },
+      "image": "voice-framework-comparison/livekit-195:local",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8080,
+          "published": "15821",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "speech-api": {
+      "profiles": [
+        "hf-s2s",
+        "pipecat",
+        "livekit",
+        "livekit-195"
+      ],
+      "build": {
+        "context": "/home/user/bench/runs/followup/lanes/07-real/speech-api",
+        "dockerfile": "Dockerfile"
+      },
+      "cpus": 1,
+      "cpuset": "76,164",
+      "command": null,
+      "depends_on": {
+        "stt": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "tts": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "from urllib.request import urlopen; urlopen('http://localhost:8080/health', timeout=2).close()"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 12
+      },
+      "image": "voice-framework-comparison/speech-api:local",
+      "networks": {
+        "default": null
+      }
+    },
+    "stt": {
+      "build": {
+        "context": "/home/user/bench/runs/followup/lanes/07-real/stt",
+        "dockerfile": "Dockerfile"
+      },
+      "cpus": 2,
+      "cpuset": "68,156,69,157",
+      "command": null,
+      "entrypoint": null,
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import grpc; grpc.channel_ready_future(grpc.insecure_channel('localhost:50051')).result(timeout=2)"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 12
+      },
+      "image": "voice-framework-comparison/stt:local",
+      "networks": {
+        "default": null
+      }
+    },
+    "llm": {
+      "cpus": 4,
+      "cpuset": "70,158,71,159,72,160,73,161",
+      "command": [
+        "-m",
+        "/models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "--alias",
+        "qwen2.5-1.5b-instruct",
+        "--host",
+        "0.0.0.0",
+        "--no-mmap",
+        "-t",
+        "4",
+        "-c",
+        "4096",
+        "-n",
+        "64",
+        "--temp",
+        "0"
+      ],
+      "entrypoint": null,
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "curl",
+          "-fsS",
+          "http://localhost:8080/health"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 12,
+        "start_period": "2m0s"
+      },
+      "image": "ghcr.io/ggml-org/llama.cpp:server-b9994",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8080,
+          "published": "15089",
+          "protocol": "tcp"
+        }
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/home/user/bench/runs/followup/lanes/07-real/models",
+          "target": "/models",
+          "read_only": true,
+          "bind": {}
+        }
+      ]
+    },
+    "tts": {
+      "build": {
+        "context": "/home/user/bench/runs/followup/lanes/07-real/tts",
+        "dockerfile": "Dockerfile"
+      },
+      "cpus": 2,
+      "cpuset": "74,162,75,163",
+      "command": null,
+      "entrypoint": null,
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "from urllib.request import urlopen; urlopen('http://localhost:8000/health', timeout=2).close()"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 12,
+        "start_period": "2m0s"
+      },
+      "image": "voice-framework-comparison/tts:local",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "pocket-cache",
+          "target": "/cache/huggingface",
+          "volume": {}
+        }
+      ]
+    }
+  },
+  "images": [
+    {
+      "ID": "sha256:823b6f019cafbee8878dfdd0d4750eae4f81dfafb60dc1fbefb66794a59903c8",
+      "ContainerName": "voice-framework-bench-a0ec8d5bda9c-llm-1",
+      "Repository": "ghcr.io/ggml-org/llama.cpp",
+      "Tag": "server-b9994",
+      "Platform": "linux/amd64",
+      "Size": 306680370,
+      "LastTagTime": "2026-12-18T19:07:29.767103164Z"
+    },
+    {
+      "ID": "sha256:4bf5572d74f582faf1bc49cc6e11f76764d40397a234e03a638173249319f7db",
+      "ContainerName": "voice-framework-bench-a0ec8d5bda9c-tts-1",
+      "Repository": "voice-framework-comparison/tts",
+      "Tag": "local",
+      "Platform": "linux/amd64",
+      "Size": 378558469,
+      "LastTagTime": "2026-12-18T19:07:29.763825324Z"
+    },
+    {
+      "ID": "sha256:a61c7328b9e3cb1fc07ff15180a3ad972118dfa2dd40acefd124ef30a7d4d244",
+      "ContainerName": "voice-framework-bench-a0ec8d5bda9c-livekit-195-1",
+      "Repository": "voice-framework-comparison/livekit-195",
+      "Tag": "local",
+      "Platform": "linux/amd64",
+      "Size": 297209994,
+      "LastTagTime": "2026-12-18T19:07:29.757216446Z"
+    },
+    {
+      "ID": "sha256:cde75ec4de51de0631df9dec34658f83e872bd13640327cdf251edfee3f33040",
+      "ContainerName": "voice-framework-bench-a0ec8d5bda9c-livekit-1",
+      "Repository": "voice-framework-comparison/livekit",
+      "Tag": "local",
+      "Platform": "linux/amd64",
+      "Size": 296932742,
+      "LastTagTime": "2026-12-18T19:07:29.756070547Z"
+    },
+    {
+      "ID": "sha256:4994467c615cd0e730a1316d03221a6d79f9d17748eb04e6a21d3d76aa4adc92",
+      "ContainerName": "voice-framework-bench-a0ec8d5bda9c-speech-api-1",
+      "Repository": "voice-framework-comparison/speech-api",
+      "Tag": "local",
+      "Platform": "linux/amd64",
+      "Size": 88503319,
+      "LastTagTime": "2026-12-18T19:07:29.760563355Z"
+    },
+    {
+      "ID": "sha256:e6d1829ce30a14512a6858787fca29352c77a568fb346dc29d6799ec44b93f44",
+      "ContainerName": "voice-framework-bench-a0ec8d5bda9c-stt-1",
+      "Repository": "voice-framework-comparison/stt",
+      "Tag": "local",
+      "Platform": "linux/amd64",
+      "Size": 561533064,
+      "LastTagTime": "2026-12-18T19:07:29.762172944Z"
+    }
+  ],
+  "files": {
+    "livekit/Dockerfile": "FROM python:3.11-slim\nWORKDIR /app\nARG LIVEKIT_VERSION=1.9.1\nCOPY constraints.txt .\nRUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \\\n    && rm -rf /var/lib/apt/lists/* \\\n    && pip install --no-cache-dir -c constraints.txt livekit-agents==${LIVEKIT_VERSION} livekit-plugins-openai==${LIVEKIT_VERSION} \\\n       livekit-plugins-silero==${LIVEKIT_VERSION} fastapi==0.128.0 uvicorn==0.40.0 websockets==15.0.1\nARG SILERO_REF=57053ec6ef95ab4704d380e3ff5b98c2f093586c\nADD https://raw.githubusercontent.com/snakers4/silero-vad/${SILERO_REF}/src/silero_vad/data/silero_vad.onnx /models/silero_vad.onnx\nCOPY server.py .\nCMD [\"uvicorn\", \"server:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8080\"]\n",
+    "livekit/server.py": "\"\"\"LiveKit AgentSession pipeline with benchmark PCM input and output.\"\"\"\n\nimport asyncio\nimport dataclasses\nimport os\nimport time\n\nfrom fastapi import FastAPI, WebSocket, WebSocketDisconnect\nfrom livekit import rtc\nfrom livekit.agents import (\n    DEFAULT_API_CONNECT_OPTIONS,\n    NOT_GIVEN,\n    Agent,\n    AgentSession,\n    stt,\n)\nfrom livekit.agents.voice import io\nfrom livekit.plugins import openai, silero\n\nRATE = 16000\n# Aligned endpointing (docs/methodology.md \"Endpoint alignment\"): Silero 0.5 on / 0.35 off (on LiveKit's smoothed\n# probability), 64 ms onset, 600 ms of silence (19 x 32 ms frames) to stop.\nSILENCE_S = int(os.environ.get(\"ENDPOINT_SILENCE_MS\", \"600\")) / 1000\n# LIVEKIT_TURN=timer only: LiveKit commits min_delay after the last speech with whatever transcript it has, so with\n# a batch recogniser the delay had to cover the slowest recognition too (the first run's setting).\nMIN_DELAY_S = int(os.environ.get(\"LIVEKIT_MIN_DELAY_MS\", \"1100\")) / 1000\n# 1: LiveKit's own VAD, turn detector, endpointing, interruption and early-start settings.\nDEFAULTS = os.environ.get(\"FRAMEWORK_DEFAULTS\", \"0\") == \"1\"\n# LIVEKIT_TURN=\"transcript\" (the default) uses the matched rule: commit at max(speech end + SILENCE_S,\n# last final transcript). \"timer\" keeps the first run's fixed delay, LIVEKIT_MIN_DELAY_MS.\nTRANSCRIPT_RULE = os.environ.get(\"LIVEKIT_TURN\", \"transcript\") == \"transcript\"\n# Speech needed to interrupt a reply: 60 ms like the other three (Voice Pipes: three 20 ms chunks). LiveKit's default\n# is 500 ms; with it, an answer started in a pause was heard before the caller could stop it.\nMIN_INTERRUPTION_S = int(os.environ.get(\"LIVEKIT_MIN_INTERRUPTION_MS\", \"60\")) / 1000\n# LiveKit's max_speech_duration: seconds from the start of the latest speech segment to its final transcript, beyond\n# which LiveKit skips the early start. Unset: LiveKit's own value (10 s).\nMAX_SPEECH_S = os.environ.get(\"LIVEKIT_MAX_SPEECH_S\")\n# 1: one Silero model per process and one VAD object per session on it, as LiveKit's prewarm gives.\n# 0: one model per session, as in the published tests of simultaneous conversations. The published tests with real\n# models, one conversation at a time, loaded one model per process and shared one VAD object.\nSHARED_VAD = os.environ.get(\"LIVEKIT_SHARED_VAD\", \"0\") == \"1\"\n# 1: tell the client, for every turn, whether an early reply was waiting when the turn was committed and\n# whether LiveKit used it.\nREPORT_EARLY_START = os.environ.get(\"LIVEKIT_REPORT_EARLY_START\", \"0\") == \"1\"\n# 1: the handshake carries the server process id, so the concurrency report can count sessions per process.\nREPORT_PID = os.environ.get(\"LIVEKIT_REPORT_PID\", \"0\") == \"1\"\nAUDIO_API = \"http://speech-api:8080/v1\"\nPROMPT = \"Answer the question in one short, complete sentence.\"\n\n\nloaded_vad = None  # LIVEKIT_SHARED_VAD=1: the VAD whose model the sessions of this process share\noptions_logged = False  # LIVEKIT_REPORT_EARLY_START=1: the early-start options LiveKit resolved, logged once\nreport_tasks = set()  # early-start reports in flight\n\n\ndef load_vad():\n    # One VAD object per session, as LiveKit's one-process-per-job workers have. A VAD object shared by the sessions\n    # of one process sends each session the metrics of all the others, and AgentSession keeps every one until it\n    # closes. With LIVEKIT_SHARED_VAD=1 the objects share one loaded model, the part that LiveKit's prewarm shares;\n    # each still has its own options, streams and metrics.\n    global loaded_vad\n    if SHARED_VAD and loaded_vad is not None:\n        return silero.VAD(session=loaded_vad._onnx_session, opts=dataclasses.replace(loaded_vad._opts))\n    vad = silero.VAD.load(\n        min_speech_duration=0.064, min_silence_duration=SILENCE_S,\n        activation_threshold=0.5, deactivation_threshold=0.35, onnx_file_path=\"/models/silero_vad.onnx\",\n    )\n    if SHARED_VAD:\n        loaded_vad = vad\n        return silero.VAD(session=vad._onnx_session, opts=dataclasses.replace(vad._opts))\n    return vad\n\n\nif SHARED_VAD and not DEFAULTS:\n    # Loaded when the server process starts, before it reports ready, as LiveKit's prewarm does and as the published\n    # tests with real models did. Time to ready and memory at rest then include the model.\n    load_vad()\n\n\napp = FastAPI()\n\n\ndef send_later(coroutine):\n    \"\"\"Send in the background. A send racing the client's close is dropped instead of logging an error.\"\"\"\n    async def guarded():\n        try:\n            await coroutine\n        except (RuntimeError, OSError, WebSocketDisconnect):\n            pass\n    asyncio.get_running_loop().create_task(guarded())\n\n\nclass SegmentTracker:\n    \"\"\"Per-session count of VAD segments that are closed but not yet recognised.\"\"\"\n\n    def __init__(self):\n        self.pending = 0\n        self.idle = asyncio.Event()\n        self.idle.set()\n\n    def closed(self):\n        self.pending += 1\n        self.idle.clear()\n\n    def done(self):\n        self.pending = max(0, self.pending - 1)\n        if not self.pending:\n            self.idle.set()\n\n\nclass TranscriptTurnDetector:\n    \"\"\"Turn detector for the matched rule: speech end + endpointing delay only ends the turn once every closed\n    segment of the turn has its final text. Everything else stays LiveKit's own: a resumed caller cancels the\n    wait, and a new final restarts the check with the complete transcript.\"\"\"\n\n    model = \"wait-for-transcripts\"\n    provider = \"benchmark\"\n\n    def __init__(self, tracker):\n        self._tracker = tracker\n\n    async def supports_language(self, language):\n        return True\n\n    async def unlikely_threshold(self, language):\n        return 0.5\n\n    async def predict_end_of_turn(self, ctx, *, timeout=None):\n        if self._tracker.pending:\n            await self._tracker.idle.wait()\n            # Ordering heuristic: let the final that ended the wait reach the turn transcript before commit.\n            await asyncio.sleep(0.02)\n        return 1.0\n\n\nclass TrackedSTT(stt.STT):\n    \"\"\"The batch recogniser plus the segment count. AgentSession wraps it in LiveKit's own StreamAdapter, which\n    runs one recognize call per closed VAD segment, so the tracker sees exactly the recognitions in flight.\"\"\"\n\n    def __init__(self, wrapped_stt, tracker):\n        super().__init__(capabilities=stt.STTCapabilities(\n            streaming=False, interim_results=False,\n            keyterms=wrapped_stt.capabilities.keyterms, chat_context=wrapped_stt.capabilities.chat_context,\n        ))\n        self._wrapped_stt = wrapped_stt\n        self._tracker = tracker\n\n    @property\n    def model(self):\n        return self._wrapped_stt.model\n\n    @property\n    def provider(self):\n        return self._wrapped_stt.provider\n\n    def prewarm(self):\n        self._wrapped_stt.prewarm()\n\n    async def _recognize_impl(self, buffer, *, language=NOT_GIVEN, conn_options=DEFAULT_API_CONNECT_OPTIONS):\n        return await self._wrapped_stt.recognize(buffer=buffer, language=language, conn_options=conn_options)\n\n    async def recognize(self, *args, **kwargs):\n        try:\n            return await super().recognize(*args, **kwargs)\n        finally:\n            # Closed on a result, empty or not, and on an error, so a failed recognition cannot stall the turn:\n            # LiveKit then commits what it has, and the benchmark records that turn.\n            self._tracker.done()\n\n    async def aclose(self):\n        await self._wrapped_stt.aclose()\n        await super().aclose()\n\n\nclass PCMInput(io.AudioInput):\n    def __init__(self, ws, disconnected):\n        super().__init__(label=\"benchmark WebSocket\")\n        self.ws = ws\n        self.disconnected = disconnected\n\n    async def __aiter__(self):\n        try:\n            async for pcm in self.ws.iter_bytes():\n                if len(pcm) == 640:\n                    yield rtc.AudioFrame(data=pcm, sample_rate=RATE, num_channels=1, samples_per_channel=320)\n        finally:\n            self.disconnected.set()\n\n\nclass PCMOutput(io.AudioOutput):\n    \"\"\"Send PCM as soon as it is produced, but report playout at real-time speed like a playing client.\n\n    Reporting the segment finished as soon as the last frame is sent would end the agent's speech before a\n    listener could hear it, leaving nothing to interrupt. clear_buffer is LiveKit's interruption hook; it is\n    forwarded to the client as {\"type\": \"interrupted\"}.\n\n    Pause is supported like LiveKit's room output, so its default false-interruption handling stays on: a\n    caller who starts talking pauses the reply instead of cancelling it, and LiveKit resumes it if no words\n    follow. A pause stops playback at the client ({\"type\": \"interrupted\"}), holds new frames, and on resume\n    sends the audio not yet played.\n    \"\"\"\n\n    def __init__(self, ws):\n        super().__init__(label=\"benchmark WebSocket\", capabilities=io.AudioOutputCapabilities(pause=True), sample_rate=RATE)\n        self.ws = ws\n        self.duration = 0.0\n        self.started_at = None\n        self.finishing = None\n        self.segment = 0.0\n        self.audio = bytearray()  # the current segment, to resend what was not played after a pause\n        self.paused_at = None  # playback position of the current segment when paused\n        self.flushed = False\n        self.started = False  # on_playback_started sent for the current segment\n\n    def position(self):\n        if self.paused_at is not None:\n            return self.paused_at\n        if self.started_at is None:\n            return 0.0\n        return max(0.0, min(self.duration or self.segment, time.monotonic() - self.started_at))\n\n    async def capture_frame(self, frame):\n        await super().capture_frame(frame)\n        if not self.duration:\n            previous_end = 0.0\n            if self.finishing:\n                # A new segment before the last one finished playing: close the last one and queue behind it.\n                previous_end = self.started_at + self.segment\n                self.cancel_finish()\n                self.finish(self.segment)\n            self.audio = bytearray()\n            self.flushed = False\n            self.started = False\n            if self.paused_at is not None:\n                self.paused_at = 0.0\n            else:\n                self.started_at = max(time.monotonic(), previous_end)\n                self.started = True\n                self.on_playback_started(created_at=time.time())\n        self.audio += frame.data.tobytes()\n        self.duration += frame.duration\n        if self.paused_at is None:\n            await self.ws.send_bytes(frame.data.tobytes())\n\n    def cancel_finish(self):\n        if self.finishing:\n            self.finishing.cancel()\n            self.finishing = None\n\n    def finish(self, duration):\n        self.finishing = None\n        self.on_playback_finished(playback_position=duration, interrupted=False)\n\n    def schedule_finish(self):\n        remaining = self.started_at + self.segment - time.monotonic()\n        self.finishing = asyncio.get_running_loop().call_later(max(0.0, remaining), self.finish, self.segment)\n\n    def flush(self):\n        super().flush()\n        if self.duration:\n            self.segment = self.duration\n            self.duration = 0.0\n            self.flushed = True\n            if self.paused_at is None:\n                self.schedule_finish()\n\n    def pause(self):\n        super().pause()\n        if self.paused_at is not None:\n            return\n        playing = self.started and (self.duration or self.finishing)\n        self.paused_at = self.position() if playing else 0.0\n        self.cancel_finish()\n        if playing:\n            send_later(self.ws.send_json({\"type\": \"interrupted\"}))\n\n    def resume(self):\n        super().resume()\n        if self.paused_at is None:\n            return\n        position, self.paused_at = self.paused_at, None\n        rest = bytes(self.audio[int(position * RATE) * 2:])\n        if not (self.duration or self.flushed) or not rest:\n            return\n        self.started_at = time.monotonic() - position\n        if not self.started:\n            self.started = True\n            self.on_playback_started(created_at=time.time())\n        send_later(self.ws.send_bytes(rest))\n        if self.flushed and not self.duration:\n            self.schedule_finish()\n\n    def clear_buffer(self):\n        send_later(self.ws.send_json({\"type\": \"interrupted\"}))\n        if self.duration or self.finishing or self.paused_at is not None:\n            position = self.position()\n            if self.duration:\n                super().flush()\n            self.cancel_finish()\n            if self.started or self.duration or self.flushed:\n                # LiveKit waits for this after every cleared segment, even one cleared while paused before it\n                # played; without it LiveKit stalls 5 s and then cancels the speech itself.\n                self.on_playback_finished(playback_position=position if self.started else 0.0, interrupted=True)\n            self.duration = 0.0\n            self.flushed = False\n        self.paused_at = None\n        self.started = False\n        self.audio = bytearray()\n\n\nasync def report_early_start(ws, handle):\n    \"\"\"Tell the client whether LiveKit used the early reply. LiveKit decides right after the turn-completed hook,\n    before this task first runs: it schedules the reply or cancels it. The loop only covers a decision that is\n    still open then.\"\"\"\n    for _ in range(100):\n        await asyncio.sleep(0)\n        if handle.scheduled or handle.interrupted or handle.done():\n            break\n        await asyncio.sleep(0.01)\n    send_later(ws.send_json({\"type\": \"early_start\", \"waiting\": True, \"used\": handle.scheduled}))\n\n\nclass BenchmarkAgent(Agent):\n    def __init__(self, ws):\n        super().__init__(instructions=PROMPT)\n        self.ws = ws\n\n    async def on_user_turn_completed(self, turn_ctx, new_message):\n        # The user turn is committed and the reply is about to be generated.\n        activity = self._activity\n        await self.ws.send_json({\"type\": \"turn_end\"})\n        global options_logged\n        if REPORT_EARLY_START and not options_logged:\n            options_logged = True\n            print(f\"early start options: {dict(activity.preemptive_generation_opts)}\", flush=True)\n        if REPORT_EARLY_START and activity.preemptive_generation_opts[\"enabled\"]:\n            # LiveKit decides after this hook whether the early reply answers the committed turn: it schedules\n            # that reply, or cancels it and generates a new one. Read only; nothing here changes that decision.\n            # These are LiveKit internals: a version without them fails the turn here instead of reporting nothing.\n            early = activity._preemptive_generation\n            if early is None:\n                send_later(self.ws.send_json({\"type\": \"early_start\", \"waiting\": False, \"used\": False}))\n            else:\n                task = asyncio.get_running_loop().create_task(report_early_start(self.ws, early.speech_handle))\n                report_tasks.add(task)\n                task.add_done_callback(report_tasks.discard)\n\n\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ready\"}\n\n\n@app.websocket(\"/ws\")\nasync def websocket(ws: WebSocket):\n    await ws.accept()\n    disconnected = asyncio.Event()\n    output = PCMOutput(ws)\n\n    transcript_rule = TRANSCRIPT_RULE and not DEFAULTS\n    tracker = SegmentTracker() if transcript_rule else None\n    delay = SILENCE_S if transcript_rule else MIN_DELAY_S\n\n    recognizer = openai.STT(api_key=\"local\", base_url=AUDIO_API, model=\"parakeet-tdt-v3-int8\", use_realtime=False)\n    if transcript_rule:\n        recognizer = TrackedSTT(recognizer, tracker)\n\n    matched = {} if DEFAULTS else {\n        \"vad\": load_vad(),\n        # The default ignores interruptions for 3 s after the agent starts speaking, to let echo cancellation\n        # settle. The benchmark client has no echo path, so disable it as LiveKit does for outbound SIP calls.\n        \"aec_warmup_duration\": None,\n        \"turn_handling\": {\n            # \"vad\": commit at speech end + delay. The detector: the same moment, but no earlier than the\n            # last closed segment's final text.\n            \"turn_detection\": TranscriptTurnDetector(tracker) if transcript_rule else \"vad\",\n            \"endpointing\": {\"mode\": \"fixed\", \"min_delay\": delay, \"max_delay\": delay},\n            \"interruption\": {\"mode\": \"vad\", \"min_duration\": MIN_INTERRUPTION_S},\n            # LiveKit's own default is on.\n            \"preemptive_generation\": {\n                \"enabled\": os.environ.get(\"LIVEKIT_PREEMPTIVE\", \"0\") == \"1\",\n                **({\"max_speech_duration\": float(MAX_SPEECH_S)} if MAX_SPEECH_S else {}),\n            },\n        },\n    }\n\n    session = AgentSession(\n        stt=recognizer,\n        llm=openai.LLM(api_key=\"local\", base_url=\"http://llm:8080/v1\", model=\"qwen2.5-1.5b-instruct\", temperature=0),\n        tts=openai.TTS(api_key=\"local\", base_url=AUDIO_API, model=\"pocket-tts\", voice=\"alba\", response_format=\"pcm\"),\n        **matched,\n    )\n\n    @session.on(\"user_input_transcribed\")\n    def transcribed(event):\n        # Forward every final as it arrives, like the Pipecat shim. LiveKit transcribes each VAD segment separately\n        # and joins the finals into one user turn; keeping only the latest final dropped the earlier segments.\n        if event.is_final:\n            send_later(ws.send_json({\"type\": \"transcript\", \"text\": event.transcript}))\n\n    @session.on(\"user_state_changed\")\n    def user_state(event):\n        if event.old_state == \"speaking\" and event.new_state == \"listening\":\n            if tracker:\n                # A VAD segment just closed. Counted here and not in the recogniser because LiveKit emits this\n                # from its VAD end-of-speech handler, before it starts the end-of-turn task that asks the detector.\n                tracker.closed()\n            send_later(ws.send_json({\"type\": \"vad_stop\"}))\n\n    @session.on(\"close\")\n    def on_close(_):\n        disconnected.set()\n\n    session.input.audio = PCMInput(ws, disconnected)\n    session.output.audio = output\n    try:\n        await session.start(BenchmarkAgent(ws), record=False)\n        await ws.send_json({\"type\": \"ready\", \"input_rate\": RATE, \"output_rate\": RATE,\n                            **({\"pid\": os.getpid()} if REPORT_PID else {})})\n        await disconnected.wait()\n    finally:\n        await session.aclose()\n",
+    "speech-api/Dockerfile": "FROM python:3.11-slim\nWORKDIR /app\nRUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \\\n    && rm -rf /var/lib/apt/lists/* \\\n    && pip install --no-cache-dir fastapi==0.128.0 grpcio-tools==1.76.0 httpx==0.28.1 \\\n       numpy==2.3.5 python-multipart==0.0.22 soxr==1.0.0 uvicorn==0.40.0\n\nARG VOICE_PIPES_REF=ace3772b5f304cb6a7420a34d92844bc404c602c\nADD https://raw.githubusercontent.com/myned-ai/voice-pipes/${VOICE_PIPES_REF}/voice-pipes/proto/stt.proto /app/stt.proto\nADD https://raw.githubusercontent.com/myned-ai/voice-pipes/${VOICE_PIPES_REF}/voice-pipes/proto/params.proto /app/params.proto\nRUN python -m grpc_tools.protoc -I /app --python_out=/app --grpc_python_out=/app stt.proto params.proto\nCOPY server.py .\nRUN python -X faulthandler -c \"import server\"\nCMD [\"uvicorn\", \"server:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8080\"]\n",
+    "speech-api/server.py": "\"\"\"OpenAI Audio API adapter for the shared Parakeet and Pocket TTS providers.\"\"\"\n\nimport struct\nimport wave\nfrom contextlib import asynccontextmanager\nfrom typing import Literal\n\nimport grpc\nimport httpx\nimport numpy as np\nimport soxr\nimport stt_pb2 as pb\nimport stt_pb2_grpc as rpc\nfrom fastapi import FastAPI, Form, HTTPException, UploadFile\nfrom fastapi.responses import PlainTextResponse, StreamingResponse\nfrom pydantic import BaseModel, Field\n\nSTT_RATE = 16_000\nTTS_RATE = 24_000\n\n\n@asynccontextmanager\nasync def lifespan(app):\n    async with grpc.aio.insecure_channel(\"stt:50051\") as channel, httpx.AsyncClient(timeout=30) as client:\n        app.state.recognizer = rpc.SttServiceStub(channel)\n        app.state.client = client\n        yield\n\n\napp = FastAPI(lifespan=lifespan)\n\n\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ready\"}\n\n\ndef pcm16(file):\n    with wave.open(file, \"rb\") as audio:\n        channels, width, rate = audio.getnchannels(), audio.getsampwidth(), audio.getframerate()\n        if channels not in (1, 2) or width != 2 or not 8_000 <= rate <= 48_000:\n            raise ValueError(\"Expected mono or stereo PCM16 WAV at 8 to 48 kHz\")\n        if audio.getnframes() > rate * 60:\n            raise ValueError(\"Expected at most 60 seconds of audio\")\n        pcm = audio.readframes(audio.getnframes())\n    if channels == 1 and rate == STT_RATE:\n        return pcm\n    waveform = np.frombuffer(pcm, dtype=\"<i2\").reshape(-1, channels).astype(np.float32).mean(axis=1)\n    if rate != STT_RATE:\n        waveform = soxr.resample(waveform, rate, STT_RATE)\n    return np.clip(np.rint(waveform), -32768, 32767).astype(\"<i2\").tobytes()\n\n\n@app.post(\"/v1/audio/transcriptions\")\nasync def transcribe(file: UploadFile, response_format: str = Form(\"json\")):\n    try:\n        pcm = pcm16(file.file)\n        result = await app.state.recognizer.Transcribe(\n            pb.TranscribeRequest(samples_i16=pcm, sample_rate=STT_RATE, channels=1), timeout=20,\n        )\n    except (EOFError, ValueError, wave.Error) as exc:\n        raise HTTPException(400, str(exc)) from exc\n    except grpc.RpcError as exc:\n        raise HTTPException(502, \"Shared STT failed\") from exc\n    if response_format == \"text\":\n        return PlainTextResponse(result.text)\n    return {\"text\": result.text}\n\n\nclass SpeechRequest(BaseModel):\n    input: str = Field(min_length=1, max_length=2000)\n    response_format: Literal[\"pcm\", \"wav\"] = \"pcm\"\n\n\nasync def wav_pcm(chunks):\n    \"\"\"Strip RIFF metadata without buffering synthesized PCM or odd bytes.\"\"\"\n    buffer = bytearray()\n\n    async def read(size):\n        while len(buffer) < size:\n            buffer.extend(await anext(chunks))\n        data = bytes(buffer[:size])\n        del buffer[:size]\n        return data\n\n    header = await read(12)\n    if header[:4] != b\"RIFF\" or header[8:] != b\"WAVE\":\n        raise ValueError(\"Pocket TTS did not return a WAV stream\")\n    fmt_seen = False\n    while True:\n        name, size = struct.unpack(\"<4sI\", await read(8))\n        if name == b\"data\":\n            if not fmt_seen:\n                raise ValueError(\"Pocket TTS WAV is missing format metadata\")\n            break\n        if size > 65_536:\n            raise ValueError(\"Pocket TTS WAV metadata is too large\")\n        chunk = await read(size + (size % 2))\n        if name == b\"fmt \":\n            kind, channels, rate, _, _, bits = struct.unpack_from(\"<HHIIHH\", chunk)\n            if (kind, channels, rate, bits) != (1, 1, TTS_RATE, 16):\n                raise ValueError(\"Expected mono PCM16 Pocket TTS audio at 24 kHz\")\n            fmt_seen = True\n\n    even = len(buffer) & ~1\n    if even:\n        yield bytes(buffer[:even])\n    tail = bytes(buffer[even:])\n    async for chunk in chunks:\n        data = tail + chunk\n        even = len(data) & ~1\n        if even:\n            yield data[:even]\n        tail = data[even:]\n\n\n@app.post(\"/v1/audio/speech\")\nasync def speech(request: SpeechRequest):\n    client = app.state.client\n    upstream = await client.send(\n        client.build_request(\"POST\", \"http://tts:8000/tts\", data={\"text\": request.input, \"voice_url\": \"alba\"}),\n        stream=True,\n    )\n    if upstream.is_error:\n        await upstream.aclose()\n        raise HTTPException(502, f\"Shared TTS returned HTTP {upstream.status_code}\")\n\n    async def stream():\n        try:\n            chunks = upstream.aiter_bytes()\n            if request.response_format == \"pcm\":\n                chunks = wav_pcm(chunks)\n            async for chunk in chunks:\n                yield chunk\n        finally:\n            await upstream.aclose()\n\n    media_type = \"audio/wav\" if request.response_format == \"wav\" else \"application/octet-stream\"\n    return StreamingResponse(stream(), media_type=media_type)\n",
+    "stt/Dockerfile": "FROM python:3.11-slim\nWORKDIR /app\nRUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \\\n    && rm -rf /var/lib/apt/lists/*\nRUN pip install --no-cache-dir grpcio-tools==1.76.0 numpy==2.3.5 sherpa-onnx==1.12.40\nARG VOICE_PIPES_REF=ace3772b5f304cb6a7420a34d92844bc404c602c\nADD https://raw.githubusercontent.com/myned-ai/voice-pipes/${VOICE_PIPES_REF}/voice-pipes/proto/stt.proto /app/stt.proto\nADD https://raw.githubusercontent.com/myned-ai/voice-pipes/${VOICE_PIPES_REF}/voice-pipes/proto/params.proto /app/params.proto\nRUN python -m grpc_tools.protoc -I /app --python_out=/app --grpc_python_out=/app stt.proto params.proto\nARG PARAKEET_REV=ed5d745623472f97cfc2e6c2916ee248798fc5a8\nADD https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/${PARAKEET_REV}/encoder.int8.onnx /models/encoder.int8.onnx\nADD https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/${PARAKEET_REV}/decoder.int8.onnx /models/decoder.int8.onnx\nADD https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/${PARAKEET_REV}/joiner.int8.onnx /models/joiner.int8.onnx\nADD https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/${PARAKEET_REV}/tokens.txt /models/tokens.txt\nCOPY server.py .\nCMD [\"python\", \"-u\", \"server.py\"]\n",
+    "stt/server.py": "\"\"\"Shared batch STT with unary and utterance-buffered gRPC interfaces.\"\"\"\n\nimport json\nimport time\nfrom concurrent.futures import ThreadPoolExecutor\nfrom threading import Lock\n\nimport grpc\nimport numpy as np\nimport sherpa_onnx\nimport stt_pb2 as pb\nimport stt_pb2_grpc as rpc\n\nRATE = 16000\nMAX_BYTES = RATE * 2 * 60\n# The int8 Parakeet decoder can return empty text when speech ends right at the end of the audio. Every request,\n# unary or streamed, from every framework, gets the same half second of silence appended before decoding.\nTAIL_PADDING = np.zeros(RATE // 2, dtype=np.float32)\n\n\nclass SpeechRecognizer(rpc.SttServiceServicer):\n    def __init__(self):\n        self.recognizer = sherpa_onnx.OfflineRecognizer.from_transducer(\n            encoder=\"/models/encoder.int8.onnx\",\n            decoder=\"/models/decoder.int8.onnx\",\n            joiner=\"/models/joiner.int8.onnx\",\n            tokens=\"/models/tokens.txt\",\n            model_type=\"nemo_transducer\",\n            sample_rate=RATE,\n            feature_dim=128,\n            provider=\"cpu\",\n            num_threads=2,\n        )\n        self.lock = Lock()\n\n    def decode(self, pcm, context, path):\n        if len(pcm) > MAX_BYTES or len(pcm) % 2:\n            context.abort(grpc.StatusCode.INVALID_ARGUMENT, \"Expected PCM16, up to 60 seconds\")\n        if not pcm:\n            return pb.TranscriptionResult(is_final=True)\n        received = time.monotonic()\n        samples = np.frombuffer(pcm, dtype=\"<i2\").astype(np.float32) / 32768.0\n        with self.lock:\n            started = time.monotonic()\n            stream = self.recognizer.create_stream()\n            stream.accept_waveform(RATE, np.concatenate([samples, TAIL_PADDING]))\n            self.recognizer.decode_stream(stream)\n            text = stream.result.text.strip()\n            finished = time.monotonic()\n        # On Linux this clock is the one of the client's *_t fields. The benchmark saves these lines as stt.jsonl.\n        print(\"STT \" + json.dumps({\"t\": round(received, 3), \"path\": path, \"audio_ms\": len(pcm) * 1000 // (2 * RATE),\n                                   \"queue_ms\": round((started - received) * 1000, 1),\n                                   \"decode_ms\": round((finished - started) * 1000, 1)}), flush=True)\n        return pb.TranscriptionResult(text=text, is_final=True)\n\n    def GetInfo(self, request, context):\n        return pb.SttInfo(expected_sample_rate=RATE, provider_name=\"shared-parakeet-tdt-v3-int8\")\n\n    def Transcribe(self, request, context):\n        if (request.sample_rate, request.channels) != (RATE, 1):\n            context.abort(grpc.StatusCode.INVALID_ARGUMENT, \"Expected 16 kHz mono input\")\n        return self.decode(request.samples_i16, context, \"unary\")\n\n    def TranscribeStream(self, request_iterator, context):\n        pcm = bytearray()\n        for chunk in request_iterator:\n            # Voice Pipes sends 0 to use the sample rate advertised by GetInfo.\n            if chunk.sample_rate not in (0, RATE) or len(chunk.samples_i16) % 2:\n                context.abort(grpc.StatusCode.INVALID_ARGUMENT, \"Expected 16 kHz PCM16\")\n            pcm.extend(chunk.samples_i16)\n            if len(pcm) > MAX_BYTES:\n                context.abort(grpc.StatusCode.INVALID_ARGUMENT, \"Utterance exceeds 60 seconds\")\n            if chunk.is_last:\n                yield self.decode(pcm, context, \"stream\")\n                pcm.clear()\n        if pcm:\n            yield self.decode(pcm, context, \"stream\")\n\n\nif __name__ == \"__main__\":\n    server = grpc.server(ThreadPoolExecutor(max_workers=4))\n    rpc.add_SttServiceServicer_to_server(SpeechRecognizer(), server)\n    server.add_insecure_port(\"[::]:50051\")\n    server.start()\n    print(\"Shared Parakeet service ready\", flush=True)\n    server.wait_for_termination()\n",
+    "tts/Dockerfile": "FROM python:3.11-slim\nRUN pip install --no-cache-dir \"torch==2.13.0+cpu\" --index-url https://download.pytorch.org/whl/cpu \\\n    && pip install --no-cache-dir pocket-tts==3.3.0\nENV OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 HF_HOME=/cache/huggingface\nENTRYPOINT [\"pocket-tts\", \"serve\"]\nCMD [\"--host\", \"0.0.0.0\", \"--port\", \"8000\", \"--default-voice\", \"alba\"]\n"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "LiveKit Agents 1.9.5": {
+    "first_bytes": 200171691.86013985,
+    "last_bytes": 239393567.14965037,
+    "peak_bytes": 248197939.2,
+    "minutes": 60.35963071698334
+  },
+  "LiveKit Agents 1.9.5 (one voice-detection model per session)": {
+    "first_bytes": 245443777.34265736,
+    "last_bytes": 283907451.5244755,
+    "peak_bytes": 294754713.6,
+    "minutes": 60.39541577668333
+  }
+}

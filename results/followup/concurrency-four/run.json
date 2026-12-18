@@ -1,0 +1,82 @@
+{
+  "started_utc": "2026-12-18T19:24:10.578109+00:00",
+  "host": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+  "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+  "options": {
+    "config": "/home/user/bench/runs/followup/lanes/03-simulated4/targets.matched.json",
+    "framework": "['livekit-195']",
+    "manifest": "/home/user/bench/runs/followup/lanes/03-simulated4/runs/human-questions/clips.aligned.json",
+    "warmup_manifest": "/home/user/bench/runs/followup/lanes/03-simulated4/runs/human-questions/warmups.aligned.json",
+    "output": "/home/user/bench/runs/followup/concurrency-four-p1",
+    "levels": "1,8,16,32,48,64",
+    "passes": "3",
+    "only_pass": "1",
+    "only_levels": "32,48,64",
+    "turns": "40",
+    "turns_per_caller": "4",
+    "seed": "42",
+    "stagger": "12.0",
+    "think_min": "0.3",
+    "think_max": "0.9",
+    "timeout": "15",
+    "idle_gap": "1.5",
+    "reply_audio_s": "2.4",
+    "session_settle": "1",
+    "threshold_dbfs": "-45",
+    "coverage_threshold": "0.7",
+    "stats_interval": "0.5",
+    "max_workers": "4",
+    "client_spawn_s": "4.0",
+    "build": "False",
+    "report_only": "None"
+  },
+  "targets": [
+    {
+      "id": "livekit-195",
+      "name": "LiveKit Agents 1.9.5",
+      "protocol": "pcm-websocket",
+      "url": "ws://127.0.0.1:16821/ws",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "livekit-195",
+        "service": "livekit-195",
+        "adapters": [
+          "speech-api"
+        ]
+      },
+      "excluded": "the follow-up run on livekit-agents 1.9.5 (CHANGELOG.md, 0.2.0); select it with --framework livekit-195"
+    }
+  ],
+  "levels": [
+    1,
+    8,
+    16,
+    32,
+    48,
+    64
+  ],
+  "compose_files": [
+    "compose.yaml",
+    "compose.concurrency.yaml"
+  ],
+  "argv": [
+    "concurrency.py",
+    "--framework",
+    "livekit-195",
+    "--levels",
+    "1,8,16,32,48,64",
+    "--turns-per-caller",
+    "4",
+    "--passes",
+    "3",
+    "--only-pass",
+    "1",
+    "--only-levels",
+    "32,48,64",
+    "--output",
+    "/home/user/bench/runs/followup/concurrency-four-p1"
+  ],
+  "shared_images": "[{\"ID\":\"sha256:0af9bb040fcfcf00d049d053701c822e45610502bb54750e7302fb7f027bd53f\",\"ContainerName\":\"vfb-conc-c746ff30-stt-1\",\"Repository\":\"voice-framework-comparison/sim-providers\",\"Tag\":\"local\",\"Platform\":\"linux/amd64\",\"Size\":88509223,\"LastTagTime\":\"2026-12-18T19:07:29.765394291Z\"},{\"ID\":\"sha256:0af9bb040fcfcf00d049d053701c822e45610502bb54750e7302fb7f027bd53f\",\"ContainerName\":\"vfb-conc-c746ff30-llm-1\",\"Repository\":\"voice-framework-comparison/sim-providers\",\"Tag\":\"local\",\"Platform\":\"linux/amd64\",\"Size\":88509223,\"LastTagTime\":\"2026-12-18T19:07:29.765394291Z\"},{\"ID\":\"sha256:0af9bb040fcfcf00d049d053701c822e45610502bb54750e7302fb7f027bd53f\",\"ContainerName\":\"vfb-conc-c746ff30-tts-1\",\"Repository\":\"voice-framework-comparison/sim-providers\",\"Tag\":\"local\",\"Platform\":\"linux/amd64\",\"Size\":88509223,\"LastTagTime\":\"2026-12-18T19:07:29.765394291Z\"}]\n\n",
+  "finished_utc": "2026-12-18T19:29:36.938551+00:00"
+}

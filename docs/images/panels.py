@@ -8,6 +8,8 @@ from pathlib import Path
 HERE = Path(__file__).parent
 ROOT = HERE.parent.parent
 RUN = ROOT / "results" / "rerun"
+FOLLOWUP = "../followup/"  # LiveKit Agents 1.9.5, the run of 2026-12-18
+LIVEKIT = "LiveKit Agents 1.9.5"
 sys.path.insert(0, str(ROOT))
 import reporting  # noqa: E402  the same ok rule as the reports
 
@@ -17,7 +19,7 @@ THEMES = {"light": dict(bg="#f8f6f1", ink="#14213d", soft="#55607a", accent="#1f
           "dark": dict(bg="#14213d", ink="#f5f1e8", soft="#b3bcd1", accent="#7fd8b5", bar="#7c88a6", track="#243152", line="#2c3a5e")}
 W = 640  # narrow enough that the text stays readable on a phone
 # Alphabetical, the order of every table and figure.
-ORDER = (("Hugging Face Speech-to-Speech", "HF Speech-to-Speech"), ("LiveKit Agents", "LiveKit"), ("Pipecat", "Pipecat"),
+ORDER = (("Hugging Face Speech-to-Speech", "HF Speech-to-Speech"), (LIVEKIT, "LiveKit"), ("Pipecat", "Pipecat"),
          ("Voice Pipes", "Voice Pipes"))
 SHOWN = [shown for _, shown in ORDER]
 MIN_SHARE = 0.9  # a median reply time is shown only where at least this share of turns completed
@@ -76,21 +78,31 @@ def ok_times(path, name):
     return [t["audible_ms"] / 1000 for t in turns if t["framework"] == name and not t["warmup"] and reporting.outcome(t) == "ok"]
 
 
-FOOTPRINT = load("questions/summary.json")["footprint"]["frameworks"]
-# The Hugging Face row is the follow-up run with turn reopening on, as in the README table.
+FOOTPRINT = {**load("questions/summary.json")["footprint"]["frameworks"],
+             LIVEKIT: load(FOLLOWUP + "questions/summary.json")["footprint"]["frameworks"][LIVEKIT]}
+# The Hugging Face row is the follow-up run with turn reopening on, and LiveKit's the run on 1.9.5, as in the README table.
 TURNS = [ok_times("questions-hf-reopen/turns.jsonl", "Hugging Face Speech-to-Speech (turn reopening on)")] + [
-    ok_times("questions/turns.jsonl", key) for key, _ in ORDER[1:]]
+    ok_times((FOLLOWUP if key == LIVEKIT else "") + "questions/turns.jsonl", key) for key, _ in ORDER[1:]]
 MATCHED = [statistics.median(v) for v in TURNS]
-DEFAULTS = [statistics.median(ok_times("defaults-questions/turns.jsonl", name)) for name in (
-    "HF Speech-to-Speech defaults", "LiveKit Agents defaults", "Pipecat defaults", "Voice Pipes defaults + early cancel")]
-SCALING = {(r["framework"], r["level"]): r["framework_cpu_percent"] for r in load("concurrency-one/summary.json") if r["level"] <= 32}
+DEFAULTS = [statistics.median(ok_times(path + "defaults-questions/turns.jsonl", name)) for path, name in (
+    ("", "HF Speech-to-Speech defaults"), (FOLLOWUP, "LiveKit Agents 1.9.5 defaults"), ("", "Pipecat defaults"),
+    ("", "Voice Pipes defaults + early cancel"))]
+
+
+def load_rows(run):
+    """The rows of one test of simultaneous conversations: LiveKit 1.9.5 from its own run, the others from the main run."""
+    rows = [r for r in load(f"concurrency-{run}/summary.json") if "LiveKit" not in r["framework"]]
+    return rows + ([r for r in load(f"{FOLLOWUP}concurrency-{run}/summary.json") if r["framework"] == LIVEKIT] if run != "nolive" else [])
+
+
+SCALING = {(r["framework"], r["level"]): r["framework_cpu_percent"] for r in load_rows("one") if r["level"] <= 32}
 LEVELS = (32, 48, 64)
 LOAD = {(run, r["framework"], r["level"]): r for run in ("one", "four", "nolive")
-        for r in load(f"concurrency-{run}/summary.json") if r["level"] in LEVELS}
+        for r in load_rows(run) if r["level"] in LEVELS}
 LOAD_ROWS = (("HF Speech-to-Speech", "one", "Hugging Face Speech-to-Speech", "1 process, 2 cores"),
              ("HF Speech-to-Speech", "nolive", "Hugging Face Speech-to-Speech (live transcription off)", "live transcription off"),
-             ("LiveKit", "one", "LiveKit Agents", "our server: 1 process, 2 cores"),
-             ("LiveKit", "four", "LiveKit Agents", "4 processes, 4 cores"),
+             ("LiveKit", "one", LIVEKIT, "our server: 1 process, 2 cores"),
+             ("LiveKit", "four", LIVEKIT, "4 processes, 4 cores"),
              ("Pipecat", "one", "Pipecat", "our server: 1 process, 2 cores"),
              ("Pipecat", "four", "Pipecat", "4 processes, 4 cores"),
              ("Voice Pipes", "one", "Voice Pipes", "1 process, 2 cores"))

@@ -20,9 +20,11 @@ Each line is one way our setup, not the framework, moves a published number. The
 | Turned Hugging Face Speech-to-Speech's turn reopening off in the settings first planned | Its questions, pauses and reply time | Hugging Face Speech-to-Speech, in that run only; the tables show the follow-up run with it on | 181 → 184 questions, 117 → 125 pauses |
 | Ran a recognition server that decodes one request at a time | Hugging Face Speech-to-Speech's reply time | Hugging Face Speech-to-Speech | A median 155 ms per question |
 | Called remote models from Hugging Face Speech-to-Speech, which is built to hold them in its process | Its memory | Hugging Face Speech-to-Speech | Not broken down |
-| Turned LiveKit's early start off in the matched settings | LiveKit's reply time | LiveKit | With it on, 41 ms sooner than Voice Pipes instead of level |
-| Ran LiveKit inside our WebSocket server, not its own worker | Its memory over one hour, and simultaneous conversations | LiveKit | 247 → 612 MiB over the hour |
-| Set LiveKit to interrupt after 60 ms instead of its default 500 ms | Its stop signal | Works for LiveKit | 282 ms instead of 681 ms |
+| Turned LiveKit's early start off in the matched settings | LiveKit's reply time | LiveKit | With it on, 50 ms sooner than Voice Pipes instead of level |
+| Ended LiveKit's turns with a detector we wrote | LiveKit's reply time | Works for LiveKit | Questions 1.92 s, instead of 2.18 s with LiveKit's voice-detection rule |
+| Ran LiveKit inside our WebSocket server, not its own worker | Every LiveKit number, most of all simultaneous conversations | LiveKit | Not measured |
+| Loaded one voice-detection model per process for LiveKit, and one per pipeline for Pipecat | Simultaneous conversations: CPU, memory and turns completed | Pipecat | For LiveKit, 295 instead of 488 MiB at 32 conversations; not tested for Pipecat. Hugging Face Speech-to-Speech also loads one per pipeline, as it ships |
+| Set LiveKit to interrupt after 60 ms instead of its default 500 ms | Its stop signal | Works for LiveKit | 281 ms instead of 691 ms |
 | Used Pipecat's OpenAI HTTP speech client, which collects 0.5 s of audio first | Pipecat's reply time | Pipecat | About 0.1 s behind LiveKit with stand-in models |
 | Hosted every LiveKit and Pipecat caller in one process | Simultaneous conversations | LiveKit and Pipecat | With four processes on four cores both complete every turn at 64 |
 | Sent the other three through our audio adapter, and left it out of the footprint | Reply time and footprint | Reply time: nobody, within a few ms. Footprint: works for the other three | −6 and +1 ms; 1.5–1.9% CPU and about 60 MiB left out |
@@ -69,19 +71,23 @@ Each line is one way our setup, not the framework, moves a published number. The
 
 **How it ran**
 
+- Version 1.9.5, run on 2026-12-18. The main run used 1.9.1, and its numbers are beside the new ones on the results page.
 - One `AgentSession` per caller inside a WebSocket server we wrote, not a WebRTC room or LiveKit's own worker.
+- One Silero voice-detection model per process, loaded at startup, with a detector for each session. That is our code, not a LiveKit option: LiveKit's own prewarm shares one model between the sessions of a process. The main run's tests of simultaneous conversations loaded a model per session.
 - A small turn detector we wrote makes it wait for the final transcript.
 - Early start (`preemptive_generation`), on by default, is off in the matched settings.
 - It interrupts after 60 ms of speech, the length Voice Pipes needs, instead of its default 500 ms.
-- In the default-settings tests it ran as `AgentSession(stt, llm, tts)` with nothing else set: its bundled voice detection, its turn detector model on the local CPU (`turn-detector-v1-mini`), its default endpointing delays and early start on. The container logs of that run show no failed prediction from the turn detector.
+- In the default-settings tests it ran as `AgentSession(stt, llm, tts)` with nothing else set: its bundled voice detection, its turn detector model on the local CPU (`turn-detector-v1-mini`), its default endpointing delays and early start on. The container logs of both runs show no failed prediction from the turn detector.
 
 **Numbers this affects**
 
-- **Reply time.** With early start on, LiveKit heard 184 of 186 questions, its median reply time was 1.91 s, and it replied a median 41 ms sooner than Voice Pipes (95% interval 17 to 81 ms). In its default settings it skips the early start once the caller has spoken for more than 10 s (`max_speech_duration`); 139 of the 186 questions are longer than that. We did not check how often it fired.
+- **Early start.** With it on and its limit at 60 s, LiveKit heard 185 of 186 questions, its median reply time was 1.87 s, and it replied a median 50 ms sooner than Voice Pipes (95% interval 6 to 76 ms). An early reply was waiting on 168 of the 186 questions when LiveKit ended the turn, and it used every one. By default LiveKit skips the early start once the caller has spoken for more than 10 s (`max_speech_duration`); in the default-settings test one was waiting and used on 142 questions. An early reply that was started and cancelled before the turn ended is not counted.
+- **Turn rule.** With its voice-detection turn rule instead of our detector, LiveKit's median reply time was 2.18 s instead of 1.92 s. The main tables keep our detector, against the rule we had set before the run. [Why](results.md#livekits-voice-detection-turn-rule)
 - **Interruptions.** Its 500 ms default is given under the [interruption table](results.md#interruptions).
-- **Backchannels.** LiveKit pauses the reply first and resumes it if no words follow. Our client stopped listening 0.2 s after the stop signal, so a follow-up run listened for 3.5 s: on all 30 clips the backchannel was transcribed, LiveKit ended a new caller turn and sent a second stop signal, then sent new reply audio ([turns](../results/rerun/backchannels-livekit-long-window/turns.jsonl)). It dropped the paused reply and answered the backchannel. We did not repeat the longer window for the other three.
-- **Memory over one hour.** Its memory grew from 247 to 612 MiB. The 8 sessions stayed open for the whole hour. Its `AgentSession` keeps every session event until the session closes, by design, and the sessions here never closed. We take that to be the growth but did not profile it. In LiveKit's own worker each call has its own process, which ends with the call. The questions test opens a new session for every question, but its peak is not the memory of a single call. The 198 MiB with the matched settings is the highest of ten processes, each of which served about 22 sessions one after another, 3 of them warm-ups. The 522 MiB with LiveKit's defaults, which load its turn detector, is the highest of eight processes, each with about 26 sessions. The closest figure for one call is the one-conversation test with stand-in models, where one process served one call of 40 turns: 168 MiB.
-- **Simultaneous conversations.** The one- and two-process rows are how our server hosts sessions, not a LiveKit configuration: LiveKit's worker runs each call in its own process from a pre-warmed pool. The four-process row is closer to that, and completed every turn at every level. A second process on the same two cores did not help.
+- **Backchannels.** LiveKit pauses the reply first and resumes it if no words follow. Our client stopped listening 0.2 s after the stop signal, so a follow-up run listened for 3.5 s, on 1.9.1 and again on 1.9.5. Both times, on all 30 clips, the backchannel was transcribed, LiveKit ended a new caller turn and sent a second stop signal, then sent new reply audio ([1.9.1](../results/rerun/backchannels-livekit-long-window/turns.jsonl), [1.9.5](../results/followup/backchannels-long/report.md)). It dropped the paused reply and answered the backchannel. We did not repeat the longer window for the other three.
+- **Memory over one hour.** With 8 sessions open for the whole hour, 1.9.5 grew from 191 to 228 MiB, and 1.9.1 from 247 to 612 MiB. With a voice-detection model per session, as 1.9.1 ran, 1.9.5 grew from 234 to 271 MiB, so the difference appears to be the version (one run each). 1.9.1 keeps every session event until the session closes; 1.9.5 leaves out the usage and metrics events (`agent_session.py`). We take that to be the reason but did not profile it. In LiveKit's own worker each call has its own process, which ends with the call.
+- **Peak memory.** The questions test opens a new session for every question, but its peak is not the memory of a single call. The 197 MiB with the matched settings is the highest of ten processes, each of which served about 22 sessions one after another, 3 of them warm-ups. The 526 MiB with LiveKit's defaults, which load its turn detector, is the highest of eight processes, each with about 26 sessions. The closest figure for one call is the one-conversation test with stand-in models, where one process served one call of 40 turns: 166 MiB.
+- **Simultaneous conversations.** The one- and two-process rows are how our server hosts sessions, not a LiveKit configuration: LiveKit's worker runs each call in its own process from a pre-warmed pool. The four-process row is closer to that, and completed every turn at every level. How the calls were split between two processes is in the results ([table](results.md#simultaneous-conversations)).
 
 **Not tested**
 
@@ -92,7 +98,7 @@ Each line is one way our setup, not the framework, moves a published number. The
 
 ### Feedback from LiveKit
 
-We asked for a review on the [LiveKit community forum](https://community.livekit.io/t/review-request-did-we-run-livekit-agents-fairly-in-our-cpu-only-framework-benchmark/2780) on 2026-12-17, and a LiveKit team member replied the same day. LiveKit has not reviewed or endorsed this benchmark; the reply points out where our setup differs from how LiveKit Agents runs in production.
+**First reply, 2026-12-17.** We asked for a review on the [LiveKit community forum](https://community.livekit.io/t/review-request-did-we-run-livekit-agents-fairly-in-our-cpu-only-framework-benchmark/2780) on 2026-12-17, and a LiveKit team member replied the same day. LiveKit has not reviewed or endorsed this benchmark; the reply points out where our setup differs from how LiveKit Agents runs in production.
 
 LiveKit ran here inside our WebSocket server, not its own worker. That applies to every LiveKit figure on these pages, including CPU, memory and time to ready, and not only to the simultaneous conversations.
 
@@ -107,6 +113,19 @@ LiveKit ran here inside our WebSocket server, not its own worker. That applies t
 | The audio adapter gives three frameworks an extra hop. | Already reported separately: 1.5–1.9% CPU and about 60 MiB, left out of the framework figures, and a delay of −6 ms and +1 ms. |
 | Note the differences beside the numbers, and that the authors make one of the frameworks. | The disclosure opens the README and the results page, and the labels above put the differences beside the numbers. |
 
+The numbers in this table are those of 1.9.1, the version published at the time.
+
+**Second reply, 2026-12-18.** A LiveKit team member then suggested six changes. We ran LiveKit 1.9.5 the same day, with the rules fixed before the run in the [change log](../CHANGELOG.md#020-run-on-2026-12-18).
+
+| Point raised | What we did |
+| --- | --- |
+| Rerun on `livekit-agents` 1.9.5. | Done for every LiveKit test, with 1.9.1 beside it on the matched questions, other speakers, pauses, interruptions and backchannels, and in one pass of the one- and two-process tests. Reply time with matched settings did not change; memory over one hour now grows by 37 MiB instead of 365. |
+| Early start in the matched test with `max_speech_duration` at 60, and how often it fired. | Done. An early reply was waiting and used on 168 of 186 questions, and it saved 41 ms. |
+| One process per call through LiveKit's worker, or the four-process numbers as LiveKit's headline; check whether the second process received calls. | The second process received calls at every level, apart from one pass at 8 conversations. At 32 conversations it had 39% of them over three passes, at 8 and 16 much less ([table](results.md#simultaneous-conversations)). The worker needs a new test design for all four frameworks and goes to a later version. The four-process rows stay labelled and are not the headline, because they use four cores and every other headline uses two. |
+| Load the voice-detection model once per process and share the turn detector. | Done for voice detection, and it is the largest change: one process completes every turn at 64 conversations instead of 321 of 768. The matched tests don't run the turn detector model. In the default-settings test `AgentSession` loads its own, and we did not change or check how it is shared. |
+| Drop our detector that waits for transcripts; use LiveKit's turn detector model, with both endpointing delays at the matched value. | Not done as suggested. The model stays out of the matched test because Pipecat's and Voice Pipes' are off there too; it runs in the default-settings test. On our own initiative we compared our detector with LiveKit's plain voice-detection rule, which was slower. [Results](results.md#livekits-voice-detection-turn-rule) |
+| A memory test that opens and closes calls. | Not done. It is a new test for all four frameworks and goes to a later version. |
+
 ## Pipecat
 
 **How it ran**
@@ -114,6 +133,7 @@ LiveKit ran here inside our WebSocket server, not its own worker. That applies t
 - A pipeline per caller inside a WebSocket server we wrote.
 - A silence rule replaces its default Smart Turn, and its volume gate is off.
 - It reaches the voice through its OpenAI HTTP speech client, deprecated in Pipecat 1.18.0.
+- Each pipeline loads its own Silero voice-detection model.
 
 **Numbers this affects**
 
@@ -126,6 +146,7 @@ LiveKit ran here inside our WebSocket server, not its own worker. That applies t
 **Not tested**
 
 - Its speech client passing audio on in smaller pieces.
+- One voice-detection model shared by all pipelines of a process, which helped LiveKit.
 
 ## Voice Pipes
 

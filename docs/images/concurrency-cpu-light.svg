@@ -23,11 +23,11 @@
 <circle cx="148.0" cy="283.6" r="3.5" fill="#55607a" stroke="#f8f6f1" stroke-width="1.5"/>
 <circle cx="244.0" cy="229.7" r="3.5" fill="#55607a" stroke="#f8f6f1" stroke-width="1.5"/>
 <circle cx="436.0" cy="111.3" r="3.5" fill="#55607a" stroke="#f8f6f1" stroke-width="1.5"/>
-<polyline points="64.0,324.2 148.0,293.8 244.0,258.5 436.0,180.4" fill="none" stroke="#55607a" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="64.0" cy="324.2" r="3.5" fill="#55607a" stroke="#f8f6f1" stroke-width="1.5"/>
-<circle cx="148.0" cy="293.8" r="3.5" fill="#55607a" stroke="#f8f6f1" stroke-width="1.5"/>
-<circle cx="244.0" cy="258.5" r="3.5" fill="#55607a" stroke="#f8f6f1" stroke-width="1.5"/>
-<circle cx="436.0" cy="180.4" r="3.5" fill="#55607a" stroke="#f8f6f1" stroke-width="1.5"/>
+<polyline points="64.0,324.0 148.0,294.3 244.0,260.4 436.0,194.9" fill="none" stroke="#55607a" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="64.0" cy="324.0" r="3.5" fill="#55607a" stroke="#f8f6f1" stroke-width="1.5"/>
+<circle cx="148.0" cy="294.3" r="3.5" fill="#55607a" stroke="#f8f6f1" stroke-width="1.5"/>
+<circle cx="244.0" cy="260.4" r="3.5" fill="#55607a" stroke="#f8f6f1" stroke-width="1.5"/>
+<circle cx="436.0" cy="194.9" r="3.5" fill="#55607a" stroke="#f8f6f1" stroke-width="1.5"/>
 <polyline points="64.0,323.5 148.0,287.5 244.0,243.8 436.0,175.2" fill="none" stroke="#55607a" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="64.0" cy="323.5" r="3.5" fill="#55607a" stroke="#f8f6f1" stroke-width="1.5"/>
 <circle cx="148.0" cy="287.5" r="3.5" fill="#55607a" stroke="#f8f6f1" stroke-width="1.5"/>
@@ -39,8 +39,8 @@
 <circle cx="244.0" cy="315.0" r="3.5" fill="#55607a" stroke="#f8f6f1" stroke-width="1.5"/>
 <circle cx="436.0" cy="299.8" r="3.5" fill="#55607a" stroke="#f8f6f1" stroke-width="1.5"/>
 <text x="448" y="303.8" font-size="13" fill="#14213d" >Voice Pipes <tspan font-weight="700">27%</tspan></text>
-<text x="448" y="184.4" font-size="13" fill="#14213d" >LiveKit <tspan font-weight="700">136%</tspan></text>
-<text x="448" y="167.4" font-size="13" fill="#14213d" >Pipecat <tspan font-weight="700">141%</tspan></text>
+<text x="448" y="198.9" font-size="13" fill="#14213d" >LiveKit <tspan font-weight="700">123%</tspan></text>
+<text x="448" y="179.2" font-size="13" fill="#14213d" >Pipecat <tspan font-weight="700">141%</tspan></text>
 <text x="448" y="115.3" font-size="13" fill="#14213d" >HF Speech-to-Speech <tspan font-weight="700">199%</tspan></text>
 <rect x="24" y="391" width="3" height="38" fill="#1f7a5c"/>
 <text x="36" y="404" font-size="13" fill="#55607a" >Framework container only, one process on two cores; 100% is one core. Lower is</text>

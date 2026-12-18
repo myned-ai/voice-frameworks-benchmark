@@ -46,11 +46,11 @@
 <rect x="450" y="228" width="68" height="24" rx="4" fill="#243152"/>
 <rect x="450" y="228" width="68.0" height="24" rx="4" fill="#7c88a6"/>
 <text x="484" y="245" font-size="14" fill="#f5f1e8" font-weight="700" text-anchor="middle">100%</text>
-<text x="484" y="266" font-size="11.5" fill="#b3bcd1" text-anchor="middle">2.4 s</text>
+<text x="484" y="266" font-size="11.5" fill="#b3bcd1" text-anchor="middle">1.9 s</text>
 <rect x="536" y="228" width="68" height="24" rx="4" fill="#243152"/>
-<rect x="536" y="228" width="28.4" height="24" rx="4" fill="#7c88a6"/>
-<text x="570" y="245" font-size="14" fill="#f5f1e8" font-weight="700" text-anchor="middle">42%</text>
-<text x="570" y="266" font-size="11.5" fill="#b3bcd1" text-anchor="middle">–</text>
+<rect x="536" y="228" width="68.0" height="24" rx="4" fill="#7c88a6"/>
+<text x="570" y="245" font-size="14" fill="#f5f1e8" font-weight="700" text-anchor="middle">100%</text>
+<text x="570" y="266" font-size="11.5" fill="#b3bcd1" text-anchor="middle">6.5 s</text>
 <rect x="24" y="272" width="592" height="1" fill="#2c3a5e"/>
 <text x="24" y="298" font-size="15" fill="#f5f1e8" >LiveKit</text>
 <text x="24" y="314" font-size="11.5" fill="#b3bcd1" >4 processes, 4 cores</text>

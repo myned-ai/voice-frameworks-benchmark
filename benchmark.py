@@ -341,8 +341,13 @@ class ComposeRuntime:
                     print(json.dumps({"framework": target["name"], "t": at, "service": service, "mem_bytes": memory,
                                       "cpu_percent": cpu, "in_turn": in_turn}), file=file)
             self.sampler = None
-        # A failed stop would let the next target compete for resources. End the run in that case.
         command = compose_command(compose, self.args.config, self.project)
+        # Another target on the same service replaces this container, and its log with it. Save the log first.
+        try:
+            docker(command + ["logs", "--no-color", "--tail", "2000", compose["service"]], self.log, timeout=30)
+        except (OSError, subprocess.SubprocessError) as exc:
+            print(f"Could not save the log of {compose['service']}: {exc}", file=self.log, flush=True)
+        # A failed stop would let the next target compete for resources. End the run in that case.
         docker(command + ["stop", compose["service"], *compose.get("stop_with", [])], self.log, timeout=90)
 
     def in_turn(self, value):

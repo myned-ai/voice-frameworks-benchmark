@@ -84,8 +84,9 @@ class LaneTests(unittest.TestCase):
                 self.assertEqual(len(list(make_schedule(sorted(picked), list(range(200)), count, 42, partition=True))), count, name)
         self.assertEqual(chosen, {"livekit-195", "livekit-195-early-start", "livekit-195-vad-endpointing",
                                   "livekit-195-500ms-interruption", "livekit-195-defaults", "livekit-195-model-per-session",
-                                  "livekit-191-control", "livekit-191-500ms-interruption-control", "voice-pipes-bargein",
+                                  "livekit-191-control", "livekit-191-500ms-interruption-control", "livekit", "voice-pipes-bargein",
                                   "voice-pipes-defaults"})
+        self.assertTrue(all("-two-" in name for name, *_ in jobs[:3]))  # the session split is read from these first
         # The published plan is untouched: it never selects a 1.9.5 target.
         self.assertFalse([name for name, _, _, arguments in lanes.plan() if any("livekit-195" in a for a in arguments)])
 

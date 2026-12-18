@@ -50,6 +50,7 @@ PROMPT = "Answer the question in one short, complete sentence."
 
 loaded_vad = None  # LIVEKIT_SHARED_VAD=1: the VAD whose model the sessions of this process share
 options_logged = False  # LIVEKIT_REPORT_EARLY_START=1: the early-start options LiveKit resolved, logged once
+report_tasks = set()  # early-start reports in flight
 
 
 def load_vad():
@@ -68,6 +69,12 @@ def load_vad():
         loaded_vad = vad
         return silero.VAD(session=vad._onnx_session, opts=dataclasses.replace(vad._opts))
     return vad
+
+
+if SHARED_VAD and not DEFAULTS:
+    # Loaded when the server process starts, before it reports ready, as LiveKit's prewarm does and as the published
+    # tests with real models did. Time to ready and memory at rest then include the model.
+    load_vad()
 
 
 app = FastAPI()
@@ -334,7 +341,9 @@ class BenchmarkAgent(Agent):
             if early is None:
                 send_later(self.ws.send_json({"type": "early_start", "waiting": False, "used": False}))
             else:
-                asyncio.get_running_loop().create_task(report_early_start(self.ws, early.speech_handle))
+                task = asyncio.get_running_loop().create_task(report_early_start(self.ws, early.speech_handle))
+                report_tasks.add(task)
+                task.add_done_callback(report_tasks.discard)
 
 
 @app.get("/health")

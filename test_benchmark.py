@@ -319,10 +319,14 @@ class BenchmarkTests(unittest.TestCase):
         output_pcm('{"type": "transcript", "text": "hello"}', "pcm-websocket", timeline)
         self.assertEqual(timeline["transcript"], "hello")
         output_pcm('{"type": "transcript", "text": "world", "item_id": "2"}', "pcm-websocket", timeline)
-        self.assertNotIn("early_start", timeline)  # only the LiveKit shim sends it, and only when asked to
+        self.assertNotIn("early", timeline)  # only the LiveKit shim sends it, and only when asked to
         output_pcm('{"type": "early_start", "waiting": true, "used": false}', "pcm-websocket", timeline)
-        output_pcm('{"type": "early_start", "waiting": true, "used": true}', "pcm-websocket", timeline)
-        self.assertEqual(timeline["early_start"], [{"waiting": True, "used": False}, {"waiting": True, "used": True}])
+        self.assertEqual(timeline["early"], (True, False))
+        rows = [{"framework": "A", "warmup": False, "status": "ok", "clip_id": str(n), "audible_ms": 900.0, "early_start": events}
+                for n, events in enumerate(([[500.0, True, True]], [[400.0, True, False], [2000.0, False, False]], [[450.0, False, False]]))]
+        early = summary(rows + [{"framework": "A", "warmup": False, "status": "ok", "clip_id": "x"}], [{"name": "A"}])["A"]["early_start"]
+        # Counted: the last report before the reply was heard. The second turn committed again after it.
+        self.assertEqual((early["turns_reported"], early["waiting"], early["used"], early["several_reports"]), (3, 2, 1, 1))
         self.assertEqual(timeline["transcript_events"], [{"text": "hello"}, {"text": "world", "item_id": "2"}])
 
     def test_premature_audible_and_early_silent_pcm_have_distinct_outcomes(self):

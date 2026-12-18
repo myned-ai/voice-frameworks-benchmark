@@ -150,22 +150,26 @@ def plan():
 
 def plan_followup():
     """The follow-up run (CHANGELOG.md, 0.2.0): every LiveKit test on livekit-agents 1.9.5. LiveKit 1.9.1 with the
-    published settings and Voice Pipes run in the same jobs as controls, wherever the published job had them; the
-    tests of simultaneous conversations have no control. The other frameworks are not run."""
+    published settings and Voice Pipes run in the same jobs as controls: in every test with real models, and in the
+    first pass of the one- and two-process tests of simultaneous conversations. The other frameworks are not run."""
     full = "--full-reply"
     new, old, control = "livekit-195", "livekit-191-control", "voice-pipes-bargein"
     levels = ("--levels", "1,8,16,32,48,64", "--turns-per-caller", "4", "--passes", str(PASSES))
     soak = ("--levels", "8", "--turns-per-caller", "265", "--passes", "1")
     # The one-hour test and one pass of one process also with a model per session, as published, so the effect of
     # the version can be told from the effect of sharing the model.
-    jobs = [concurrency(f"soak-{name}", *soak, frameworks=(name,)) for name in (new, f"{new}-model-per-session")]
+    # In the first pass the published LiveKit 1.9.1 server ("livekit") and Voice Pipes run in the same jobs, so the new
+    # numbers can be set beside numbers from the same machine and day.
+    first = (new, f"{new}-model-per-session", "livekit", control)
+    # The two-process jobs lead the queue: the split of sessions between the processes is read from them.
+    jobs = [concurrency(f"two-p{number}", *levels, "--only-pass", str(number), "--only-levels", "8,16,32,48,64",
+                        env={"FW_PROCESSES": "2"}, frameworks=(new, "livekit") if number == 1 else (new,))
+            for number in range(1, PASSES + 1)]
+    jobs += [concurrency(f"soak-{name}", *soak, frameworks=(name,)) for name in (new, f"{new}-model-per-session")]
     for number in range(1, PASSES + 1):
-        both = (new, f"{new}-model-per-session") if number == 1 else (new,)
         for label, part in (("low", "1"), ("mid", "8,16"), ("high", "32,48,64")):
             jobs.append(concurrency(f"one-p{number}-{label}", *levels, "--only-pass", str(number), "--only-levels", part,
-                                    frameworks=both))
-        jobs.append(concurrency(f"two-p{number}", *levels, "--only-pass", str(number), "--only-levels", "8,16,32,48,64",
-                                env={"FW_PROCESSES": "2"}, frameworks=(new,)))
+                                    frameworks=first if number == 1 else (new,)))
         jobs.append(concurrency(f"four-p{number}", *levels, "--only-pass", str(number), "--only-levels", "32,48,64",
                                 env={"FW_PROCESSES": "4", "FW_CPUS": "4"}, frameworks=(new,), kind="simulated4"))
     jobs += rounds("questions", "sets/rab/clips", 10,

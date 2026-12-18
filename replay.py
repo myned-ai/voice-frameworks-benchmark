@@ -165,8 +165,7 @@ def output_pcm(message, protocol, timeline):
         if event.get("type") == "early_start":
             # LiveKit shim with LIVEKIT_REPORT_EARLY_START=1, once per commit: was an early reply waiting when
             # LiveKit ended the turn, and did LiveKit use it instead of generating a new one.
-            timeline.setdefault("early_start", []).append(
-                {"waiting": bool(event.get("waiting")), "used": bool(event.get("used"))})
+            timeline["early"] = (bool(event.get("waiting")), bool(event.get("used")))
     elif protocol == "hf-s2s":
         if event.get("type") == "error":
             raise RuntimeError(str(event.get("error")))
@@ -256,6 +255,8 @@ async def receive_audio(socket, args, timeline, recording, audible, keep_listeni
             timeline.setdefault("signal_events", []).append((at, signal))
         if mark := timeline.pop("mark", None):
             timeline.setdefault("endpoint_events", []).append((at, mark))
+        if early := timeline.pop("early", None):
+            timeline.setdefault("early_start_events", []).append((at, *early))
         if not pcm:
             continue
         timeline.setdefault("first_pcm", at)
@@ -430,6 +431,9 @@ async def measure(clip, args, reply_path=None, interruption=None):
             row["endpoint_events"] = [[round((at - speech_end) * 1000, 3), kind] for at, kind in timeline["endpoint_events"]]
         if "signal_events" in timeline:
             row["signal_events"] = [[round((at - speech_end) * 1000, 3), kind] for at, kind in timeline["signal_events"]]
+        if "early_start_events" in timeline:
+            row["early_start"] = [[round((at - speech_end) * 1000, 3), waiting, used]
+                                  for at, waiting, used in timeline["early_start_events"]]
     if interruption is None:
         # Voice Pipes sends one user message per committed turn, but no new state when a turn replaces one that has not
         # been heard yet. The others send one endpoint mark per commit.
@@ -445,7 +449,7 @@ async def measure(clip, args, reply_path=None, interruption=None):
             timeline["transcript"] = events[cut - 1]["text"]
         else:
             timeline.pop("transcript", None)
-    for field in ("transcript", "transcript_events", "assistant_first_fragment", "speech_frames_late", "early_start"):
+    for field in ("transcript", "transcript_events", "assistant_first_fragment", "speech_frames_late"):
         if field in timeline:
             row[field] = timeline[field]
     if recording:

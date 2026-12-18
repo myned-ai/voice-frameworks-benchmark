@@ -150,6 +150,8 @@ def charts(run, summary):
     except ImportError:
         return []
     frameworks = sorted({item["framework"] for item in summary})
+    short = [framework.split(" (")[0] for framework in frameworks]
+    labels = {framework: name if short.count(name) == 1 else framework for framework, name in zip(frameworks, short)}
     panels = [("ok_turns_per_s", "Completed ok turns/s", lambda v: v),
               ("onset_p50", "Audible onset p50 (ms)", lambda v: v),
               ("framework_cpu_percent", "Framework CPU (% of one core)", lambda v: v),
@@ -165,7 +167,7 @@ def charts(run, summary):
                 if value is not None:
                     points.append((item["level"], transform(value)))
             if points:
-                axis.plot(*zip(*points), marker="o", color=color, label=framework.split(" (")[0])
+                axis.plot(*zip(*points), marker="o", color=color, label=labels[framework])
         axis.set_xscale("log", base=2)
         levels = sorted({item["level"] for item in summary})
         axis.set_xticks(levels, [str(level) for level in levels])

@@ -18,6 +18,7 @@ import json
 import math
 import multiprocessing as mp
 import os
+import platform
 import random
 import statistics
 import struct
@@ -584,7 +585,11 @@ def main():
     clips = replay.load_clips(args.manifest)
     warmups = replay.load_clips(args.warmup_manifest)
     args.output.mkdir(parents=True, exist_ok=False)
-    meta = {"started_utc": datetime.now(timezone.utc).isoformat(), "options": {k: str(v) for k, v in vars(args).items()},
+    cpuinfo = Path("/proc/cpuinfo")
+    cpu = next((line.split(":", 1)[1].strip() for line in cpuinfo.read_text(encoding="utf-8").splitlines()
+                if line.startswith("model name")), None) if cpuinfo.is_file() else None
+    meta = {"started_utc": datetime.now(timezone.utc).isoformat(), "host": platform.platform(), "cpu_model": cpu,
+            "options": {k: str(v) for k, v in vars(args).items()},
             "targets": targets, "levels": levels, "compose_files": COMPOSE_FILES, "argv": sys.argv}
     (args.output / "run.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     compose = None

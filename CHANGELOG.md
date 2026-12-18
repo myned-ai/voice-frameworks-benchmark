@@ -1,6 +1,6 @@
 # Change log
 
-The last number changes for corrections to text that leave every measured number as it was. The middle number changes when settings change or tests are run again, so that published numbers change. Only those versions are tagged as releases.
+A new version is released when settings change or tests are run again, so that published numbers change. Each release is a git tag. Corrections to text that leave every measured number as it was are listed under the next release.
 
 ## 0.2.0 (planned, not yet run)
 
@@ -23,9 +23,9 @@ Rules fixed before the run:
 - **Controls.** If the median reply time of a control (Voice Pipes on questions, other speakers and pauses; LiveKit 1.9.1 on questions) is more than 50 ms from its published value, LiveKit's published reply times stay in the main tables and the new ones go in a table beside them with the same-day Voice Pipes numbers.
 - Results are published whichever way they move.
 
-## 0.1.1 (2026-12-18)
+Corrections:
 
-- Correction: the peak memory of the questions test is not a per-call figure. It is the highest of ten processes, each of which served about 22 sessions one after another. No number changed.
+- 2026-12-18: the peak memory of the questions test is not a per-call figure. It is the highest of ten processes, each of which served about 22 sessions one after another. No number changed.
 
 ## 0.1.0 (2026-12-17)
 

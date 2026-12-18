@@ -23,6 +23,12 @@ Rules fixed before the run:
 - **Turn detection.** LiveKit's own turn rule replaces our detector in LiveKit's rows of the questions, other speakers and pauses tables if it hears at least as many of the 186 questions as our detector, minus two, and has at least as many of the 137 pauses "heard, and not answered early", minus two (the `ok` counts of the questions and pauses reports; the other speakers test is not part of the rule). The rows are then marked as a different turn rule from the other three frameworks, and the other tests keep our detector. Otherwise ours stays everywhere. Both are published.
 - **Session split.** Read from the two-process jobs at 32 conversations: the smaller process's sessions summed over the three passes, out of 96. Under 35%, the split counts as uneven; the two-process rows of LiveKit, published and new, are then marked as such, and a test with an even split, for LiveKit and Pipecat alike, goes to a later version. The split is reported either way.
 - **Controls.** If the median reply time (`audible_ms`) of a control on the questions, other speakers or pauses (Voice Pipes, or LiveKit 1.9.1) is more than 50 ms from its published value (the median over heard turns in the published report; for the LiveKit control, the published LiveKit row), then for that test LiveKit's published reply times stay in the main table and the new ones go in a table beside it with the same-day Voice Pipes numbers. Each test is judged on its own. If a test's controls pass, Voice Pipes keeps its published numbers in the main table; the differences between LiveKit and Voice Pipes use the same-day turns, and the same-day Voice Pipes median is shown wherever the two are ranked. The controls on the interruptions, backchannels and default-settings tests are reported and not part of this rule.
+
+Clarified on 2026-12-18 while the run was in progress, before any result of the tests with real models was read:
+
+- In the turn detection rule, "our detector" is the LiveKit 1.9.5 row with our detector from the same run, not the published 1.9.1 row.
+- If a test's controls fail, LiveKit's whole published row stays in the main table for that test, outcome counts included, and the whole new row goes in the table beside it. Reply times and counts from different runs are not mixed in one row.
+- In the tests of simultaneous conversations, 1.9.5 is compared with its controls on the first pass only, the one they share.
 - Results are published whichever way they move.
 
 Corrections:

@@ -87,7 +87,7 @@ async def configure(socket, args):
         ready = json.loads(await socket.recv())
         if ready.get("type") != "ready" or ready.get("input_rate") != INPUT_RATE or ready.get("output_rate") != args.output_rate:
             raise RuntimeError(f"Unexpected PCM WebSocket handshake: {ready}")
-        return
+        return ready.get("pid")  # the server process, where the shim reports it
     if args.protocol == "hf-s2s":
         first = json.loads(await socket.recv())
         if first.get("type") != "session.created":
@@ -162,6 +162,11 @@ def output_pcm(message, protocol, timeline):
         if event.get("type") == "interrupted":
             # Forwarded by the Pipecat (InterruptionFrame) and LiveKit (AudioOutput.clear_buffer) shims.
             timeline["signal"] = "interrupted"
+        if event.get("type") == "early_start":
+            # LiveKit shim with LIVEKIT_REPORT_EARLY_START=1, once per commit: was an early reply waiting when
+            # LiveKit ended the turn, and did LiveKit use it instead of generating a new one.
+            timeline.setdefault("early_start", []).append(
+                {"waiting": bool(event.get("waiting")), "used": bool(event.get("used"))})
     elif protocol == "hf-s2s":
         if event.get("type") == "error":
             raise RuntimeError(str(event.get("error")))
@@ -311,15 +316,16 @@ async def barge_in(timeline, args):
     while "barge_in_start" not in timeline:
         await asyncio.sleep(FRAME_SECONDS / 4)
     start = timeline["barge_in_start"]
+    quiet_gap = getattr(args, "quiet_gap", QUIET_GAP_S)
     signal = None
     while True:
         now = loop.time()
         if signal is None:
             signal = next((event for event in timeline.get("signal_events", []) if event[0] >= start), None)
             # A server that paces audio in real time is never more than a frame ahead, so allow a short gap.
-            playing = signal is not None and signal[0] < playback_end(timeline, args) + QUIET_GAP_S
-        # After the signal, keep counting leftover audio until QUIET_GAP_S passes without an audible window.
-        if signal and now - max(timeline.get("last_audible", start), signal[0]) >= QUIET_GAP_S:
+            playing = signal is not None and signal[0] < playback_end(timeline, args) + quiet_gap
+        # After the signal, keep counting leftover audio until quiet_gap passes without an audible window.
+        if signal and now - max(timeline.get("last_audible", start), signal[0]) >= quiet_gap:
             break
         if now - start >= args.barge_in_timeout:
             break
@@ -439,7 +445,7 @@ async def measure(clip, args, reply_path=None, interruption=None):
             timeline["transcript"] = events[cut - 1]["text"]
         else:
             timeline.pop("transcript", None)
-    for field in ("transcript", "transcript_events", "assistant_first_fragment", "speech_frames_late"):
+    for field in ("transcript", "transcript_events", "assistant_first_fragment", "speech_frames_late", "early_start"):
         if field in timeline:
             row[field] = timeline[field]
     if recording:

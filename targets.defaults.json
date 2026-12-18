@@ -61,6 +61,25 @@
       }
     },
     {
+      "id": "livekit-195-defaults",
+      "name": "LiveKit Agents 1.9.5 defaults",
+      "protocol": "pcm-websocket",
+      "url": "ws://127.0.0.1:8821/ws",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "livekit-195",
+        "service": "livekit-195",
+        "adapters": [
+          "speech-api"
+        ]
+      },
+      "excluded": "the follow-up run on livekit-agents 1.9.5 (CHANGELOG.md, 0.2.0); select it with --framework livekit-195-defaults",
+      "env": {
+        "FRAMEWORK_DEFAULTS": "1"
+      }
+    },
+    {
       "id": "voice-pipes-defaults",
       "name": "Voice Pipes defaults + early cancel",
       "ref": "myned-ai/voice-pipes, 0.5.0 + unreleased commits; the commit is VOICE_PIPES_REF of this service in compose.yaml",

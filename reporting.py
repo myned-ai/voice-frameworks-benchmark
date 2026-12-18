@@ -189,6 +189,13 @@ def summary(rows, targets, seed=42, threshold=COVERAGE_THRESHOLD):
                 results[name]["metrics"][metric] = {**distribution(values), "mean_ci95": clip_bootstrap(ok, metric, seed)}
         if any("barge_in_status" in row for row in measured):
             results[name]["barge_in"] = barge_in_summary(measured)
+        if reported := [row["early_start"] for row in measured if row.get("early_start")]:
+            # The last commit of a turn is the one answered. Turns with several commits are counted beside it.
+            results[name]["early_start"] = {
+                "turns_reported": len(reported), "waiting": sum(events[-1]["waiting"] for events in reported),
+                "used": sum(events[-1]["used"] for events in reported),
+                "several_reports": sum(len(events) > 1 for events in reported),
+            }
     return results
 
 
@@ -312,6 +319,19 @@ def write_reports(output, results, paired=(), footprint=None, threshold=COVERAGE
             f"| {name} | {counts['ok']} | {rate_interval(result['ok_ci95'])} | {counts['fragment']} | {counts['premature']} | {counts['error']} | "
             f"{result['pre_boundary_pcm']} | {result['early_commits']} | {result['several_commits']} | {result['ok_within_2s']} / {result['attempts']} |"
         )
+    if any("early_start" in result for result in results.values()):
+        table += [
+            "", "## Early start", "",
+            "From LiveKit's state when it ended the turn, for the last commit of each turn. Waiting: an early reply had "
+            "been started and was still pending. Used: LiveKit took that reply instead of generating a new one. An early "
+            "reply that was started and cancelled before the turn ended is not counted.", "",
+            "| Framework | Turns reported / attempted | Early reply waiting | Early reply used | Turns with several commits |",
+            "| --- | ---: | ---: | ---: | ---: |",
+        ]
+        for name, result in results.items():
+            if early := result.get("early_start"):
+                table.append(f"| {name} | {early['turns_reported']} / {result['attempts']} | {early['waiting']} | "
+                             f"{early['used']} | {early['several_reports']} |")
     if paired:
         table += [
             "", "## Paired differences in audible onset", "",

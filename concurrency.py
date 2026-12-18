@@ -17,6 +17,7 @@ import asyncio
 import json
 import math
 import multiprocessing as mp
+import os
 import random
 import statistics
 import struct
@@ -220,7 +221,9 @@ async def caller(spec, opts, clips):
     try:
         session_info["connect_t"] = loop.time()
         async with replay.connect(opts.url, compression=None, open_timeout=opts.timeout, max_size=None) as socket:
-            await asyncio.wait_for(replay.configure(socket, opts), opts.timeout)
+            server_pid = await asyncio.wait_for(replay.configure(socket, opts), opts.timeout)
+            if server_pid is not None:
+                session_info["server_pid"] = server_pid
             session_info["ready_t"] = loop.time()
             await asyncio.sleep(opts.session_settle)
             session = Session(socket, opts)
@@ -382,6 +385,11 @@ def analyze_block(rows, sessions, samples, framework_service, adapter, threshold
               "session_max_send_lag_ms": max((s.get("max_send_lag_ms", 0) for s in sessions), default=None),
               "late_speech_frames": sum(row.get("speech_frames_late", 0) for row in measured),
               "session_errors": [s["error"] for s in sessions if s.get("error")]}
+    pids = [s["server_pid"] for s in sessions if "server_pid" in s]
+    if pids:
+        # Sessions each server process accepted, most first (shims that report their process id).
+        result["sessions_per_process"] = sorted((pids.count(pid) for pid in set(pids)), reverse=True)
+        result["sessions_per_process"] += [0] * (int(os.environ.get("FW_PROCESSES", "1")) - len(set(pids)))
     if window:
         start, end = window
         result["window_s"] = round(end - start, 2)

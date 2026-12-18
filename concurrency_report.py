@@ -81,6 +81,8 @@ def summarize(run):
             "sim_requests": dict(sims),
             "start_s": mean(block.get("start_s") for block in items),
         })
+        if split := [a["sessions_per_process"] for a in analyses if "sessions_per_process" in a]:
+            summary[-1]["sessions_per_process"] = split
     return meta, summary
 
 
@@ -201,6 +203,14 @@ def write(run):
         "## Detail", "",
         *detail(summary), "",
     ]
+    split = [item for item in summary if item.get("sessions_per_process")]
+    if split:
+        lines += ["## Sessions per server process", "",
+                  "Sessions each server process accepted, most first, one list per pass.", ""]
+        lines += [f"- {item['framework']}, {item['level']} sessions: "
+                  + "; ".join(" / ".join(str(count) for count in counts) for counts in item["sessions_per_process"])
+                  for item in split]
+        lines.append("")
     errors = [(item["framework"], item["level"], error) for item in summary
               for error in item["session_errors"] + item["startup_errors"]]
     if errors:

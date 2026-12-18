@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 import lanes
-from benchmark import load_targets
+from benchmark import load_targets, make_schedule
 
 HERE = Path(__file__).resolve().parent
 
@@ -52,7 +52,7 @@ class LaneTests(unittest.TestCase):
             text = lanes.lane_targets((HERE / name).read_text(encoding="utf-8"), 3)
             config = json.loads(text)
             ports |= {url.split(":")[2].split("/")[0] for url in (config["llm_warmup_url"], *(t["url"] for t in config["targets"]))}
-        self.assertEqual(ports, {"11089", "11765", "11800", "11802", "11803", "11810", "11820"})
+        self.assertEqual(ports, {"11089", "11765", "11800", "11802", "11803", "11810", "11820", "11821"})
 
     def test_plan_names_existing_targets_and_covers_every_round_pass_and_level_once(self):
         jobs = lanes.plan()
@@ -67,6 +67,27 @@ class LaneTests(unittest.TestCase):
         levels = [(arguments[arguments.index("--only-pass") + 1], level) for name, _, _, arguments in jobs if "-one-" in name
                   for level in arguments[arguments.index("--only-levels") + 1].split(",")]
         self.assertCountEqual(levels, [(str(n), str(level)) for n in (1, 2, 3) for level in (1, 8, 16, 32, 48, 64)])
+
+    def test_followup_plan_runs_only_livekit_and_the_voice_pipes_control(self):
+        jobs = lanes.plan_followup()
+        self.assertEqual(len({name for name, *_ in jobs}), len(jobs))
+        chosen = set()
+        for name, _, _, arguments in jobs:
+            config = arguments[arguments.index("--config") + 1] if "--config" in arguments else "targets.matched.json"
+            known = {target["id"] for target in load_targets(HERE / config)}
+            picked = {arguments[i + 1] for i, value in enumerate(arguments) if value == "--framework"}
+            self.assertLessEqual(picked, known, name)
+            chosen |= picked
+            if "--rounds" in arguments:
+                # Every job must build its schedule: the order of the targets is balanced only for some round counts.
+                count = int(arguments[arguments.index("--rounds") + 1])
+                self.assertEqual(len(list(make_schedule(sorted(picked), list(range(200)), count, 42, partition=True))), count, name)
+        self.assertEqual(chosen, {"livekit-195", "livekit-195-early-start", "livekit-195-vad-endpointing",
+                                  "livekit-195-500ms-interruption", "livekit-195-defaults", "livekit-195-model-per-session",
+                                  "livekit-191-control", "livekit-191-500ms-interruption-control", "voice-pipes-bargein",
+                                  "voice-pipes-defaults"})
+        # The published plan is untouched: it never selects a 1.9.5 target.
+        self.assertFalse([name for name, _, _, arguments in lanes.plan() if any("livekit-195" in a for a in arguments)])
 
     def test_memory_over_time_compares_the_first_and_last_minutes_under_load(self):
         block = {"sessions": [{"ready_t": 0, "close_t": 3600}, {"ready_t": 10, "close_t": 3590}],

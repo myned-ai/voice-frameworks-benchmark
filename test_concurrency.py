@@ -53,6 +53,11 @@ class AnalysisTests(unittest.TestCase):
         ]
         self.assertEqual(concurrency.loaded_window(rows), (8, 25))
 
+    def test_sessions_per_process_only_where_the_server_reports_its_process(self):
+        sessions = [{"server_pid": 7}, {"server_pid": 9}, {"server_pid": 7}]
+        self.assertEqual(concurrency.analyze_block([], sessions, [], "livekit", None, 0.7)["sessions_per_process"], [2, 1])
+        self.assertNotIn("sessions_per_process", concurrency.analyze_block([], [{}, {}], [], "pipecat", None, 0.7))
+
 
 @unittest.skipUnless((FIXTURES / "clips.aligned.json").is_file(), "human fixtures not present")
 class SimulatedSttTests(unittest.TestCase):

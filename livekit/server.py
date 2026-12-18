@@ -1,6 +1,7 @@
 """LiveKit AgentSession pipeline with benchmark PCM input and output."""
 
 import asyncio
+import dataclasses
 import os
 import time
 
@@ -31,17 +32,42 @@ TRANSCRIPT_RULE = os.environ.get("LIVEKIT_TURN", "transcript") == "transcript"
 # Speech needed to interrupt a reply: 60 ms like the other three (Voice Pipes: three 20 ms chunks). LiveKit's default
 # is 500 ms; with it, an answer started in a pause was heard before the caller could stop it.
 MIN_INTERRUPTION_S = int(os.environ.get("LIVEKIT_MIN_INTERRUPTION_MS", "60")) / 1000
+# LiveKit's max_speech_duration: seconds from the start of the latest speech segment to its final transcript, beyond
+# which LiveKit skips the early start. Unset: LiveKit's own value (10 s).
+MAX_SPEECH_S = os.environ.get("LIVEKIT_MAX_SPEECH_S")
+# 1: one Silero model per process and one VAD object per session on it, as LiveKit's prewarm gives.
+# 0: one model per session, as in the published tests of simultaneous conversations. The published tests with real
+# models, one conversation at a time, loaded one model per process and shared one VAD object.
+SHARED_VAD = os.environ.get("LIVEKIT_SHARED_VAD", "0") == "1"
+# 1: tell the client, for every turn, whether an early reply was waiting when the turn was committed and
+# whether LiveKit used it.
+REPORT_EARLY_START = os.environ.get("LIVEKIT_REPORT_EARLY_START", "0") == "1"
+# 1: the handshake carries the server process id, so the concurrency report can count sessions per process.
+REPORT_PID = os.environ.get("LIVEKIT_REPORT_PID", "0") == "1"
 AUDIO_API = "http://speech-api:8080/v1"
 PROMPT = "Answer the question in one short, complete sentence."
 
 
+loaded_vad = None  # LIVEKIT_SHARED_VAD=1: the VAD whose model the sessions of this process share
+options_logged = False  # LIVEKIT_REPORT_EARLY_START=1: the early-start options LiveKit resolved, logged once
+
+
 def load_vad():
-    # One per session, as LiveKit's one-process-per-job workers have. A VAD shared by the sessions of one process
-    # sends each session the metrics of all the others, and AgentSession keeps every one until it closes.
-    return silero.VAD.load(
+    # One VAD object per session, as LiveKit's one-process-per-job workers have. A VAD object shared by the sessions
+    # of one process sends each session the metrics of all the others, and AgentSession keeps every one until it
+    # closes. With LIVEKIT_SHARED_VAD=1 the objects share one loaded model, the part that LiveKit's prewarm shares;
+    # each still has its own options, streams and metrics.
+    global loaded_vad
+    if SHARED_VAD and loaded_vad is not None:
+        return silero.VAD(session=loaded_vad._onnx_session, opts=dataclasses.replace(loaded_vad._opts))
+    vad = silero.VAD.load(
         min_speech_duration=0.064, min_silence_duration=SILENCE_S,
         activation_threshold=0.5, deactivation_threshold=0.35, onnx_file_path="/models/silero_vad.onnx",
     )
+    if SHARED_VAD:
+        loaded_vad = vad
+        return silero.VAD(session=vad._onnx_session, opts=dataclasses.replace(vad._opts))
+    return vad
 
 
 app = FastAPI()
@@ -275,6 +301,18 @@ class PCMOutput(io.AudioOutput):
         self.audio = bytearray()
 
 
+async def report_early_start(ws, handle):
+    """Tell the client whether LiveKit used the early reply. LiveKit decides right after the turn-completed hook,
+    before this task first runs: it schedules the reply or cancels it. The loop only covers a decision that is
+    still open then."""
+    for _ in range(100):
+        await asyncio.sleep(0)
+        if handle.scheduled or handle.interrupted or handle.done():
+            break
+        await asyncio.sleep(0.01)
+    send_later(ws.send_json({"type": "early_start", "waiting": True, "used": handle.scheduled}))
+
+
 class BenchmarkAgent(Agent):
     def __init__(self, ws):
         super().__init__(instructions=PROMPT)
@@ -282,7 +320,21 @@ class BenchmarkAgent(Agent):
 
     async def on_user_turn_completed(self, turn_ctx, new_message):
         # The user turn is committed and the reply is about to be generated.
+        activity = self._activity
         await self.ws.send_json({"type": "turn_end"})
+        global options_logged
+        if REPORT_EARLY_START and not options_logged:
+            options_logged = True
+            print(f"early start options: {dict(activity.preemptive_generation_opts)}", flush=True)
+        if REPORT_EARLY_START and activity.preemptive_generation_opts["enabled"]:
+            # LiveKit decides after this hook whether the early reply answers the committed turn: it schedules
+            # that reply, or cancels it and generates a new one. Read only; nothing here changes that decision.
+            # These are LiveKit internals: a version without them fails the turn here instead of reporting nothing.
+            early = activity._preemptive_generation
+            if early is None:
+                send_later(self.ws.send_json({"type": "early_start", "waiting": False, "used": False}))
+            else:
+                asyncio.get_running_loop().create_task(report_early_start(self.ws, early.speech_handle))
 
 
 @app.get("/health")
@@ -316,7 +368,10 @@ async def websocket(ws: WebSocket):
             "endpointing": {"mode": "fixed", "min_delay": delay, "max_delay": delay},
             "interruption": {"mode": "vad", "min_duration": MIN_INTERRUPTION_S},
             # LiveKit's own default is on.
-            "preemptive_generation": {"enabled": os.environ.get("LIVEKIT_PREEMPTIVE", "0") == "1"},
+            "preemptive_generation": {
+                "enabled": os.environ.get("LIVEKIT_PREEMPTIVE", "0") == "1",
+                **({"max_speech_duration": float(MAX_SPEECH_S)} if MAX_SPEECH_S else {}),
+            },
         },
     }
 
@@ -351,7 +406,8 @@ async def websocket(ws: WebSocket):
     session.output.audio = output
     try:
         await session.start(BenchmarkAgent(ws), record=False)
-        await ws.send_json({"type": "ready", "input_rate": RATE, "output_rate": RATE})
+        await ws.send_json({"type": "ready", "input_rate": RATE, "output_rate": RATE,
+                            **({"pid": os.getpid()} if REPORT_PID else {})})
         await disconnected.wait()
     finally:
         await session.aclose()

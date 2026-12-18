@@ -148,6 +148,47 @@ def plan():
     return jobs
 
 
+def plan_followup():
+    """The follow-up run (CHANGELOG.md, 0.2.0): every LiveKit test on livekit-agents 1.9.5. LiveKit 1.9.1 with the
+    published settings and Voice Pipes run in the same jobs as controls, wherever the published job had them; the
+    tests of simultaneous conversations have no control. The other frameworks are not run."""
+    full = "--full-reply"
+    new, old, control = "livekit-195", "livekit-191-control", "voice-pipes-bargein"
+    levels = ("--levels", "1,8,16,32,48,64", "--turns-per-caller", "4", "--passes", str(PASSES))
+    soak = ("--levels", "8", "--turns-per-caller", "265", "--passes", "1")
+    # The one-hour test and one pass of one process also with a model per session, as published, so the effect of
+    # the version can be told from the effect of sharing the model.
+    jobs = [concurrency(f"soak-{name}", *soak, frameworks=(name,)) for name in (new, f"{new}-model-per-session")]
+    for number in range(1, PASSES + 1):
+        both = (new, f"{new}-model-per-session") if number == 1 else (new,)
+        for label, part in (("low", "1"), ("mid", "8,16"), ("high", "32,48,64")):
+            jobs.append(concurrency(f"one-p{number}-{label}", *levels, "--only-pass", str(number), "--only-levels", part,
+                                    frameworks=both))
+        jobs.append(concurrency(f"two-p{number}", *levels, "--only-pass", str(number), "--only-levels", "8,16,32,48,64",
+                                env={"FW_PROCESSES": "2"}, frameworks=(new,)))
+        jobs.append(concurrency(f"four-p{number}", *levels, "--only-pass", str(number), "--only-levels", "32,48,64",
+                                env={"FW_PROCESSES": "4", "FW_CPUS": "4"}, frameworks=(new,), kind="simulated4"))
+    jobs += rounds("questions", "sets/rab/clips", 10,
+                   (new, f"{new}-early-start", f"{new}-vad-endpointing", old, control), full)
+    jobs += rounds("defaults-questions", "sets/rab/clips", 8, (f"{new}-defaults", "voice-pipes-defaults"), full,
+                   config="targets.defaults.json")
+    jobs += rounds("commoneval", "sets/commoneval/clips", 8, (new, f"{new}-vad-endpointing", old, control), full)
+    jobs += rounds("pauses", "sets/pauses/clips", 8, (new, f"{new}-vad-endpointing", old, control), full)
+    jobs += rounds("defaults-pauses", "sets/pauses/clips", 8, (f"{new}-defaults", "voice-pipes-defaults"), full,
+                   config="targets.defaults.json")
+    for test in ("interruptions", "backchannels"):
+        jobs += rounds(test, "human-questions/clips.aligned", 10,
+                       (new, f"{new}-500ms-interruption", old, "livekit-191-500ms-interruption-control", control),
+                       "--barge-in-manifest", f"runs/sets/{test}/clips.json")
+    # The published follow-up on backchannels: the client keeps listening for 3.5 s after the stop signal.
+    jobs += rounds("backchannels-long", "human-questions/clips.aligned", 10, (new,),
+                   "--barge-in-manifest", "runs/sets/backchannels/clips.json", "--barge-in-timeout", "8", "--quiet-gap", "3.5")
+    return jobs
+
+
+PLANS = {"main": plan, "followup": plan_followup}
+
+
 def launch(folder, cpus, arguments, log, env=None):
     command = ["taskset", "-c", cpus["client"], sys.executable, *arguments]
     return subprocess.Popen(command, cwd=folder, stdout=log.open("w"), stderr=subprocess.STDOUT, start_new_session=True,
@@ -189,16 +230,17 @@ def work(root, jobs, count, stagger=5):
     return {name: result["exit"] for name, result in results.items()}
 
 
-def save_source(root):
-    """The commit of the benchmark and whether files differ from it."""
+def save_source(root, name="main"):
+    """The commit of the benchmark, whether files differ from it, and the plan when it is not the published one."""
     git = lambda *command: subprocess.check_output(["git", "-C", str(HERE), *command], text=True).strip()  # noqa: E731
     root.mkdir(parents=True, exist_ok=True)
     (root / "source.json").write_text(json.dumps(
-        {"commit": git("rev-parse", "HEAD"), "changed_files": git("status", "--porcelain", ".").splitlines()}, indent=2), encoding="utf-8")
+        {"commit": git("rev-parse", "HEAD"), "changed_files": git("status", "--porcelain", ".").splitlines(),
+         **({"plan": name} if name != "main" else {})}, indent=2), encoding="utf-8")
 
 
-def run(root, count, only):
-    save_source(root)
+def run(root, count, only, plan=plan, name="main"):
+    save_source(root, name)
     jobs = [job for job in plan() if not only or re.search(only, job[0])]
     codes = {}
     try:
@@ -243,7 +285,11 @@ def memory_over_time(block, service, minutes=5):
             "peak_bytes": max(memory for _, memory in loaded), "minutes": (closed - ready) / 60}
 
 
-def merge(root):
+def merge(root, plan=plan, name="main"):
+    source = root / "source.json"
+    ran = json.loads(source.read_text(encoding="utf-8")).get("plan", "main") if source.exists() else name
+    if ran != name:
+        raise SystemExit(f"{root} was run with --plan {ran}; merge it with the same plan")
     import concurrency_report
     import reporting
 
@@ -294,12 +340,14 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--lanes", type=int, default=8)
     parser.add_argument("--only", help="Run only the jobs whose name matches this regular expression")
+    parser.add_argument("--plan", choices=tuple(PLANS), default="main",
+                        help="main: the published run. followup: LiveKit Agents 1.9.5 with same-day controls")
     args = parser.parse_args()
     signal.signal(signal.SIGINT, signal.default_int_handler)  # nohup in a script leaves SIGINT ignored in every lane
     root = args.output.resolve()
     if args.command == "merge":
-        return merge(root)
-    return run(root, args.lanes, args.only)
+        return merge(root, PLANS[args.plan], args.plan)
+    return run(root, args.lanes, args.only, PLANS[args.plan], args.plan)
 
 
 if __name__ == "__main__":

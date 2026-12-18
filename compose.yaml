@@ -91,6 +91,7 @@ services:
       LIVEKIT_TURN: ${LIVEKIT_TURN:-transcript}
       LIVEKIT_PREEMPTIVE: ${LIVEKIT_PREEMPTIVE:-0}
       LIVEKIT_MIN_INTERRUPTION_MS: ${LIVEKIT_MIN_INTERRUPTION_MS:-60}
+      LIVEKIT_SHARED_VAD: ${LIVEKIT_SHARED_VAD:-0}
     depends_on:
       speech-api: {condition: service_healthy}
       llm: {condition: service_healthy}
@@ -104,8 +105,41 @@ services:
       start_period: 2m
       start_interval: 500ms
 
+  # LiveKit Agents 1.9.5 with the settings of the follow-up run (CHANGELOG.md, 0.2.0). The livekit service above
+  # stays as published.
+  livekit-195:
+    profiles: [livekit-195]
+    image: voice-framework-comparison/livekit-195:local
+    build:
+      context: ./livekit
+      args:
+        LIVEKIT_VERSION: 1.9.5
+    environment:
+      FRAMEWORK_DEFAULTS: ${FRAMEWORK_DEFAULTS:-0}
+      LIVEKIT_MIN_DELAY_MS: ${LIVEKIT_MIN_DELAY_MS:-1100}
+      ENDPOINT_SILENCE_MS: ${ENDPOINT_SILENCE_MS:-600}
+      LIVEKIT_TURN: ${LIVEKIT_TURN:-transcript}
+      LIVEKIT_PREEMPTIVE: ${LIVEKIT_PREEMPTIVE:-0}
+      LIVEKIT_MIN_INTERRUPTION_MS: ${LIVEKIT_MIN_INTERRUPTION_MS:-60}
+      LIVEKIT_MAX_SPEECH_S: ${LIVEKIT_MAX_SPEECH_S:-}
+      LIVEKIT_SHARED_VAD: ${LIVEKIT_SHARED_VAD:-1}
+      LIVEKIT_REPORT_EARLY_START: ${LIVEKIT_REPORT_EARLY_START:-1}
+      LIVEKIT_REPORT_PID: ${LIVEKIT_REPORT_PID:-1}
+    depends_on:
+      speech-api: {condition: service_healthy}
+      llm: {condition: service_healthy}
+    ports: ["127.0.0.1:8821:8080"]
+    cpus: ${FW_CPUS:-2}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8080/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 2m
+      start_interval: 500ms
+
   speech-api:
-    profiles: [hf-s2s, pipecat, livekit]
+    profiles: [hf-s2s, pipecat, livekit, livekit-195]
     image: voice-framework-comparison/speech-api:local
     build: ./speech-api
     depends_on:

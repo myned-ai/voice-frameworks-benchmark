@@ -117,7 +117,9 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(
             {target["id"] for target in targets},
             {"hf-s2s", "pipecat", "livekit", "livekit-early-start", "livekit-timer", "voice-pipes", "voice-pipes-smart-turn",
-             "voice-pipes-bargein", "livekit-500ms-interruption", "hf-s2s-no-live", "hf-s2s-reopen"},
+             "voice-pipes-bargein", "livekit-500ms-interruption", "hf-s2s-no-live", "hf-s2s-reopen",
+             "livekit-195", "livekit-195-early-start", "livekit-195-vad-endpointing", "livekit-195-500ms-interruption",
+             "livekit-195-model-per-session", "livekit-191-control", "livekit-191-500ms-interruption-control"},
         )
         self.assertEqual(json.loads(config.read_text())["shared_services"], ["stt", "llm", "tts"])
         adapters = {target["id"]: target["compose"].get("adapters") for target in targets}
@@ -317,6 +319,10 @@ class BenchmarkTests(unittest.TestCase):
         output_pcm('{"type": "transcript", "text": "hello"}', "pcm-websocket", timeline)
         self.assertEqual(timeline["transcript"], "hello")
         output_pcm('{"type": "transcript", "text": "world", "item_id": "2"}', "pcm-websocket", timeline)
+        self.assertNotIn("early_start", timeline)  # only the LiveKit shim sends it, and only when asked to
+        output_pcm('{"type": "early_start", "waiting": true, "used": false}', "pcm-websocket", timeline)
+        output_pcm('{"type": "early_start", "waiting": true, "used": true}', "pcm-websocket", timeline)
+        self.assertEqual(timeline["early_start"], [{"waiting": True, "used": False}, {"waiting": True, "used": True}])
         self.assertEqual(timeline["transcript_events"], [{"text": "hello"}, {"text": "world", "item_id": "2"}])
 
     def test_premature_audible_and_early_silent_pcm_have_distinct_outcomes(self):

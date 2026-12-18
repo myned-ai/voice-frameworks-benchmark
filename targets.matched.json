@@ -109,6 +109,139 @@
       }
     },
     {
+      "id": "livekit-191-control",
+      "name": "LiveKit Agents 1.9.1 (control)",
+      "protocol": "pcm-websocket",
+      "url": "ws://127.0.0.1:8820/ws",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "livekit",
+        "service": "livekit",
+        "adapters": [
+          "speech-api"
+        ]
+      },
+      "excluded": "the published LiveKit Agents 1.9.1 settings as a same-day control, with one voice-detection model per process as in the published tests with real models; the follow-up run (CHANGELOG.md, 0.2.0); select it with --framework livekit-191-control",
+      "env": {
+        "LIVEKIT_SHARED_VAD": "1"
+      }
+    },
+    {
+      "id": "livekit-191-500ms-interruption-control",
+      "name": "LiveKit Agents 1.9.1 (500 ms interruption, control)",
+      "protocol": "pcm-websocket",
+      "url": "ws://127.0.0.1:8820/ws",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "livekit",
+        "service": "livekit",
+        "adapters": [
+          "speech-api"
+        ]
+      },
+      "excluded": "the published LiveKit Agents 1.9.1 settings with LiveKit's default 500 ms interruption as a same-day control, with one voice-detection model per process as in the published tests with real models; the follow-up run (CHANGELOG.md, 0.2.0); select it with --framework livekit-191-500ms-interruption-control",
+      "env": {
+        "LIVEKIT_SHARED_VAD": "1",
+        "LIVEKIT_MIN_INTERRUPTION_MS": "500"
+      }
+    },
+    {
+      "id": "livekit-195",
+      "name": "LiveKit Agents 1.9.5",
+      "protocol": "pcm-websocket",
+      "url": "ws://127.0.0.1:8821/ws",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "livekit-195",
+        "service": "livekit-195",
+        "adapters": [
+          "speech-api"
+        ]
+      },
+      "excluded": "the follow-up run on livekit-agents 1.9.5 (CHANGELOG.md, 0.2.0); select it with --framework livekit-195"
+    },
+    {
+      "id": "livekit-195-early-start",
+      "name": "LiveKit Agents 1.9.5 (early start, 60 s limit)",
+      "protocol": "pcm-websocket",
+      "url": "ws://127.0.0.1:8821/ws",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "livekit-195",
+        "service": "livekit-195",
+        "adapters": [
+          "speech-api"
+        ]
+      },
+      "excluded": "early start on with the matched endpointing and max_speech_duration 60, as suggested on the LiveKit forum; the follow-up run on livekit-agents 1.9.5 (CHANGELOG.md, 0.2.0); select it with --framework livekit-195-early-start",
+      "env": {
+        "LIVEKIT_PREEMPTIVE": "1",
+        "LIVEKIT_MAX_SPEECH_S": "60"
+      }
+    },
+    {
+      "id": "livekit-195-vad-endpointing",
+      "name": "LiveKit Agents 1.9.5 (LiveKit's VAD turn detection, matched delay)",
+      "protocol": "pcm-websocket",
+      "url": "ws://127.0.0.1:8821/ws",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "livekit-195",
+        "service": "livekit-195",
+        "adapters": [
+          "speech-api"
+        ]
+      },
+      "excluded": "LiveKit's own voice-detection turn rule with the matched voice detection and a fixed 600 ms delay, without our wait-for-transcripts detector; the follow-up run on livekit-agents 1.9.5 (CHANGELOG.md, 0.2.0); select it with --framework livekit-195-vad-endpointing",
+      "env": {
+        "LIVEKIT_TURN": "timer",
+        "LIVEKIT_MIN_DELAY_MS": "600"
+      }
+    },
+    {
+      "id": "livekit-195-500ms-interruption",
+      "name": "LiveKit Agents 1.9.5 (500 ms interruption)",
+      "protocol": "pcm-websocket",
+      "url": "ws://127.0.0.1:8821/ws",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "livekit-195",
+        "service": "livekit-195",
+        "adapters": [
+          "speech-api"
+        ]
+      },
+      "excluded": "interrupts after LiveKit's default 500 ms of speech instead of 60 ms, only for the interruption and backchannel tests; the follow-up run on livekit-agents 1.9.5 (CHANGELOG.md, 0.2.0); select it with --framework livekit-195-500ms-interruption",
+      "env": {
+        "LIVEKIT_MIN_INTERRUPTION_MS": "500"
+      }
+    },
+    {
+      "id": "livekit-195-model-per-session",
+      "name": "LiveKit Agents 1.9.5 (one voice-detection model per session)",
+      "protocol": "pcm-websocket",
+      "url": "ws://127.0.0.1:8821/ws",
+      "output_rate": 16000,
+      "compose": {
+        "file": "compose.yaml",
+        "profile": "livekit-195",
+        "service": "livekit-195",
+        "adapters": [
+          "speech-api"
+        ]
+      },
+      "excluded": "livekit-agents 1.9.5 with the Silero model loaded per session as in the published tests of simultaneous conversations, to separate the version from the model sharing; the follow-up run (CHANGELOG.md, 0.2.0); select it with --framework livekit-195-model-per-session",
+      "env": {
+        "LIVEKIT_SHARED_VAD": "0"
+      }
+    },
+    {
       "id": "hf-s2s-reopen",
       "name": "Hugging Face Speech-to-Speech (turn reopening on)",
       "protocol": "hf-s2s",

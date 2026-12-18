@@ -378,7 +378,7 @@ async def measure_target(target, clip, args, reply_path=None, interruption=None,
     options = SimpleNamespace(
         protocol=target["protocol"], url=target["url"], output_rate=target["output_rate"],
         timeout=args.timeout, session_settle=args.session_settle, threshold_dbfs=args.threshold_dbfs,
-        barge_in_delay=args.barge_in_delay, barge_in_timeout=args.barge_in_timeout,
+        barge_in_delay=args.barge_in_delay, barge_in_timeout=args.barge_in_timeout, quiet_gap=args.quiet_gap,
         full_reply=args.full_reply, on_audible=on_audible,
     )
     return await replay.measure(clip, options, reply_path, interruption)
@@ -420,7 +420,10 @@ def run_metadata(args, targets, clips, warmups, interruption, schedule):
     return {
         "started_utc": datetime.now(timezone.utc).isoformat(), "host": platform.platform(),
         "machine": platform.machine(), "host_logical_cpus": os.cpu_count(),
-        "python": platform.python_version(), "options": vars(args),
+        "python": platform.python_version(),
+        # --quiet-gap is recorded only when it is not the default, so the metadata of the published runs is unchanged.
+        "options": {name: value for name, value in vars(args).items()
+                    if (name, value) != ("quiet_gap", replay.QUIET_GAP_S)},
         "runner_sha256": digest(__file__), "replay_sha256": digest(replay.__file__),
         "reporting_sha256": digest(reporting.__file__), "target_config_sha256": digest(args.config),
         "compose_file_sha256": {name: digest(args.config.parent / name) for name in sorted(compose_files)},
@@ -565,6 +568,8 @@ def main():
     parser.add_argument("--barge-in-manifest", type=Path, help="Interrupting clips, one per question, in manifest order")
     parser.add_argument("--barge-in-delay", type=float, default=0.2, help="Seconds of audible reply before interrupting")
     parser.add_argument("--barge-in-timeout", type=float, default=5, help="Seconds after the interruption to wait for the signal")
+    parser.add_argument("--quiet-gap", type=float, default=replay.QUIET_GAP_S,
+                        help="Seconds without audible reply after the stop signal before the client stops listening")
     parser.add_argument("--startup-timeout", type=int, default=180)
     parser.add_argument("--build", action="store_true", help="Build Compose targets on their first round")
     parser.add_argument("--strict", action="store_true", help="Exit 1 when any measured turn is not ok")
@@ -580,7 +585,7 @@ def main():
         or not (math.isfinite(args.between_turns) and args.between_turns >= 0)
         or not -96 <= args.threshold_dbfs <= 0
         or not 0 < args.coverage_threshold <= 1
-        or not (args.barge_in_delay >= 0 and args.barge_in_timeout > 0)
+        or not (args.barge_in_delay >= 0 and args.barge_in_timeout > 0 and args.quiet_gap > 0)
     ):
         parser.error("Invalid run count, timeout, session-settle, threshold or barge-in setting")
     args.barge_in |= args.barge_in_manifest is not None

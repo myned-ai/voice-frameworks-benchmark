@@ -18,7 +18,7 @@ Each line is one way our setup, not the framework, moves a published number. The
 | What we did | Numbers it affects | Who it works against | Size |
 | --- | --- | --- | --- |
 | Turned Hugging Face Speech-to-Speech's turn reopening off in the settings first planned | Its questions, pauses and reply time | Hugging Face Speech-to-Speech, in that run only; the tables show the follow-up run with it on | 181 → 184 questions, 117 → 125 pauses |
-| Ran a recognition server that decodes one request at a time | Hugging Face Speech-to-Speech's reply time | Hugging Face Speech-to-Speech | A median 155 ms per question |
+| Ran a recognition server that decodes one request at a time | Hugging Face Speech-to-Speech's reply time | Hugging Face Speech-to-Speech | A median 192 ms per question (155 ms with reopening off) |
 | Called remote models from Hugging Face Speech-to-Speech, which is built to hold them in its process | Its memory | Hugging Face Speech-to-Speech | Not broken down |
 | Turned LiveKit's early start off in the matched settings | LiveKit's reply time | LiveKit | With it on, 50 ms sooner than Voice Pipes instead of level |
 | Ended LiveKit's turns with a detector we wrote | LiveKit's reply time | Works for LiveKit | Questions 1.92 s, instead of 2.18 s with LiveKit's voice-detection rule |
@@ -73,7 +73,7 @@ Each line is one way our setup, not the framework, moves a published number. The
 
 - Version 1.9.5, run on 2026-12-18. The main run used 1.9.1, and its numbers are beside the new ones on the results page.
 - One `AgentSession` per caller inside a WebSocket server we wrote, not a WebRTC room or LiveKit's own worker.
-- One Silero voice-detection model per process, loaded at startup, with a detector for each session. That is our code, not a LiveKit option: LiveKit's own prewarm shares one model between the sessions of a process. The main run's tests of simultaneous conversations loaded a model per session.
+- One Silero voice-detection model per process, loaded at startup, with a detector for each session. Sharing the loaded model is what LiveKit's prewarm does; giving each session its own detector on it is our code, not a LiveKit option. The main run's tests of simultaneous conversations loaded a model per session.
 - A small turn detector we wrote makes it wait for the final transcript.
 - Early start (`preemptive_generation`), on by default, is off in the matched settings.
 - It interrupts after 60 ms of speech, the length Voice Pipes needs, instead of its default 500 ms.

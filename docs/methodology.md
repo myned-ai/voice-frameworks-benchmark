@@ -47,7 +47,7 @@ The client sends a 20 ms frame at a time and records send lag. Time zero is the 
 | --- | --- |
 | `ok` | Audible onset at or after the boundary and, for annotated clips, at least 70% of reference words in the transcript events captured by onset. |
 | `fragment` | Audible onset after the boundary with coverage below the threshold. The stack answered part of the question. |
-| `premature` | Audible reply before the boundary. |
+| `premature` | Audible reply before the boundary. The client does not take back a reply that the framework stops before its first sound would have played ([how many](results.md#limitations)). |
 | `error` | No audible reply or another failure. |
 
 `--coverage-threshold` changes the minimum coverage. The report concatenates transcript events in arrival order, spells out integers below 1000 on both sides and counts matched reference words with their multiplicities. Word edits on the concatenated text remain a secondary measure. It takes complete replies and reference answers to score answer quality.

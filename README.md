@@ -42,7 +42,7 @@ December 2026, one Google Cloud `c3-highcpu-176`, two CPU cores per framework. A
 | Runtime CPU during a turn, one conversation | lower | 5.6% | 5.2% | 5.6% | 1.7%† |
 | Peak runtime memory, questions test | lower | 1,624 MiB† | 197 MiB | 236 MiB | 79 MiB† |
 
-† Affected by how we ran that framework; the notes and caveats say how.
+† Affected by how we ran that framework; the notes and caveats say how. LiveKit and Pipecat also ran inside servers we wrote, which applies to all their numbers.
 
 "Heard" means the transcript covered at least 70% of the question's words, not that the answer was right.
 
@@ -57,7 +57,7 @@ Voice Pipes' own process used about a third of the CPU of the other three and th
 
 ### Reply time
 
-With matched settings LiveKit and Voice Pipes are level. With each framework's own defaults, LiveKit and Pipecat reply soonest, and Hugging Face Speech-to-Speech waits longest and hears the most questions.
+With matched settings LiveKit and Voice Pipes are level. With each framework's own defaults, on the questions LiveKit and Pipecat reply soonest, and Hugging Face Speech-to-Speech waits longest and hears the most questions.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/reply-dark.svg">
